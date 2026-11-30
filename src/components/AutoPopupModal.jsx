@@ -180,7 +180,7 @@ export const AutoPopupModal = () => {
                   Join WhatsApp Group
                 </a>
                 <a 
-                  href="tel:+919061000827"
+                  href="tel:+919876543210"
                   className="flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 bg-[#8B1538] hover:bg-[#73152C] text-white text-[13px] sm:text-[14px] font-bold rounded-xl transition-all shadow-md active:scale-95"
                 >
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
