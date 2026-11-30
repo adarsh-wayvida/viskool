@@ -583,7 +583,7 @@ export const ParentTestimonialsPage = ({ onOpenContact }) => {
   };
 
   return (
-    <div className="w-full bg-[#FAF4F7] min-h-screen">
+    <div className="w-full bg-[#FAF4F7] min-h-screen pt-16 sm:pt-20">
       
       {/* 1. HERO SECTION */}
         <section 

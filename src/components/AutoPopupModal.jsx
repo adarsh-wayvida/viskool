@@ -182,7 +182,7 @@ export const AutoPopupModal = () => {
               </div>
             </div>
 
-            {/* Phone & Contact Method */}
+            {/* Phone & Course Selection */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-[12px] sm:text-[14px] font-semibold text-[#102A43] mb-1 sm:mb-1.5">
@@ -204,6 +204,21 @@ export const AutoPopupModal = () => {
                   />
                 </div>
               </div>
+              <div>
+                <label className="block text-[12px] sm:text-[14px] font-semibold text-[#102A43] mb-1 sm:mb-1.5">
+                  Course Selection
+                </label>
+                <CustomSelect
+                  value={formData.course}
+                  onChange={(val) => setFormData({ ...formData, course: val })}
+                  options={courseOptions}
+                  placeholder="Select a course"
+                />
+              </div>
+            </div>
+
+            {/* Preferred Contact Method & Contact Time */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-[12px] sm:text-[14px] font-semibold text-[#102A43] mb-1 sm:mb-1.5">
                   Preferred Contact Method
@@ -232,21 +247,6 @@ export const AutoPopupModal = () => {
                     WhatsApp
                   </button>
                 </div>
-              </div>
-            </div>
-
-            {/* Course Selection & Contact Time */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-[12px] sm:text-[14px] font-semibold text-[#102A43] mb-1 sm:mb-1.5">
-                  Course Selection
-                </label>
-                <CustomSelect
-                  value={formData.course}
-                  onChange={(val) => setFormData({ ...formData, course: val })}
-                  options={courseOptions}
-                  placeholder="Select a course"
-                />
               </div>
               <div>
                 <label className="block text-[12px] sm:text-[14px] font-semibold text-[#102A43] mb-1 sm:mb-1.5">

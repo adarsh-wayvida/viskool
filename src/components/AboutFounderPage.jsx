@@ -49,7 +49,7 @@ const books = [
 
 export const AboutFounderPage = () => {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white pt-16 sm:pt-20">
       <section
         className="w-full overflow-hidden"
         style={{

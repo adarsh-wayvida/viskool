@@ -176,7 +176,7 @@ export const StudentTestimonialsPage = ({ onOpenContact, onNavigate }) => {
   };
 
   return (
-    <div className="w-full bg-[#FAF4F7] min-h-screen selection:bg-[#8B1538] selection:text-white">
+    <div className="w-full bg-[#FAF4F7] min-h-screen pt-16 sm:pt-20 selection:bg-[#8B1538] selection:text-white">
       
       {/* 1. HERO SECTION */}
           <PageBanner 
