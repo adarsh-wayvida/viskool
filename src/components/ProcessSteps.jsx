@@ -15,10 +15,7 @@ export const ProcessSteps = ({ steps, onActionClick }) => {
   return (
     <section className="pt-12 lg:pt-14 bg-white relative overflow-hidden">
       
-      {/* Decorative Sparkles Top Right */}
-      <div className="absolute top-8 right-12 text-[#8B1538]/30 text-3xl pointer-events-none select-none">
-        ✦ ✧
-      </div>
+
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         
@@ -45,13 +42,13 @@ export const ProcessSteps = ({ steps, onActionClick }) => {
         <div className="my-10">
           <StudentSuccessSlider />
         </div>
+      </div>
 
-
-        <div className="mt-16 lg:mt-20">
-          <h3 className="text-xs sm:text-sm md:text-base font-bold text-gray-500 uppercase tracking-widest mb-4">
-            Featured in Leading Media Platforms
-          </h3>
-          <div className="relative overflow-hidden group w-screen left-1/2 -translate-x-1/2 pt-0 pb-0">
+      <div className="mt-16 lg:mt-20 text-center">
+        <h3 className="text-xs sm:text-sm md:text-base font-bold text-gray-500 uppercase tracking-widest mb-4">
+          Featured in Leading Media Platforms
+        </h3>
+        <div className="relative overflow-hidden group w-full pt-0 pb-0">
             {/* The scrolling container with smooth animation. 
                 Pauses on hover. Uses motion-reduce for accessibility. */}
             <div className="flex w-max items-center animate-marquee group-hover:[animation-play-state:paused] motion-reduce:animate-none motion-reduce:overflow-x-auto motion-reduce:w-full">
@@ -73,8 +70,6 @@ export const ProcessSteps = ({ steps, onActionClick }) => {
             </div>
           </div>
         </div>
-
-      </div>
     </section>
   );
 };
