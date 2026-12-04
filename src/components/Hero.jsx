@@ -296,7 +296,7 @@ export const Hero = ({ onActionClick, onOpenContact, onNavigate, courseSlides })
 
           {/* Overlay for Video / Image Slides */}
           {(slide.video || slide.image) && (
-            <div className={`hero-image-overlay absolute inset-0 ${slide.overlayClass || 'bg-black/55 sm:bg-black/45'}`} />
+            <div className={`hero-image-overlay absolute inset-0 ${slide.overlayClass || 'bg-black/60 sm:bg-transparent'}`} />
           )}
         </div>
 
