@@ -1,4 +1,4 @@
-import { DotLottieReact } from '@lottiefiles/dotlottie-react';
+﻿import { DotLottieReact } from '@lottiefiles/dotlottie-react';
 import React, { useState, useEffect, useRef } from 'react';
 
 export const StudyMaterialModal = ({ isOpen, onClose }) => {
@@ -34,7 +34,7 @@ export const StudyMaterialModal = ({ isOpen, onClose }) => {
       role="dialog"
     >
       <div 
-        className="bg-white rounded-[24px] max-w-4xl w-full max-h-[90vh] shadow-2xl flex flex-col md:flex-row relative animate-scaleUp"
+        className="bg-white rounded-[24px] max-w-4xl w-full h-auto md:h-[380px] lg:h-[400px] max-h-[90vh] shadow-2xl flex flex-col md:flex-row relative animate-scaleUp"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
@@ -48,7 +48,7 @@ export const StudyMaterialModal = ({ isOpen, onClose }) => {
         </button>
 
                         {/* Left Column: Lottie Animation */}
-        <div className="hidden md:flex md:w-5/12 bg-[#F9F4F6] relative overflow-hidden flex-col items-center justify-center min-h-[320px] rounded-l-[24px]">
+        <div className="hidden md:flex md:w-5/12 bg-[#F9F4F6] relative overflow-hidden flex-col items-center justify-center rounded-l-[24px]">
                       <div className="w-full h-full flex items-center justify-center absolute inset-0 mix-blend-multiply opacity-95 overflow-hidden">
              <DotLottieReact
                src="/study-material.lottie"
@@ -63,30 +63,43 @@ export const StudyMaterialModal = ({ isOpen, onClose }) => {
         {/* Right Column: Form */}
         <div className="w-full md:w-7/12 p-6 sm:px-8 sm:py-6 lg:px-10 lg:py-7 flex flex-col justify-center bg-white rounded-[24px] md:rounded-none md:rounded-r-[24px]">
           {isSubmitted ? (
-                        <div className="flex flex-col items-center justify-center text-center animate-fadeIn py-6">
-              <div className="w-12 h-12 rounded-full border-[2.5px] border-[#8B1538] text-[#8B1538] flex items-center justify-center mb-5 bg-[#8B1538]/5">
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="3">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                                                                        <div className="flex flex-col items-center justify-center text-center animate-fadeIn w-full h-full">
+              <div className="w-10 h-10 rounded-full text-[#8B1538] flex items-center justify-center mb-3 bg-[#8B1538]/10">
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2.5">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                 </svg>
               </div>
 
-              <h2 className="text-2xl sm:text-[28px] font-bold text-[#102A43] tracking-tight mb-3">
-                Thanks, {formData.fullName ? formData.fullName.split(' ')[0] : 'there'}!
+              <h2 className="text-[24px] sm:text-[28px] leading-[1.2] font-bold text-[#102A43] tracking-tight mb-2">
+                Your download has started
               </h2>
               
-              <p className="text-[#555555] text-sm sm:text-[15px] leading-relaxed mb-6 max-w-sm">
-                Your free material is downloading now.
+              <p className="text-[#555555] text-[14px] sm:text-[15px] leading-relaxed mb-5 max-w-sm">
+                Thanks, {formData.fullName ? formData.fullName.split(' ')[0] : 'there'}! Your free material is downloading.
               </p>
-              
-              <div className="flex flex-col items-center gap-4">
-                <button type="button" className="text-[#8B1538] font-bold text-[13px] hover:underline hover:text-[#73152C] transition-colors">
-                  Download again
-                </button>
-                
-                <p className="text-[11px] text-gray-400 mt-2">
-                  Having trouble? <button type="button" className="underline hover:text-gray-600 transition-colors">Report an issue</button>
-                </p>
+
+              <div className="flex items-center gap-3 w-full max-w-[340px] bg-[#8B1538]/5 border border-[#8B1538]/10 rounded-[12px] p-3 mb-6 text-left shadow-sm">
+                <div className="w-10 h-10 rounded-lg bg-white border border-gray-100 flex items-center justify-center text-[#8B1538] shrink-0">
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  </svg>
+                </div>
+                <div className="flex-1 min-w-0">
+                  <h4 className="text-[13px] font-bold text-[#102A43] truncate">Digital Marketing Study Material</h4>
+                  <p className="text-[11px] text-gray-500 font-medium">PDF &bull; Free resource</p>
+                </div>
               </div>
+              
+              <button type="button" className="flex items-center gap-2 px-5 py-2 bg-[#8B1538] hover:bg-[#73152C] text-white rounded-xl font-semibold text-[13px] transition-colors mb-2 active:scale-95 shadow-sm">
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2.5">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                Download again
+              </button>
+              
+              <p className="text-[11px] text-gray-400 mt-2">
+                Having trouble? <button type="button" className="underline hover:text-gray-600 transition-colors">Report an issue</button>
+              </p>
             </div>
           ) : (
             <>
@@ -165,6 +178,12 @@ export const StudyMaterialModal = ({ isOpen, onClose }) => {
     </div>
   );
 };
+
+
+
+
+
+
 
 
 
