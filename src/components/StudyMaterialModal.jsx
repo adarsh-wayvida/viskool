@@ -127,7 +127,7 @@ export const StudyMaterialModal = ({ isOpen, onClose }) => {
                   <input
                     type="tel"
                     required
-                    placeholder="Enter your phone number"
+                    placeholder="Phone Number"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     className="w-full text-[13px] sm:text-[14px] px-3 sm:px-3.5 py-2 sm:py-2.5 outline-none placeholder:text-gray-400 text-gray-800"
