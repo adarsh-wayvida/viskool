@@ -64,10 +64,16 @@ export const StudyMaterialModal = ({ isOpen, onClose }) => {
         <div className="w-full md:w-7/12 p-6 sm:px-8 sm:py-6 lg:px-10 lg:py-7 flex flex-col justify-center bg-white rounded-[24px] md:rounded-none md:rounded-r-[24px]">
           {isSubmitted ? (
                                                                         <div className="flex flex-col items-center justify-center text-center animate-fadeIn w-full h-full">
-              <div className="w-10 h-10 rounded-full text-[#8B1538] flex items-center justify-center mb-3 bg-[#8B1538]/10">
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2.5">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                </svg>
+                            <div className="w-10 h-10 rounded-full text-[#8B1538] flex items-center justify-center mb-3 bg-[#8B1538]/10 overflow-hidden">
+                <div className="w-5 h-5 flex items-center justify-center">
+                  <DotLottieReact
+                    src="/success-icon.lottie"
+                    loop
+                    autoplay
+                    renderConfig={{ preserveAspectRatio: 'xMidYMid meet' }}
+                    style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+                  />
+                </div>
               </div>
 
               <h2 className="text-[24px] sm:text-[28px] leading-[1.2] font-bold text-[#102A43] tracking-tight mb-2">
@@ -178,6 +184,7 @@ export const StudyMaterialModal = ({ isOpen, onClose }) => {
     </div>
   );
 };
+
 
 
 
