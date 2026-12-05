@@ -1,6 +1,8 @@
-"use client";
+﻿"use client";
 
 import React, { useState, useEffect, useRef, useCallback } from "react";
+import { usePathname } from "next/navigation";
+import { StudyMaterialModal } from "./StudyMaterialModal.jsx";
 
 const SECTIONS = [
   { id: "course-overview", label: "COURSE OVERVIEW" },
@@ -25,9 +27,11 @@ const SECTIONS = [
 ];
 
 export default function StickyCourseNav() {
+  const pathname = usePathname();
+  const [isStudyModalOpen, setIsStudyModalOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
-  const [activeSection, setActiveSection] = useState("overview");
+  const [activeSection, setActiveSection] = useState("course-overview");
   const navRef = useRef(null);
 
     // Sticky state based on scroll position
@@ -121,6 +125,14 @@ export default function StickyCourseNav() {
         >
           &#8249;
         </button>
+                {pathname === '/courses/ai-integrated-digital-marketing' && (
+          <button
+            onClick={() => setIsStudyModalOpen(true)}
+            className="shrink-0 relative z-20 md:ml-10 ml-0 mr-2 md:mr-4 bg-white hover:bg-[#8B1538]/10 text-[#8B1538] border border-[#8B1538] rounded-full px-4 py-2 md:px-5 md:py-2.5 text-[12px] md:text-sm font-bold shadow-sm transition-all"
+          >
+            Download Free Material
+          </button>
+        )}
         <div
           ref={navRef}
           className="relative flex-1 overflow-x-auto hide-scrollbar whitespace-nowrap flex gap-4 md:gap-8 px-4 md:px-12"
@@ -148,9 +160,15 @@ export default function StickyCourseNav() {
           &#8250;
         </button>
       </div>
+      <StudyMaterialModal isOpen={isStudyModalOpen} onClose={() => setIsStudyModalOpen(false)} />
     </nav>
   );
 }
+
+
+
+
+
 
 
 

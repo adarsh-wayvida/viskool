@@ -1,5 +1,6 @@
 ﻿import { DotLottieReact } from '@lottiefiles/dotlottie-react';
 import React, { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 
 export const StudyMaterialModal = ({ isOpen, onClose }) => {
   
@@ -9,7 +10,19 @@ export const StudyMaterialModal = ({ isOpen, onClose }) => {
 
   
 
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
+  }, [isOpen]);
+
   if (!isOpen) return null;
+  if (typeof document === 'undefined') return null;
 
   const handleClose = () => { if (onClose) onClose(); };
 
@@ -26,7 +39,7 @@ export const StudyMaterialModal = ({ isOpen, onClose }) => {
 
   
 
-  return (
+  return createPortal(
     <div 
       className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-sm transition-opacity duration-300 animate-fadeIn"
       onClick={handleClose}
@@ -64,16 +77,14 @@ export const StudyMaterialModal = ({ isOpen, onClose }) => {
         <div className="w-full md:w-7/12 p-6 sm:px-8 sm:py-6 lg:px-10 lg:py-7 flex flex-col justify-center bg-white rounded-[24px] md:rounded-none md:rounded-r-[24px]">
           {isSubmitted ? (
                                                                         <div className="flex flex-col items-center justify-center text-center animate-fadeIn w-full h-full">
-                            <div className="w-10 h-10 rounded-full text-[#8B1538] flex items-center justify-center mb-3 bg-[#8B1538]/10 overflow-hidden">
-                <div className="w-5 h-5 flex items-center justify-center">
-                  <DotLottieReact
-                    src="/success-icon.lottie"
-                    loop
-                    autoplay
-                    renderConfig={{ preserveAspectRatio: 'xMidYMid meet' }}
-                    style={{ width: '100%', height: '100%', objectFit: 'contain' }}
-                  />
-                </div>
+                                          <div className="w-10 h-10 flex items-center justify-center mb-3">
+                <DotLottieReact
+                  src="/success-icon.lottie"
+                  loop
+                  autoplay
+                  renderConfig={{ preserveAspectRatio: 'xMidYMid meet' }}
+                  style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+                />
               </div>
 
               <h2 className="text-[24px] sm:text-[28px] leading-[1.2] font-bold text-[#102A43] tracking-tight mb-2">
@@ -181,9 +192,12 @@ export const StudyMaterialModal = ({ isOpen, onClose }) => {
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };
+
+
 
 
 
