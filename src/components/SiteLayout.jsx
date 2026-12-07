@@ -10,16 +10,12 @@ import { Footer } from './Footer.jsx';
 import { FloatingActions } from './FloatingActions.jsx';
 import { ContactModal } from './ContactModal.jsx';
 import { AutoPopupModal } from './AutoPopupModal.jsx';
-import { StudyMaterialModal } from './StudyMaterialModal.jsx';
-
 export function SiteLayout({ children }) {
   const pathname = usePathname();
   const router = useRouter();
 
   // Map Next.js pathname to the old 'currentPage' state for Header active state
   let currentPage = pathname === '/' ? 'home' : pathname;
-
-  const [isStudyModalOpen, setIsStudyModalOpen] = useState(false);
 
   const [modalState, setModalState] = useState({
     isOpen: false,
@@ -101,20 +97,7 @@ export function SiteLayout({ children }) {
         onPhoneClick={handlePhone}
       />
 
-                  {pathname === '/courses/ai-integrated-digital-marketing' && (
-        <>
-          <button 
-        onClick={() => setIsStudyModalOpen(true)}
-        className="fixed right-0 top-[30%] md:top-[22%] z-[45] bg-[#8B1538] hover:bg-[#73152C] text-white rounded-l-[12px] shadow-lg flex items-center justify-center transition-transform hover:-translate-x-1 cursor-pointer w-[44px] h-[148px]"
-      >
-        <span className="text-[13px] font-semibold tracking-[1px] uppercase rotate-180 whitespace-nowrap" style={{ writingMode: 'vertical-rl' }}>
-          Free Material
-        </span>
-      </button>
-
-      <StudyMaterialModal isOpen={isStudyModalOpen} onClose={() => setIsStudyModalOpen(false)} />
-        </>
-      )}
+                  
       <AutoPopupModal />
       <ContactModal 
         isOpen={modalState.isOpen}
@@ -125,6 +108,7 @@ export function SiteLayout({ children }) {
     </>
   );
 }
+
 
 
 
