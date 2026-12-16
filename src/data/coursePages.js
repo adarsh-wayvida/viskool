@@ -1,0 +1,155 @@
+// Shared, data-driven course page content.
+// Course pages pass their own data into CoursePageTemplate so no course-specific
+// copy, images, pricing or metadata needs to be hardcoded in the template.
+
+export const NEUTRAL_COURSE_SECTIONS = [
+  { id: "course-overview", label: "COURSE OVERVIEW" },
+  { id: "syllabus", label: "SYLLABUS" },
+  { id: "faculty", label: "FACULTY" },
+  { id: "overview", label: "OVERVIEW" },
+  { id: "objectives", label: "OBJECTIVES" },
+  { id: "curriculum", label: "CURRICULUM" },
+  { id: "who-is-it-for", label: "WHO IS IT FOR?" },
+  { id: "requirements", label: "MINIMUM REQUIREMENTS" },
+  { id: "what-you-get", label: "WHAT YOU GET" },
+  { id: "fees", label: "FEE" },
+  { id: "career", label: "CAREER OPPORTUNITIES" },
+  { id: "certifications", label: "CERTIFICATIONS" },
+  { id: "reviews", label: "REVIEWS" },
+  { id: "tools", label: "TOOLS" },
+  { id: "why-viskool", label: "WHY VISKOOL" },
+  { id: "timings", label: "MODE & TIMINGS" },
+  { id: "cta", label: "READY TO START?" },
+  { id: "faq", label: "FAQ" },
+  { id: "conclusion", label: "CONCLUSION" },
+];
+
+export const createBlankCourseData = (title, slug) => ({
+  title,
+  slug,
+  description: "",
+  price: "",
+  oldPrice: "",
+  heroImage: "",
+  heroPills: [],
+  sections: NEUTRAL_COURSE_SECTIONS,
+  syllabusModules: [],
+  reviewImages: [],
+  formCourseName: "",
+  overviewCards: Array.from({ length: 6 }, (_, index) => ({
+    id: index + 1,
+    label: "",
+    value: "",
+  })),
+  facultyCards: Array.from({ length: 2 }, (_, index) => ({
+    id: index + 1,
+    name: "",
+    role: "",
+    image: "",
+  })),
+  tableRows: Array.from({ length: 4 }, (_, index) => ({
+    id: index + 1,
+    title: "",
+    detail: "",
+  })),
+  listItems: Array.from({ length: 4 }, (_, index) => ({
+    id: index + 1,
+    text: "",
+  })),
+  toolItems: Array.from({ length: 6 }, (_, index) => ({
+    id: index + 1,
+    name: "",
+    image: "",
+  })),
+  certificates: Array.from({ length: 2 }, (_, index) => ({
+    id: index + 1,
+    image: "",
+    label: "",
+  })),
+  faqItems: [],
+});
+
+export const AI_INTEGRATED_DATA_ANALYTICS_COURSE = {
+  ...createBlankCourseData(
+    "AI-Integrated Data Analytics Course in India – Live Online Training",
+    "ai-integrated-data-analytics",
+  ),
+  description:
+    "Build job-ready analytical skills with VISKOOL’s online Data Analytics course in India. Master Advanced Excel, SQL, Power BI, Python and AI-powered analytics through expert-led live sessions, practical projects and hands-on data analyst training. Learn from anywhere in India, including Kerala, and build the confidence to turn data into meaningful business decisions.",
+  heroImage: "/images/data-analytics-hero.avif",
+  price: "₹20,000",
+  heroOldPrice: "₹25,000",
+  heroPills: ["Premium", "Live", "Rating"],
+  downloadMaterial: {
+    materialTitle: "Data Analytics Study Material",
+    materialType: "TXT • Free resource",
+    downloadUrl: null,
+    downloadFileName: "Data-Analytics-Study-Material.txt",
+  },
+  overviewCards: [
+    {
+      id: 1,
+      label: "Duration",
+      value: "3 months / 12 weeks",
+      icon: "calendar",
+      bgClass: "bg-[#EEF6FF]",
+      iconBgClass: "bg-[#1A73E8]",
+    },
+    {
+      id: 2,
+      label: "Mode",
+      value: "Live online",
+      icon: "desktop",
+      bgClass: "bg-[#E6FBF7]",
+      iconBgClass: "bg-[#12B8A6]",
+    },
+    {
+      id: 3,
+      label: "Live Training",
+      value: "60 hours / 60 sessions",
+      icon: "clock",
+      bgClass: "bg-[#FEF2F2]",
+      iconBgClass: "bg-[#F25C54]",
+    },
+    {
+      id: 4,
+      label: "Schedule",
+      value: "1 hour/day, 5 days/week",
+      icon: "clock",
+      bgClass: "bg-[#EAF8F0]",
+      iconBgClass: "bg-[#22C55E]",
+    },
+    {
+      id: 5,
+      label: "Practical Learning",
+      value: "3 live projects + 1 capstone",
+      icon: "school",
+      bgClass: "bg-[#FFF8E6]",
+      iconBgClass: "bg-[#F59E0B]",
+    },
+    {
+      id: 6,
+      label: "Skill Level",
+      value: "Beginner to advanced",
+      icon: "route",
+      bgClass: "bg-[#F5F0FF]",
+      iconBgClass: "bg-[#A855F7]",
+    },
+    {
+      id: 7,
+      label: "Internship",
+      value: "To be confirmed",
+      icon: "briefcase",
+      bgClass: "bg-[#FFF8E6]",
+      iconBgClass: "bg-[#F59E0B]",
+    },
+    {
+      id: 8,
+      label: "Certification & Language",
+      value: "To be confirmed",
+      icon: "certificate",
+      bgClass: "bg-[#FFF0F5]",
+      iconBgClass: "bg-[#EC4899]",
+    },
+  ],
+};

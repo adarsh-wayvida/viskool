@@ -9,13 +9,13 @@ const COUNTRY_CODES = [
   { code: "+44", label: "UK (+44)" },
 ];
 
-export default function DigitalMarketingLeadForm() {
+export default function DigitalMarketingLeadForm({ courseName = "Digital Marketing" }) {
   const [formData, setFormData] = useState({
     fullName: "",
     countryCode: "+91",
     phone: "",
     city: "",
-    course: "Digital Marketing",
+    course: courseName,
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
 
@@ -29,7 +29,7 @@ export default function DigitalMarketingLeadForm() {
         countryCode: "+91",
         phone: "",
         city: "",
-        course: "Digital Marketing",
+        course: courseName,
       });
     }, 4000);
   };
@@ -118,7 +118,7 @@ export default function DigitalMarketingLeadForm() {
             <input
               type="text"
               readOnly
-              value="Digital Marketing"
+              value={courseName}
               className={inputClass + " cursor-not-allowed opacity-70"}
             />
           </div>

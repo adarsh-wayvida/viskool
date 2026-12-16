@@ -1,14 +1,51 @@
 ﻿import { DotLottieReact } from '@lottiefiles/dotlottie-react';
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 
-export const StudyMaterialModal = ({ isOpen, onClose }) => {
+export const StudyMaterialModal = ({
+  isOpen,
+  onClose,
+  materialTitle = "Digital Marketing Study Material",
+  materialType = "PDF • Free resource",
+  downloadUrl = "/images/Digital-Marketing-Certificate.pdf",
+  downloadFileName = "Digital-Marketing-Certificate.pdf",
+}) => {
   
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({ fullName: '', email: '', phone: '' });
 
-  
+  const handleClose = useCallback(() => { if (onClose) onClose(); }, [onClose]);
+
+  const triggerDownload = useCallback(() => {
+    if (typeof document === 'undefined') return;
+
+    let href = downloadUrl;
+    let isObjectUrl = false;
+
+    if (!href) {
+      const content = [
+        materialTitle,
+        '',
+        'Thank you for requesting free study material from VISKOOL.',
+        '',
+        'Your course-specific study material will be added here soon.',
+      ].join('\n');
+      href = URL.createObjectURL(new Blob([content], { type: 'text/plain;charset=utf-8' }));
+      isObjectUrl = true;
+    }
+
+    const link = document.createElement('a');
+    link.href = href;
+    link.download = downloadFileName || 'Study-Material.txt';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    if (isObjectUrl) {
+      setTimeout(() => URL.revokeObjectURL(href), 1000);
+    }
+  }, [downloadFileName, downloadUrl, materialTitle]);
 
   useEffect(() => {
     if (isOpen) {
@@ -21,17 +58,25 @@ export const StudyMaterialModal = ({ isOpen, onClose }) => {
     };
   }, [isOpen]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') handleClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [handleClose, isOpen]);
+
   if (!isOpen) return null;
   if (typeof document === 'undefined') return null;
 
-  const handleClose = () => { if (onClose) onClose(); };
-
-    const handleSubmit = (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     setIsSubmitting(true);
     setTimeout(() => {
       setIsSubmitting(false);
       setIsSubmitted(true);
+      triggerDownload();
     }, 1500);
   };
 
@@ -102,12 +147,12 @@ export const StudyMaterialModal = ({ isOpen, onClose }) => {
                   </svg>
                 </div>
                 <div className="flex-1 min-w-0">
-                  <h4 className="text-[13px] font-bold text-[#102A43] truncate">Digital Marketing Study Material</h4>
-                  <p className="text-[11px] text-gray-500 font-medium">PDF &bull; Free resource</p>
+                  <h4 className="text-[13px] font-bold text-[#102A43] truncate">{materialTitle}</h4>
+                  <p className="text-[11px] text-gray-500 font-medium">{materialType}</p>
                 </div>
               </div>
               
-              <button type="button" className="flex items-center gap-2 px-5 py-2 bg-[#8B1538] hover:bg-[#73152C] text-white rounded-xl font-semibold text-[13px] transition-colors mb-2 active:scale-95 shadow-sm">
+              <button type="button" onClick={triggerDownload} className="flex items-center gap-2 px-5 py-2 bg-[#8B1538] hover:bg-[#73152C] text-white rounded-xl font-semibold text-[13px] transition-colors mb-2 active:scale-95 shadow-sm">
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2.5">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                 </svg>

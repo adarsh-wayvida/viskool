@@ -9,6 +9,7 @@ const POPULAR_COURSE_NAMES = [
   'NEET UG 1-Year Master Batch',
   'Kerala PSC LDC / UDC Coaching',
   'Full Stack Web Development (React & Node)',
+  'AI-Integrated Data Analytics Course in India – Live Online Training',
 ];
 
 const readRecentNames = () => {
@@ -109,7 +110,7 @@ export const CourseSearchModal = ({ isOpen, onClose, courses, onSelectCourse }) 
   const popularCourses = useMemo(() => {
     const picked = POPULAR_COURSE_NAMES.map((name) => courseByName.get(name)).filter(Boolean);
     // Fallback: if names don't match, show first few courses.
-    if (picked.length > 0) return picked.slice(0, 4);
+    if (picked.length > 0) return picked;
     return courses.slice(0, 4);
   }, [courses, courseByName]);
 

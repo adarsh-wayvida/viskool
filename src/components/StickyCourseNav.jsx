@@ -26,8 +26,11 @@ const SECTIONS = [
   { id: "conclusion", label: "CONCLUSION" },
 ];
 
-export default function StickyCourseNav() {
+export default function StickyCourseNav({ sections = SECTIONS, downloadMaterial }) {
   const pathname = usePathname();
+  const showDownloadButton = downloadMaterial
+    ? true
+    : pathname === '/courses/ai-integrated-digital-marketing';
   const [isStudyModalOpen, setIsStudyModalOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
@@ -69,13 +72,13 @@ export default function StickyCourseNav() {
       { rootMargin: "-100px 0px -60% 0px", threshold: 0 }
     );
 
-    SECTIONS.forEach(({ id }) => {
+    sections.forEach(({ id }) => {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
     });
 
     return () => observer.disconnect();
-  }, []);
+  }, [sections]);
 
   // Auto-scroll the active nav item into the center of the bar
   useEffect(() => {
@@ -125,7 +128,7 @@ export default function StickyCourseNav() {
         >
           &#8249;
         </button>
-                {pathname === '/courses/ai-integrated-digital-marketing' && (
+                {showDownloadButton && (
           <button
             onClick={() => setIsStudyModalOpen(true)}
             className="shrink-0 relative z-20 md:ml-10 ml-0 mr-2 md:mr-4 bg-white hover:bg-[#8B1538]/10 text-[#8B1538] border border-[#8B1538] rounded-full px-4 py-2 md:px-5 md:py-2.5 text-[12px] md:text-sm font-bold shadow-sm transition-all"
@@ -137,7 +140,7 @@ export default function StickyCourseNav() {
           ref={navRef}
           className="relative flex-1 overflow-x-auto hide-scrollbar whitespace-nowrap flex gap-4 md:gap-8 px-4 md:px-12"
         >
-          {SECTIONS.map(({ id, label }) => (
+          {sections.map(({ id, label }) => (
             <button
               id={`nav-btn-${id}`}
               key={id}
@@ -160,7 +163,11 @@ export default function StickyCourseNav() {
           &#8250;
         </button>
       </div>
-      <StudyMaterialModal isOpen={isStudyModalOpen} onClose={() => setIsStudyModalOpen(false)} />
+      <StudyMaterialModal
+        {...(downloadMaterial || {})}
+        isOpen={isStudyModalOpen}
+        onClose={() => setIsStudyModalOpen(false)}
+      />
     </nav>
   );
 }

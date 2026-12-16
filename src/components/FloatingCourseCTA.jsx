@@ -3,7 +3,12 @@
 import React, { useEffect, useState } from "react";
 import { Share2 } from "lucide-react";
 
-export default function FloatingCourseCTA() {
+export default function FloatingCourseCTA({
+  price = "₹15,000",
+  oldPrice = "₹20,000",
+  onEnroll,
+  onShare,
+}) {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
@@ -27,6 +32,7 @@ export default function FloatingCourseCTA() {
         <button
           type="button"
           aria-label="Share"
+          onClick={onShare}
           className="w-10 h-10 rounded-full border border-gray-300 flex items-center justify-center text-gray-600 hover:bg-gray-50 transition"
         >
           <Share2 size={16} />
@@ -34,6 +40,7 @@ export default function FloatingCourseCTA() {
         {/* Right: Enroll Now with price */}
         <button
           type="button"
+          onClick={onEnroll}
           className="w-fit ml-auto bg-[#800020] text-white rounded-full px-6 py-2.5 font-bold text-sm text-center hover:opacity-90 transition"
         >
           Enroll Now
@@ -44,11 +51,12 @@ export default function FloatingCourseCTA() {
       <div className="hidden md:flex">
         <div className={`fixed bottom-6 right-[88px] z-50 flex items-center bg-white rounded-full shadow-xl border border-gray-100 p-1 transition-all duration-500 ${visibilityClass}`}>
           <div className="px-5 flex items-center gap-2">
-            <span className="font-bold text-[#071534] text-[18px] leading-none">₹15,000</span>
-            <span className="text-[#8190AA] font-semibold text-[14px] line-through leading-none">₹20,000</span>
+            {price && <span className="font-bold text-[#071534] text-[18px] leading-none">{price}</span>}
+            {oldPrice && <span className="text-[#8190AA] font-semibold text-[14px] line-through leading-none">{oldPrice}</span>}
           </div>
           <button
             type="button"
+            onClick={onEnroll}
             className="bg-[#8B1538] hover:bg-[#73152C] text-white rounded-full px-6 py-2 font-bold text-sm transition-colors"
           >
             Enroll Now

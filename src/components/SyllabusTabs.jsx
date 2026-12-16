@@ -180,10 +180,15 @@ const MODULES = [
   }
 ];
 
-export default function SyllabusTabs() {
+export default function SyllabusTabs({ modules = MODULES }) {
   const [activeModule, setActiveModule] = useState(1);
   const scrollRef = useRef(null);
-  const active = MODULES.find((m) => m.id === activeModule);
+  const active = modules.find((m) => m.id === activeModule) || modules[0] || {
+    id: 1,
+    title: "",
+    days: "",
+    content: [],
+  };
 
   const scroll = (direction) => {
     if (scrollRef.current) {
@@ -207,7 +212,7 @@ export default function SyllabusTabs() {
           ref={scrollRef}
           className="flex gap-4 overflow-x-auto flex-nowrap [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] px-6"
         >
-          {MODULES.map((m) => {
+          {modules.map((m) => {
             const isActive = activeModule === m.id;
             return (
               <button
@@ -246,7 +251,7 @@ export default function SyllabusTabs() {
         </h3>
         
         {(() => {
-          const items = active.content;
+          const items = active.content || [];
           if (items.length <= 5) {
             return (
               <div className="flex flex-col gap-3">

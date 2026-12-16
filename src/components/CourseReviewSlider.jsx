@@ -15,7 +15,7 @@ const REVIEWS = [
   "/images/reviews/review-10.png",
 ];
 
-export default function CourseReviewSlider() {
+export default function CourseReviewSlider({ reviews = REVIEWS }) {
   const [selectedImage, setSelectedImage] = useState(null);
 
   return (
@@ -25,7 +25,7 @@ export default function CourseReviewSlider() {
           className="flex w-max items-stretch animate-marquee group-hover:[animation-play-state:paused] motion-reduce:animate-none motion-reduce:overflow-x-auto motion-reduce:w-full gap-6 px-4"
           style={{ animationDuration: '140s' }}
         >
-          {[...REVIEWS, ...REVIEWS].map((src, i) => (
+          {[...reviews, ...reviews].map((src, i) => (
             <div
               key={i}
               className="w-[350px] sm:w-[450px] md:w-[500px] h-auto p-3 rounded-2xl bg-white border border-gray-200 shrink-0 shadow-sm flex flex-col cursor-pointer transition-transform hover:scale-[1.02]"

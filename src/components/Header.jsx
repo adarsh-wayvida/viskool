@@ -72,12 +72,14 @@ const COURSE_CATEGORIES_WITH_ITEMS = [
       'Full Stack Web Development (React & Node)',
       'Python Programming & AI Basics',
       'Data Analytics & Excel Masterclass',
+      'AI-Integrated Data Analytics Course in India – Live Online Training',
     ]
   }
 ];
 
 const COURSE_THUMBNAILS = {
   'AI Integrated Digital Marketing': '/images/digital-marketing-preview.webp',
+  'AI-Integrated Data Analytics Course in India – Live Online Training': '/images/digital-growth-symbol.webp',
 };
 
 const DEMO_COURSE_IMAGES = [
@@ -87,8 +89,12 @@ const DEMO_COURSE_IMAGES = [
   '/images/digital-growth-symbol.webp',
 ];
 
-const getCourseRoute = (courseName) =>
-  courseName === 'AI Integrated Digital Marketing' ? '/courses/ai-integrated-digital-marketing' : null;
+const COURSE_ROUTES = {
+  'AI Integrated Digital Marketing': '/courses/ai-integrated-digital-marketing',
+  'AI-Integrated Data Analytics Course in India – Live Online Training': '/courses/ai-integrated-data-analytics',
+};
+
+const getCourseRoute = (courseName) => COURSE_ROUTES[courseName] || null;
 
 const COURSE_SEARCH_ITEMS = COURSE_CATEGORIES_WITH_ITEMS.flatMap((category, categoryIndex) =>
   category.items.map((name, itemIndex) => ({
@@ -283,14 +289,15 @@ export const Header = ({ navLinks, onOpenContact, onActionClick, onNavigate, cur
                                 {hoveredCategory.items.map((itemTitle, idx) => (
                                   <a
                                     key={idx}
-                                    href={itemTitle === 'AI Integrated Digital Marketing' ? '/courses/ai-integrated-digital-marketing' : '#courses'}
+                                    href={getCourseRoute(itemTitle) || '#courses'}
                                     onClick={(e) => {
                                       e.preventDefault();
                                       if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
                                       setOpenDropdown(null);
                                       setHoveredCategory(null);
-                                      if (itemTitle === 'AI Integrated Digital Marketing' && onNavigate) {
-                                        onNavigate('courses/ai-integrated-digital-marketing');
+                                      const itemRoute = getCourseRoute(itemTitle);
+                                      if (itemRoute && onNavigate) {
+                                        onNavigate(itemRoute.slice(1));
                                         return;
                                       }
                                       onActionClick(`Selected Course: ${itemTitle}`);
@@ -407,7 +414,7 @@ export const Header = ({ navLinks, onOpenContact, onActionClick, onNavigate, cur
               }}
               aria-label="Search courses"
               title="Search courses"
-              className="inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white border border-gray-200 text-[#8B1538] hover:bg-[#F9F4F6] hover:border-[#8B1538]/30 transition-colors flex-shrink-0"
+              className="inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white border-[1.5px] border-[#8B1538] text-[#8B1538] hover:bg-[#FDF6F8] transition-colors flex-shrink-0"
             >
               <svg className="w-[18px] h-[18px] sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-4.35-4.35m1.6-5.15a6.75 6.75 0 11-13.5 0 6.75 6.75 0 0113.5 0z" />
@@ -499,8 +506,9 @@ export const Header = ({ navLinks, onOpenContact, onActionClick, onNavigate, cur
                                       type="button"
                                       onClick={() => {
                                         setIsMobileMenuOpen(false);
-                                        if (item === 'AI Integrated Digital Marketing' && onNavigate) {
-                                          onNavigate('courses/ai-integrated-digital-marketing');
+                                        const itemRoute = getCourseRoute(item);
+                                        if (itemRoute && onNavigate) {
+                                          onNavigate(itemRoute.slice(1));
                                           return;
                                         }
                                         onActionClick(`Selected Course: ${item}`);
