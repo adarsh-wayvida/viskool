@@ -1,5 +1,6 @@
 // Header Section Component - Glassmorphic Header with Navigation & Dropdowns
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
+import { CourseSearchModal } from './CourseSearchModal.jsx';
 
 const COURSE_CATEGORIES_WITH_ITEMS = [
   {
@@ -75,8 +76,34 @@ const COURSE_CATEGORIES_WITH_ITEMS = [
   }
 ];
 
+const COURSE_THUMBNAILS = {
+  'AI Integrated Digital Marketing': '/images/digital-marketing-preview.webp',
+};
+
+const DEMO_COURSE_IMAGES = [
+  '/images/success-banner-1.webp',
+  '/images/success-banner-2.webp',
+  '/images/success-banner-3.webp',
+  '/images/digital-growth-symbol.webp',
+];
+
+const getCourseRoute = (courseName) =>
+  courseName === 'AI Integrated Digital Marketing' ? '/courses/ai-integrated-digital-marketing' : null;
+
+const COURSE_SEARCH_ITEMS = COURSE_CATEGORIES_WITH_ITEMS.flatMap((category, categoryIndex) =>
+  category.items.map((name, itemIndex) => ({
+    name,
+    category: category.name,
+    href: getCourseRoute(name),
+    image:
+      COURSE_THUMBNAILS[name] ||
+      DEMO_COURSE_IMAGES[(categoryIndex + itemIndex) % DEMO_COURSE_IMAGES.length],
+  }))
+);
+
 export const Header = ({ navLinks, onOpenContact, onActionClick, onNavigate, currentPage = 'home', hideOnDeepScroll = false }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isCourseSearchOpen, setIsCourseSearchOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null); // 'Courses' | 'About Us' | null
   const [openMobileDropdown, setOpenMobileDropdown] = useState(null); // mobile accordion state
   const [openNestedDropdown, setOpenNestedDropdown] = useState(null); // nested accordion state
@@ -84,6 +111,7 @@ export const Header = ({ navLinks, onOpenContact, onActionClick, onNavigate, cur
   const [isScrolled, setIsScrolled] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
   const closeTimerRef = React.useRef(null);
+  const closeCourseSearch = useCallback(() => setIsCourseSearchOpen(false), []);
 
   useEffect(() => {
     let lastScrollY = window.scrollY;
@@ -155,11 +183,11 @@ export const Header = ({ navLinks, onOpenContact, onActionClick, onNavigate, cur
       <header className={`fixed top-0 z-50 w-full bg-white/80 backdrop-blur-lg transition-transform duration-300 ${isHidden ? '-translate-y-full pointer-events-none' : 'translate-y-0'} ${
       isScrolled ? 'shadow-sm' : ''
     }`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 sm:h-20">
+      <div className="w-full max-w-[1280px] lg:max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between lg:justify-start lg:w-max lg:mx-auto lg:gap-[72px] h-16 sm:h-20">
           
           {/* Logo */}
-          <div className="flex items-center">
+          <div className="flex items-center flex-shrink-0">
             <a 
               href="#" 
               onClick={(e) => {
@@ -177,7 +205,7 @@ export const Header = ({ navLinks, onOpenContact, onActionClick, onNavigate, cur
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center space-x-5 xl:space-x-7 text-[#222222]">
+          <nav className="hidden lg:flex items-center gap-8 xl:gap-9 text-[#222222] whitespace-nowrap">
             {navLinks.map((link) => {
               if (link.hasDropdown) {
                 const isOpen = openDropdown === link.label;
@@ -201,7 +229,7 @@ export const Header = ({ navLinks, onOpenContact, onActionClick, onNavigate, cur
                       }}
                       aria-expanded={isOpen}
                       aria-haspopup="true"
-                      className={`flex items-center gap-1.5 text-[14px] transition-colors duration-200 cursor-pointer focus:outline-hidden ${isChildActive ? 'text-[#8B1538] font-bold border-b-2 border-[#8B1538] pb-0.5' : 'font-medium text-[#222222] hover:text-[#8B1538] py-1 focus:text-[#8B1538]'}`}
+                      className={`flex items-center gap-1.5 whitespace-nowrap text-[14px] transition-colors duration-200 cursor-pointer focus:outline-hidden ${isChildActive ? 'text-[#8B1538] font-bold border-b-2 border-[#8B1538] pb-0.5' : 'font-medium text-[#222222] hover:text-[#8B1538] py-1 focus:text-[#8B1538]'}`}
                     >
                       <span>{link.label}</span>
                       <svg 
@@ -318,7 +346,7 @@ export const Header = ({ navLinks, onOpenContact, onActionClick, onNavigate, cur
                     key={link.label}
                     type="button"
                     onClick={() => onOpenContact('Contact Us')}
-                    className="text-[14px] text-[#222222] font-medium hover:text-[#8B1538] transition-colors cursor-pointer"
+                    className="text-[14px] text-[#222222] font-medium whitespace-nowrap hover:text-[#8B1538] transition-colors cursor-pointer"
                   >
                     {link.label}
                   </button>
@@ -339,7 +367,7 @@ export const Header = ({ navLinks, onOpenContact, onActionClick, onNavigate, cur
                       if (onNavigate) onNavigate(link.href.slice(1));
                     }
                   }}
-                  className={`text-[14px] transition-all duration-200 cursor-pointer ${
+                  className={`text-[14px] whitespace-nowrap transition-all duration-200 cursor-pointer ${
                     (isHome && currentPage === 'home') || (!isHome && currentPage === link.href)
                       ? 'text-[#8B1538] font-bold border-b-2 border-[#8B1538] pb-0.5'
                       : 'text-[#222222] font-medium hover:text-[#8B1538]'
@@ -356,7 +384,7 @@ export const Header = ({ navLinks, onOpenContact, onActionClick, onNavigate, cur
             {/* Join Community Button */}
             <button
               onClick={() => onActionClick('Join our WhatsApp Community')}
-              className="inline-flex items-center justify-center border-2 border-[#15803D] text-[#15803D] hover:bg-[#15803D] hover:text-white font-bold text-xs sm:text-sm md:text-[15px] px-5 sm:px-6 py-2 sm:py-2.5 rounded-full transition-all duration-200 active:scale-95 shadow-sm"
+              className="inline-flex items-center justify-center flex-shrink-0 whitespace-nowrap border-2 border-[#15803D] text-[#15803D] hover:bg-[#15803D] hover:text-white font-bold text-xs sm:text-sm md:text-[15px] px-5 sm:px-6 py-2 sm:py-2.5 rounded-full transition-all duration-200 active:scale-95 shadow-sm"
             >
               Join our Community
             </button>
@@ -364,10 +392,26 @@ export const Header = ({ navLinks, onOpenContact, onActionClick, onNavigate, cur
             {/* Get In Touch Button */}
             <button
               onClick={() => onOpenContact('Get In Touch')}
-              className="hidden sm:inline-flex items-center justify-center bg-[#8B1538] hover:bg-[#73152C] text-white font-bold text-xs sm:text-sm md:text-[15px] px-6 sm:px-7 py-2 sm:py-2.5 rounded-full transition-all duration-200 hover:shadow-md active:scale-95"
+              className="hidden sm:inline-flex items-center justify-center flex-shrink-0 whitespace-nowrap bg-[#8B1538] hover:bg-[#73152C] text-white font-bold text-xs sm:text-sm md:text-[15px] px-6 sm:px-7 py-2 sm:py-2.5 rounded-full transition-all duration-200 hover:shadow-md active:scale-95"
             >
               Get In Touch
               <span className="ml-1.5 font-bold">›</span>
+            </button>
+
+            {/* Search Courses */}
+            <button
+              type="button"
+              onClick={() => {
+                setIsMobileMenuOpen(false);
+                setIsCourseSearchOpen(true);
+              }}
+              aria-label="Search courses"
+              title="Search courses"
+              className="inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white border border-gray-200 text-[#8B1538] hover:bg-[#F9F4F6] hover:border-[#8B1538]/30 transition-colors flex-shrink-0"
+            >
+              <svg className="w-[18px] h-[18px] sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-4.35-4.35m1.6-5.15a6.75 6.75 0 11-13.5 0 6.75 6.75 0 0113.5 0z" />
+              </svg>
             </button>
 
             {/* Mobile Hamburger Toggle */}
@@ -538,6 +582,19 @@ export const Header = ({ navLinks, onOpenContact, onActionClick, onNavigate, cur
         </div>
         </>
       )}
+
+      <CourseSearchModal
+        isOpen={isCourseSearchOpen}
+        onClose={closeCourseSearch}
+        courses={COURSE_SEARCH_ITEMS}
+        onSelectCourse={(course) => {
+          if (course.href && onNavigate) {
+            onNavigate(course.href.slice(1));
+          } else {
+            onActionClick(`Selected Course: ${course.name}`);
+          }
+        }}
+      />
     </header>
     </>
   );
