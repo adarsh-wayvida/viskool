@@ -8,9 +8,13 @@ import {
   IconCertificate,
   IconClock,
   IconCrown,
+  IconCurrencyRupee,
   IconDeviceDesktop,
+  IconFolder,
   IconRoute,
   IconSchool,
+  IconTool,
+  IconUserCheck,
 } from "@tabler/icons-react";
 import StickyCourseNav from "./StickyCourseNav.jsx";
 import SyllabusTabs from "./SyllabusTabs.jsx";
@@ -30,6 +34,15 @@ const OVERVIEW_ICONS = {
   school: IconSchool,
   route: IconRoute,
   certificate: IconCertificate,
+};
+
+const COURSE_FEE_ICONS = {
+  rupee: { Icon: IconCurrencyRupee, bg: "bg-[#EEF6FF]", color: "text-[#1A73E8]" },
+  calendar: { Icon: IconCalendarEvent, bg: "bg-[#E6FBF7]", color: "text-[#12B8A6]" },
+  tools: { Icon: IconTool, bg: "bg-[#FEF2F2]", color: "text-[#F25C54]" },
+  folder: { Icon: IconFolder, bg: "bg-[#FFF8E6]", color: "text-[#F59E0B]" },
+  career: { Icon: IconUserCheck, bg: "bg-[#F5F0FF]", color: "text-[#A855F7]" },
+  briefcase: { Icon: IconBriefcase, bg: "bg-[#EAF8F0]", color: "text-[#22C55E]" },
 };
 
 function HeroPills({ pills }) {
@@ -65,6 +78,78 @@ function HeroPills({ pills }) {
           </div>
         </div>
       )}
+    </div>
+  );
+}
+
+function ProjectImageCarousel() {
+  const images = [
+    "/images/projects/project-visual-1.png",
+    "/images/projects/project-visual-2.png",
+    "/images/projects/project-visual-3.png",
+  ];
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isHovered, setIsHovered] = useState(false);
+  const [isPausedByInteraction, setIsPausedByInteraction] = useState(false);
+  const resumeTimerRef = useRef(null);
+  const isPaused = isHovered || isPausedByInteraction;
+
+  useEffect(() => {
+    if (isPaused) return;
+    const timer = setInterval(() => {
+      setCurrentIndex((index) => (index + 1) % images.length);
+    }, 7000);
+    return () => clearInterval(timer);
+  }, [isPaused, images.length]);
+
+  useEffect(() => () => clearTimeout(resumeTimerRef.current), []);
+
+  const pauseAfterInteraction = () => {
+    setIsPausedByInteraction(true);
+    clearTimeout(resumeTimerRef.current);
+    resumeTimerRef.current = setTimeout(() => setIsPausedByInteraction(false), 7000);
+  };
+
+  const showPrevious = () => {
+    pauseAfterInteraction();
+    setCurrentIndex((index) => (index - 1 + images.length) % images.length);
+  };
+
+  const showNext = () => {
+    pauseAfterInteraction();
+    setCurrentIndex((index) => (index + 1) % images.length);
+  };
+
+  return (
+    <div
+      className="relative mt-7 w-full aspect-[16/10] overflow-hidden rounded-2xl border border-[#8B1538]/10 bg-[#FCF8F9] shadow-sm sm:aspect-[2/1] lg:aspect-[21/9]"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
+      {images.map((src, index) => (
+        <img
+          key={src}
+          src={src}
+          alt={`Project visual reference ${index + 1}`}
+          className={`absolute inset-0 h-full w-full object-contain px-10 py-2 transition-opacity duration-500 sm:px-14 sm:py-2 lg:px-16 lg:py-3 ${index === currentIndex ? "opacity-100" : "opacity-0"}`}
+        />
+      ))}
+      <button
+        type="button"
+        onClick={showPrevious}
+        aria-label="Previous project visual reference"
+        className="absolute left-3 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-[#8B1538]/10 bg-white text-[20px] text-[#8B1538] shadow-md transition-colors hover:bg-[#8B1538]/10 sm:left-4 sm:h-10 sm:w-10"
+      >
+        &#8249;
+      </button>
+      <button
+        type="button"
+        onClick={showNext}
+        aria-label="Next project visual reference"
+        className="absolute right-3 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-[#8B1538]/10 bg-white text-[20px] text-[#8B1538] shadow-md transition-colors hover:bg-[#8B1538]/10 sm:right-4 sm:h-10 sm:w-10"
+      >
+        &#8250;
+      </button>
     </div>
   );
 }
@@ -147,7 +232,15 @@ export default function CoursePageTemplate({ course = createBlankCourseData("", 
     heroPills = [],
     downloadMaterial,
     sections = NEUTRAL_COURSE_SECTIONS,
+    syllabusTitle = "Syllabus",
+    syllabusTitleAccent = "",
+    syllabusDescription = "",
     syllabusModules = [],
+    whyDataAnalytics,
+    whoIsThisCourseFor,
+    courseFeeSection,
+    projectsSection,
+    whatYoullLearnSection,
     reviewImages = [],
     formCourseName = "",
     overviewCards = [],
@@ -162,6 +255,16 @@ export default function CoursePageTemplate({ course = createBlankCourseData("", 
   const descriptionRef = useRef(null);
   const [isDescriptionClamped, setIsDescriptionClamped] = useState(false);
   const [isDescriptionModalOpen, setIsDescriptionModalOpen] = useState(false);
+
+  const sectionMeta = (fallbackId, fallbackEyebrow, aliases = []) => {
+    const match =
+      sections.find((section) => section.id === fallbackId) ||
+      aliases.map((alias) => sections.find((section) => section.id === alias)).find(Boolean);
+    return {
+      id: match?.id || fallbackId,
+      eyebrow: match?.eyebrow || fallbackEyebrow,
+    };
+  };
 
   useEffect(() => {
     const el = descriptionRef.current;
@@ -291,7 +394,7 @@ export default function CoursePageTemplate({ course = createBlankCourseData("", 
       {/* Course navigation card */}
       <div className="flow-root bg-[#FCF8F9] px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
-          <StickyCourseNav sections={sections} />
+          <StickyCourseNav sections={sections} downloadMaterial={downloadMaterial} />
         </div>
       </div>
 
@@ -336,12 +439,303 @@ export default function CoursePageTemplate({ course = createBlankCourseData("", 
         </div>
       </section>
 
-      <Section id="syllabus" eyebrow="Learning path" title="Syllabus" className="bg-white">
-        <p className="mb-4 text-[15px] leading-relaxed text-[#555555]">{PLACEHOLDER}</p>
-        <SyllabusTabs modules={syllabusModules} />
+
+      <section className="bg-[#FCF8F9] px-4 pb-5 pt-0 font-sans sm:px-6 sm:pb-6 lg:px-8 lg:pb-7" id={sectionMeta("syllabus", "Learning path").id}>
+        <div className="mx-auto max-w-7xl">
+          <div className="w-full max-w-none rounded-3xl border border-[#8B1538]/10 bg-white px-6 py-3 shadow-sm sm:px-8 sm:py-4 lg:px-10 lg:py-5">
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#8B1538] sm:text-sm">
+              {sectionMeta("syllabus", "Learning path").eyebrow}
+            </p>
+
+            <h4 className="text-[24px] font-bold leading-[1.2] tracking-tight text-[#102A43] sm:text-[30px] lg:text-[36px]">
+              {syllabusTitle}
+              {syllabusTitleAccent ? (
+                <>
+                  {" "}
+                  <span className="text-[#8B1538]">{syllabusTitleAccent}</span>
+                </>
+              ) : null}
+            </h4>
+
+            <div className="mt-7 space-y-5 text-[15px] leading-7 text-gray-700 sm:text-base sm:leading-8">
+              <p>{syllabusDescription || PLACEHOLDER}</p>
+            </div>
+
+            <SyllabusTabs modules={syllabusModules} />
+          </div>
+        </div>
+      </section>
+
+      {whyDataAnalytics && (
+        <section className="bg-[#FCF8F9] px-4 pb-5 pt-0 font-sans sm:px-6 sm:pb-6 lg:px-8 lg:pb-7" id="why-data-analytics">
+          <div className="mx-auto max-w-7xl">
+            <div className="w-full max-w-none rounded-3xl border border-[#8B1538]/10 bg-white px-6 py-3 shadow-sm sm:px-8 sm:py-4 lg:px-10 lg:py-5">
+              <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#8B1538] sm:text-sm">
+                {whyDataAnalytics.eyebrow}
+              </p>
+
+              <h4 className="text-[24px] font-bold leading-[1.2] tracking-tight text-[#102A43] sm:text-[30px] lg:text-[36px]">
+                {"Learn Data Analytics. "}
+                <span className="text-[#8B1538]">Solve Real Problems. Build Your Career.</span>
+              </h4>
+
+              <div className="mt-7 space-y-5 text-[15px] leading-7 text-gray-700 sm:text-base sm:leading-8">
+                {(whyDataAnalytics.paragraphs || []).map((paragraph, index) => (
+                  <p key={index}>{paragraph}</p>
+                ))}
+              </div>
+
+              <div className="mt-7 w-full overflow-x-auto rounded-2xl border border-[#8B1538]/15">
+                <table className="w-full min-w-[720px] border-collapse text-left text-sm sm:text-base">
+                  <thead className="bg-[#F8F0F2] text-[#8B1538]">
+                    <tr>
+                      {(whyDataAnalytics.tableHeaders || []).map((header, index, arr) => (
+                        <th
+                          key={header}
+                          className={`${index < arr.length - 1 ? "border-r border-[#8B1538]/15 " : ""}px-5 py-4 font-bold`}
+                        >
+                          {header}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody className="bg-white text-[#102A43]">
+                    {(whyDataAnalytics.tableRows || []).map((row, rowIndex) => (
+                      <tr key={rowIndex} className="border-t border-[#8B1538]/10">
+                        {row.map((cell, cellIndex) => (
+                          <td
+                            key={cellIndex}
+                            className={`${cellIndex < row.length - 1 ? "border-r border-[#8B1538]/10 " : ""}px-5 py-4`}
+                          >
+                            {cell}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {whoIsThisCourseFor && (
+        <section className="bg-[#FCF8F9] px-4 pb-5 pt-0 font-sans sm:px-6 sm:pb-6 lg:px-8 lg:pb-7" id="who-is-this-course-for">
+          <div className="mx-auto max-w-7xl">
+            <div className="w-full max-w-none rounded-3xl border border-[#8B1538]/10 bg-white px-6 py-3 shadow-sm sm:px-8 sm:py-4 lg:px-10 lg:py-5">
+              <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#8B1538] sm:text-sm">
+                {whoIsThisCourseFor.eyebrow}
+              </p>
+
+              <h4 className="text-[24px] font-bold leading-[1.2] tracking-tight text-[#102A43] sm:text-[30px] lg:text-[36px]">
+                {"Your Background Doesn’t Define "}
+                <span className="text-[#8B1538]">Your Future in Data Analytics</span>
+              </h4>
+
+              <div className="mt-7 space-y-5 text-[15px] leading-7 text-gray-700 sm:text-base sm:leading-8">
+                <p>{whoIsThisCourseFor.description}</p>
+              </div>
+
+              <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {[
+                  "Students after 12th who want to develop analytical and technical skills early.",
+                  "Fresh graduates who want to bridge academic learning and practical skills.",
+                  "Working professionals who want to improve reporting, automation and analysis.",
+                  "Career switchers exploring opportunities in data-driven roles.",
+                  "Business owners who want to make smarter decisions using business data.",
+                  "Non-IT beginners who want to learn from the basics without previous programming experience.",
+                ].map((item) => (
+                  <div
+                    key={item}
+                    className="flex items-start gap-3 rounded-2xl border border-[#8B1538]/10 bg-[#FCF8F9] p-4"
+                  >
+                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#8B1538] text-white">
+                      ✓
+                    </span>
+                    <p className="text-[15px] leading-6 text-[#102A43]">
+                      {item}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {courseFeeSection && (
+        <section className="bg-[#FCF8F9] px-4 pb-5 pt-0 font-sans sm:px-6 sm:pb-6 lg:px-8 lg:pb-7" id="course-fee">
+          <div className="mx-auto max-w-7xl">
+            <div className="w-full max-w-none rounded-3xl border border-[#8B1538]/10 bg-white px-6 py-3 shadow-sm sm:px-8 sm:py-4 lg:px-10 lg:py-5">
+              <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#8B1538] sm:text-sm">
+                {courseFeeSection.eyebrow}
+              </p>
+
+              <h4 className="text-[24px] font-bold leading-[1.2] tracking-tight text-[#102A43] sm:text-[30px] lg:text-[36px]">
+                {courseFeeSection.title}{" "}
+                <span className="text-[#8B1538]">{courseFeeSection.titleAccent}</span>
+              </h4>
+
+              <div className="mt-7 space-y-5 text-[15px] leading-7 text-gray-700 sm:text-base sm:leading-8">
+                <p>{courseFeeSection.description}</p>
+              </div>
+
+              <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+                {(courseFeeSection.cards || []).map((card) => {
+                  const iconCfg = COURSE_FEE_ICONS[card.icon] || COURSE_FEE_ICONS.rupee;
+                  const Icon = iconCfg.Icon;
+                  return (
+                    <article
+                      key={card.title}
+                      className="flex h-full flex-col justify-start rounded-2xl border border-gray-100 bg-white p-5 md:p-6 shadow-[0_8px_24px_rgba(16,42,67,0.10)] transition-transform duration-300 hover:-translate-y-1 hover:shadow-md"
+                    >
+                      <div className="flex items-center gap-4 mb-3">
+                        <div
+                          className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${iconCfg.bg}`}
+                        >
+                          <Icon
+                            className={`h-6 w-6 ${iconCfg.color}`}
+                            stroke={2}
+                            aria-hidden="true"
+                          />
+                        </div>
+                        <h3 className="text-base md:text-[17px] font-bold leading-snug text-[#102A43] text-left">
+                          {card.title}
+                        </h3>
+                      </div>
+                      <p className={`text-sm ${card.bold ? "md:text-[16px] font-bold text-[#102A43]" : "md:text-[14px] font-normal text-slate-700"} leading-relaxed text-left`}>
+                        {card.value}
+                      </p>
+                    </article>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {projectsSection && (
+        <section className="bg-[#FCF8F9] px-4 pb-5 pt-0 font-sans sm:px-6 sm:pb-6 lg:px-8 lg:pb-7" id="projects">
+          <div className="mx-auto max-w-7xl">
+            <div className="w-full max-w-none rounded-3xl border border-[#8B1538]/10 bg-white px-6 py-3 shadow-sm sm:px-8 sm:py-4 lg:px-10 lg:py-5">
+              <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#8B1538] sm:text-sm">
+                {projectsSection.eyebrow}
+              </p>
+
+              <h4 className="text-[24px] font-bold leading-[1.2] tracking-tight text-[#102A43] sm:text-[30px] lg:text-[36px]">
+                {projectsSection.title}{" "}
+                <span className="text-[#8B1538]">{projectsSection.titleAccent}</span>
+              </h4>
+
+              <div className="mt-7 space-y-5 text-[15px] leading-7 text-gray-700 sm:text-base sm:leading-8">
+                <p>{projectsSection.description}</p>
+              </div>
+
+              <div className="mt-7 w-full overflow-x-auto rounded-2xl border border-[#8B1538]/15">
+                <table className="w-full min-w-[720px] border-collapse text-left text-sm sm:text-base">
+                  <thead className="bg-[#F8F0F2] text-[#8B1538]">
+                    <tr>
+                      {(projectsSection.tableHeaders || []).map((header, index, arr) => (
+                        <th
+                          key={header}
+                          className={`${index < arr.length - 1 ? "border-r border-[#8B1538]/15 " : ""}px-5 py-4 font-bold`}
+                        >
+                          {header}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody className="bg-white text-[#102A43]">
+                    {(projectsSection.tableRows || []).map((row, rowIndex) => (
+                      <tr key={rowIndex} className="border-t border-[#8B1538]/10">
+                        {row.map((cell, cellIndex) => (
+                          <td
+                            key={cellIndex}
+                            className={`${cellIndex < row.length - 1 ? "border-r border-[#8B1538]/10 " : ""}px-5 py-4`}
+                          >
+                            {cell}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="mt-8">
+                <h3 className="text-[20px] font-bold leading-tight text-[#8B1538] sm:text-[24px]">
+                  Project Visual References
+                </h3>
+                <ProjectImageCarousel />
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {whatYoullLearnSection && (
+        <section className="bg-[#FCF8F9] px-4 pb-5 pt-0 font-sans sm:px-6 sm:pb-6 lg:px-8 lg:pb-7" id="what-youll-learn">
+          <div className="mx-auto max-w-7xl">
+            <div className="w-full max-w-none rounded-3xl border border-[#8B1538]/10 bg-white px-6 py-3 shadow-sm sm:px-8 sm:py-4 lg:px-10 lg:py-5">
+              <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#8B1538] sm:text-sm">
+                {whatYoullLearnSection.eyebrow}
+              </p>
+
+              <h4 className="text-[24px] font-bold leading-[1.2] tracking-tight text-[#102A43] sm:text-[30px] lg:text-[36px]">
+                {whatYoullLearnSection.title}{" "}
+                <span className="text-[#8B1538]">{whatYoullLearnSection.titleAccent}</span>
+              </h4>
+
+              <div className="mt-7 space-y-5 text-[15px] leading-7 text-gray-700 sm:text-base sm:leading-8">
+                <p>{whatYoullLearnSection.description}</p>
+              </div>
+
+              <div className="mt-7 w-full overflow-x-auto rounded-2xl border border-[#8B1538]/15">
+                <table className="w-full min-w-[720px] border-collapse text-left text-sm sm:text-base">
+                  <thead className="bg-[#F8F0F2] text-[#8B1538]">
+                    <tr>
+                      {(whatYoullLearnSection.tableHeaders || []).map((header, index, arr) => (
+                        <th
+                          key={header}
+                          className={`${index < arr.length - 1 ? "border-r border-[#8B1538]/15 " : ""}px-5 py-4 font-bold`}
+                        >
+                          {header}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody className="bg-white text-[#102A43]">
+                    {(whatYoullLearnSection.tableRows || []).map((row, rowIndex) => (
+                      <tr key={rowIndex} className="border-t border-[#8B1538]/10">
+                        {row.map((cell, cellIndex) => (
+                          <td
+                            key={cellIndex}
+                            className={`${cellIndex < row.length - 1 ? "border-r border-[#8B1538]/10 " : ""}px-5 py-4`}
+                          >
+                            {cell}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      <Section id={sectionMeta("fees", "Fees").id} eyebrow={sectionMeta("fees", "Fees").eyebrow} title="Fee" className="bg-white">
+        <div className="mx-auto max-w-md rounded-3xl border border-[#8B1538]/10 bg-[#F8F0F2] p-8 text-center">
+          <p className="text-[13px] font-bold uppercase tracking-wider text-[#8B1538]">Course Fee</p>
+          <p className="mt-3 text-[32px] font-bold text-[#102A43]">{price || PLACEHOLDER}</p>
+          <p className="mt-2 text-[14px] text-[#555555]">{PLACEHOLDER}</p>
+        </div>
       </Section>
 
-      <Section id="faculty" eyebrow="Mentors" title="Faculty" className="bg-[#FCF8F9]">
+      <Section id={sectionMeta("faculty", "Mentors").id} eyebrow={sectionMeta("faculty", "Mentors").eyebrow} title="Faculty" className="bg-white">
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
           {(facultyCards.length ? facultyCards : [{ id: "empty" }, { id: "empty-2" }]).map((person) => (
             <div
@@ -362,76 +756,11 @@ export default function CoursePageTemplate({ course = createBlankCourseData("", 
         </div>
       </Section>
 
-      <Section id="overview" eyebrow="Course details" title="Overview" className="bg-white">
+      <Section id={sectionMeta("career", "Outcomes").id} eyebrow={sectionMeta("career", "Outcomes").eyebrow} title="Career opportunities" className="bg-[#FCF8F9]">
         <InfoTable rows={tableRows} />
       </Section>
 
-      <Section id="objectives" eyebrow="Learning outcomes" title="Objectives" className="bg-[#FCF8F9]">
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-          {[0, 1, 2].map((index) => (
-            <div
-              key={index}
-              className="rounded-2xl border border-[#8B1538]/10 bg-white p-6 shadow-sm"
-            >
-              <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-[#F8F0F2] text-[#8B1538]">
-                <span className="text-sm font-light">{PLACEHOLDER}</span>
-              </div>
-              <p className="text-[15px] font-semibold text-[#102A43]">{PLACEHOLDER}</p>
-              <p className="mt-2 text-[14px] leading-relaxed text-[#555555]">{PLACEHOLDER}</p>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      <Section id="curriculum" eyebrow="What you will learn" title="Curriculum" className="bg-white">
-        <InfoTable rows={tableRows} />
-      </Section>
-
-      <Section id="who-is-it-for" eyebrow="Eligibility" title="Who is it for?" className="bg-[#FCF8F9]">
-        <ul className="space-y-3">
-          {(listItems.length ? listItems : [{ id: "empty" }]).map((item) => (
-            <li
-              key={item.id}
-              className="flex items-start gap-3 rounded-xl border border-[#8B1538]/10 bg-white px-5 py-4 text-[14px] text-[#555555]"
-            >
-              <span className="mt-0.5 font-bold text-[#8B1538]">•</span>
-              <span>{item.text || PLACEHOLDER}</span>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section id="requirements" eyebrow="Prerequisites" title="Minimum requirements" className="bg-white">
-        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {(listItems.length ? listItems : [{ id: "empty" }]).map((item) => (
-            <li
-              key={item.id}
-              className="flex items-start gap-3 rounded-xl bg-[#F8F0F2] px-5 py-4 text-[14px] text-[#555555]"
-            >
-              <span className="mt-0.5 font-bold text-[#8B1538]">✓</span>
-              <span>{item.text || PLACEHOLDER}</span>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section id="what-you-get" eyebrow="Inclusions" title="What you get" className="bg-[#FCF8F9]">
-        <InfoTable rows={tableRows} />
-      </Section>
-
-      <Section id="fees" eyebrow="Investment" title="Fee" className="bg-white">
-        <div className="mx-auto max-w-md rounded-3xl border border-[#8B1538]/10 bg-[#F8F0F2] p-8 text-center">
-          <p className="text-[13px] font-bold uppercase tracking-wider text-[#8B1538]">Course Fee</p>
-          <p className="mt-3 text-[32px] font-bold text-[#102A43]">{price || PLACEHOLDER}</p>
-          <p className="mt-2 text-[14px] text-[#555555]">{PLACEHOLDER}</p>
-        </div>
-      </Section>
-
-      <Section id="career" eyebrow="Outcomes" title="Career opportunities" className="bg-[#FCF8F9]">
-        <InfoTable rows={tableRows} />
-      </Section>
-
-      <Section id="certifications" eyebrow="Credentials" title="Certifications" className="bg-white">
+      <Section id={sectionMeta("certification", "Credentials", ["certifications"]).id} eyebrow={sectionMeta("certification", "Credentials", ["certifications"]).eyebrow} title="Certifications" className="bg-white">
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
           {(certificates.length ? certificates : [{ id: "empty" }, { id: "empty-2" }]).map((cert) => (
             <div
@@ -451,53 +780,7 @@ export default function CoursePageTemplate({ course = createBlankCourseData("", 
         </div>
       </Section>
 
-      <Section id="reviews" eyebrow="Testimonials" title="Reviews" className="bg-[#FCF8F9]">
-        <CourseReviewSlider reviews={reviewImages} />
-      </Section>
-
-      <Section id="tools" eyebrow="Toolkit" title="Tools" className="bg-white">
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-          {(toolItems.length ? toolItems : Array.from({ length: 6 }, (_, i) => ({ id: i }))).map((tool) => (
-            <div
-              key={tool.id}
-              className="flex h-24 items-center justify-center rounded-2xl border border-[#8B1538]/10 bg-[#F8F0F2] p-4 text-center"
-            >
-              {tool.image ? (
-                <img src={tool.image} alt={tool.name || ""} className="max-h-12 max-w-full object-contain" />
-              ) : (
-                <span className="text-[13px] text-[#8B1538]/50">{tool.name || PLACEHOLDER}</span>
-              )}
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      <Section id="why-viskool" eyebrow="Why Viskool" title="Why learn with us" className="bg-[#FCF8F9]">
-        <InfoTable rows={tableRows} />
-      </Section>
-
-      <Section id="timings" eyebrow="Schedule" title="Mode & timings" className="bg-white">
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {[0, 1, 2, 3].map((index) => (
-            <div
-              key={index}
-              className="rounded-2xl border border-[#8B1538]/10 bg-[#F8F0F2] p-6 text-center"
-            >
-              <p className="text-[15px] font-semibold text-[#102A43]">{PLACEHOLDER}</p>
-              <p className="mt-2 text-[13px] text-[#555555]">{PLACEHOLDER}</p>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      <Section id="cta" eyebrow="Get in touch" title="Ready to start?" className="bg-[#FCF8F9]">
-        <div className="mx-auto max-w-2xl">
-          <p className="mb-6 text-center text-[15px] leading-relaxed text-[#555555]">{PLACEHOLDER}</p>
-          <DigitalMarketingLeadForm courseName={formCourseName} />
-        </div>
-      </Section>
-
-      <Section id="faq" eyebrow="Help" title="FAQ" className="bg-white">
+      <Section id={sectionMeta("faq", "Help").id} eyebrow={sectionMeta("faq", "Help").eyebrow} title="FAQ" className="bg-[#FCF8F9]">
         <div className="mx-auto max-w-3xl space-y-3">
           {(faqItems.length ? faqItems : [{ id: "empty" }]).map((item) => (
             <details
@@ -515,19 +798,6 @@ export default function CoursePageTemplate({ course = createBlankCourseData("", 
         </div>
       </Section>
 
-      <section id="conclusion" className="bg-[#FCF8F9] px-4 py-16 font-sans sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-7xl rounded-[32px] border border-[#8B1538]/10 bg-white p-8 text-center shadow-sm sm:p-12">
-          <p className="text-[13px] font-bold uppercase tracking-[0.2em] text-[#8B1538]">Conclusion</p>
-          <p className="mt-4 text-[15px] leading-relaxed text-[#555555]">{PLACEHOLDER}</p>
-          <button
-            type="button"
-            onClick={openContact}
-            className="mt-7 rounded-full bg-[#8B1538] px-7 py-3 text-[14px] font-bold text-white hover:bg-[#73152C]"
-          >
-            Enroll Now
-          </button>
-        </div>
-      </section>
 
       <FloatingCourseCTA price={price} oldPrice={oldPrice} />
 
