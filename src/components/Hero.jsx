@@ -1,7 +1,6 @@
-// Hero Section Component - Reusable Data-Driven Banner Carousel with Banner 3 Right-Side Media Container Animation
+﻿// Hero Section Component - Reusable Data-Driven Banner Carousel with Banner 3 Right-Side Media Container Animation
 import React, { useState, useEffect } from 'react';
 import ChristmasBannerSnow from './ChristmasBannerSnow.jsx';
-
 // Complete 5 Banner Slot Registry
 export const ALL_HERO_SLIDES = [
   {
@@ -35,10 +34,10 @@ export const ALL_HERO_SLIDES = [
     badge: 'TUITION',
     theme: 'dark',
     heading: 'Complete Learning Partner for School Academic Excellence',
-    subheading: 'Get expert one-to-one school tuition for Grades 5–12 across Kerala State, CBSE, ICSE, and IGCSE.',
+    subheading: 'Get expert one-to-one school tuition for Grades 5â€“12 across Kerala State, CBSE, ICSE, and IGCSE.',
     chips: [
-      'All Subjects · Grades 5–12',
-      'CBSE · ICSE · STATE · IGCSE',
+      'All Subjects Â· Grades 5â€“12',
+      'CBSE Â· ICSE Â· STATE Â· IGCSE',
       'Doubt Clearing & Regular Tests',
     ],
     overlayClass: '',
@@ -55,7 +54,7 @@ export const ALL_HERO_SLIDES = [
   },
   {
     id: 3,
-    isReady: true, // Banner 3 — Upskill & Career Program
+    isReady: true, // Banner 3 â€” Upskill & Career Program
     badge: 'UPSKILL',
     theme: 'dark', // Dark theme for full background image with left dark overlay
     heading: 'Launch a High-Paying Career with High-Demand Skills',
@@ -90,7 +89,7 @@ export const ALL_HERO_SLIDES = [
     heading: 'Expert Coaching for NEET, JEE & High Court Assistant Success',
     subheading: 'Expert mentors, regular practice tests, and personal guidance at every step. Walk into the exam with confidence.',
     chips: [
-      'Entrance Coaching · NEET/JEE',
+      'Entrance Coaching Â· NEET/JEE',
       'Government Exams',
     ],
     overlayClass: 'bg-gradient-to-r from-black/85 via-black/50 to-transparent sm:from-black/75 sm:via-black/40 sm:to-transparent',
@@ -389,7 +388,7 @@ export const Hero = ({ onActionClick, onOpenContact, onNavigate, courseSlides })
                     )}
                     <span>{slide.ctaPrimary.label}</span>
                     {!slide.ctaPrimary.hasPhoneIcon && (
-                      <span className="ml-1.5 text-base leading-none">→</span>
+                      <span className="ml-1.5 text-base leading-none">â†’</span>
                     )}
                   </button>
                 )}
@@ -428,7 +427,7 @@ export const Hero = ({ onActionClick, onOpenContact, onNavigate, courseSlides })
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-medium text-gray-200 sm:text-xs">
                 {slide.courseInfo.map((item, index) => (
                   <React.Fragment key={item}>
-                    {index > 0 && <span aria-hidden="true">•</span>}
+                    {index > 0 && <span aria-hidden="true">â€¢</span>}
                     <span>{item}</span>
                   </React.Fragment>
                 ))}
@@ -504,3 +503,5 @@ export const Hero = ({ onActionClick, onOpenContact, onNavigate, courseSlides })
     </section>
   );
 };
+
+

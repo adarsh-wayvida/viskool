@@ -1,6 +1,7 @@
 // Header Section Component - Glassmorphic Header with Navigation & Dropdowns
 import React, { useState, useEffect, useCallback } from 'react';
 import { UsersRound } from 'lucide-react';
+import { DotLottieReact } from '@lottiefiles/dotlottie-react';
 import { CourseSearchModal } from './CourseSearchModal.jsx';
 
 const COURSE_CATEGORIES_WITH_ITEMS = [
@@ -111,6 +112,7 @@ const COURSE_SEARCH_ITEMS = COURSE_CATEGORIES_WITH_ITEMS.flatMap((category, cate
 export const Header = ({ navLinks, onOpenContact, onActionClick, onNavigate, currentPage = 'home', hideOnDeepScroll = false }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isCourseSearchOpen, setIsCourseSearchOpen] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null); // 'Courses' | 'About Us' | null
   const [openMobileDropdown, setOpenMobileDropdown] = useState(null); // mobile accordion state
   const [openNestedDropdown, setOpenNestedDropdown] = useState(null); // nested accordion state
@@ -119,6 +121,19 @@ export const Header = ({ navLinks, onOpenContact, onActionClick, onNavigate, cur
   const [isHidden, setIsHidden] = useState(false);
   const closeTimerRef = React.useRef(null);
   const closeCourseSearch = useCallback(() => setIsCourseSearchOpen(false), []);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia) return;
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setPrefersReducedMotion(media.matches);
+    update();
+    if (media.addEventListener) media.addEventListener("change", update);
+    else media.addListener(update);
+    return () => {
+      if (media.removeEventListener) media.removeEventListener("change", update);
+      else media.removeListener(update);
+    };
+  }, []);
 
   useEffect(() => {
     let lastScrollY = window.scrollY;
@@ -202,12 +217,37 @@ export const Header = ({ navLinks, onOpenContact, onActionClick, onNavigate, cur
                 if (onNavigate) onNavigate('home');
               }}
               className="flex items-center gap-2 group cursor-pointer"
+              aria-label="Go to homepage"
             >
+              {/* Temporary Christmas logo replacement: swap back to the original <img> below after the season. */}
+              {/*
               <img 
                 src="/viskool-logo.png" 
                 alt="Viskool" 
                 className="h-5 sm:h-6 md:h-7 w-auto object-contain hover:opacity-90 transition-opacity"
               />
+              */}
+              <span className="relative block flex-shrink-0 h-5 sm:h-6 md:h-7 overflow-visible">
+                {/* Sizer preserves the exact original logo slot dimensions (prevents navbar layout shift). */}
+                <img
+                  src="/viskool-logo.png"
+                  alt=""
+                  aria-hidden="true"
+                  className="block h-5 sm:h-6 md:h-7 w-auto object-contain opacity-0 pointer-events-none select-none"
+                />
+                {/* Inner wrapper is absolutely centered and scaled so the Lottie wordmark matches the original logo width; overflow stays visible so the Santa/sleigh/gifts are not cropped. */}
+                <span
+                  className="absolute left-1/2 top-1/2 aspect-[1125/647] -translate-x-1/2 -translate-y-1/2"
+                  style={{ width: "109.14%" }}
+                >
+                  <DotLottieReact
+                    src="/lottie/viskool-christmas.lottie"
+                    autoplay={!prefersReducedMotion}
+                    loop={!prefersReducedMotion}
+                    style={{ width: "100%", height: "100%" }}
+                  />
+                </span>
+              </span>
             </a>
           </div>
 
