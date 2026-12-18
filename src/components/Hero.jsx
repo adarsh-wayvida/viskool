@@ -1,5 +1,6 @@
 // Hero Section Component - Reusable Data-Driven Banner Carousel with Banner 3 Right-Side Media Container Animation
 import React, { useState, useEffect } from 'react';
+import ChristmasBannerSnow from './ChristmasBannerSnow.jsx';
 
 // Complete 5 Banner Slot Registry
 export const ALL_HERO_SLIDES = [
@@ -299,6 +300,9 @@ export const Hero = ({ onActionClick, onOpenContact, onNavigate, courseSlides })
             <div className={`hero-image-overlay absolute inset-0 ${slide.overlayClass || 'bg-black/60 sm:bg-transparent'}`} />
           )}
         </div>
+
+        {/* Temporary Christmas snow overlay (landing hero only). Disable via ENABLE_CHRISTMAS_BANNER_SNOW in ChristmasBannerSnow.jsx */}
+        <ChristmasBannerSnow />
 
         {/* Left-Aligned Text Overlay Content */}
         <div className={`relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full items-center ${slide.rightMedia ? `grid gap-6 ${slide.rightMediaWide ? 'lg:grid-cols-[0.9fr_1.1fr] lg:gap-12' : 'lg:grid-cols-2 lg:gap-10'}` : 'flex justify-start'}`}>
