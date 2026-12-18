@@ -73,14 +73,14 @@ const COURSE_CATEGORIES_WITH_ITEMS = [
       'Full Stack Web Development (React & Node)',
       'Python Programming & AI Basics',
       'Data Analytics & Excel Masterclass',
-      'AI-Integrated Data Analytics Course in India – Live Online Training',
+      'AI-Integrated Data Analytics',
     ]
   }
 ];
 
 const COURSE_THUMBNAILS = {
   'AI Integrated Digital Marketing': '/images/digital-marketing-preview.webp',
-  'AI-Integrated Data Analytics Course in India – Live Online Training': '/images/digital-growth-symbol.webp',
+  'AI-Integrated Data Analytics': '/images/digital-growth-symbol.webp',
 };
 
 const DEMO_COURSE_IMAGES = [
@@ -92,7 +92,7 @@ const DEMO_COURSE_IMAGES = [
 
 const COURSE_ROUTES = {
   'AI Integrated Digital Marketing': '/courses/ai-integrated-digital-marketing',
-  'AI-Integrated Data Analytics Course in India – Live Online Training': '/courses/ai-integrated-data-analytics',
+  'AI-Integrated Data Analytics': '/courses/ai-integrated-data-analytics',
 };
 
 const getCourseRoute = (courseName) => COURSE_ROUTES[courseName] || null;

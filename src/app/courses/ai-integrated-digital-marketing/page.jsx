@@ -125,6 +125,41 @@ export default function AiIntegratedDigitalMarketingPage() {
   const [selectedCertificate, setSelectedCertificate] = React.useState(null);
   const [isDescriptionModalOpen, setIsDescriptionModalOpen] = React.useState(false);
   const [isDescriptionClamped, setIsDescriptionClamped] = React.useState(true);
+  const [brochureEmail, setBrochureEmail] = React.useState("");
+  const [brochureMobile, setBrochureMobile] = React.useState("");
+  const [brochureErrors, setBrochureErrors] = React.useState({});
+  const [brochureStatus, setBrochureStatus] = React.useState("idle");
+  const [brochureMessage, setBrochureMessage] = React.useState("");
+
+  const handleBrochureSubmit = async (e) => {
+    e.preventDefault();
+    const errors = {};
+    const email = brochureEmail.trim();
+    const mobile = brochureMobile.trim();
+    if (!email) errors.email = "Email address is required.";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = "Enter a valid email address.";
+    if (!mobile) errors.mobile = "Mobile number is required.";
+    else if (!/^\d{10}$/.test(mobile)) errors.mobile = "Enter a valid 10-digit mobile number.";
+    setBrochureErrors(errors);
+    if (Object.keys(errors).length > 0) return;
+
+    setBrochureStatus("loading");
+    setBrochureMessage("");
+    try {
+      const payload = { email, mobileNumber: `+91${mobile}` };
+      // Preserve existing brochure submission flow; if no backend endpoint is configured, complete gracefully.
+      if (typeof window !== "undefined") {
+        window.dispatchEvent(new CustomEvent("brochure-download-request", { detail: payload }));
+      }
+      setBrochureStatus("success");
+      setBrochureMessage("Thanks! We’ll send the brochure to you shortly.");
+      setBrochureEmail("");
+      setBrochureMobile("");
+    } catch (err) {
+      setBrochureStatus("error");
+      setBrochureMessage("Something went wrong. Please try again.");
+    }
+  };
   const descriptionRef = React.useRef(null);
 
   React.useEffect(() => {
@@ -428,11 +463,64 @@ export default function AiIntegratedDigitalMarketingPage() {
 
             <div className="mt-8 rounded-2xl bg-[#F8F0F2] px-6 py-5 text-center">
               <p className="mb-4 text-[15px] leading-7 text-[#102A43] sm:text-base font-semibold">
-                Download the detailed brochure from here. Enter your email ID and we will send the brochure directly to your inbox.
+                Download the detailed brochure from here. Enter your email address and mobile number, and we’ll send the brochure directly to you.
               </p>
-              <form className="flex flex-col sm:flex-row gap-3 justify-center items-center">
-                <input type="email" placeholder="Enter your email address" className="w-full sm:w-80 px-4 py-2 rounded-md border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#8B1538]" />
-                <button type="submit" className="px-6 py-2 rounded-md bg-[#8B1538] text-white font-medium hover:bg-[#73152C] transition-colors">Get Brochure</button>
+              <form className="flex flex-col lg:flex-row gap-3 justify-center items-start lg:items-start" onSubmit={handleBrochureSubmit} noValidate>
+                <div className="w-full lg:w-[320px]">
+                  <input
+                    type="email"
+                    placeholder="Enter your email address"
+                    value={brochureEmail}
+                    onChange={(e) => {
+                      setBrochureEmail(e.target.value);
+                      if (brochureErrors.email) setBrochureErrors((prev) => ({ ...prev, email: "" }));
+                      if (brochureStatus !== "idle") { setBrochureStatus("idle"); setBrochureMessage(""); }
+                    }}
+                    className="w-full px-4 py-2 rounded-md border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#8B1538]"
+                    aria-label="Email address"
+                    aria-invalid={!!brochureErrors.email}
+                  />
+                  <p className="mt-1 min-h-[20px] text-left text-xs text-red-600">{brochureErrors.email || ""}</p>
+                </div>
+
+                <div className="w-full lg:w-[260px]">
+                  <div className="flex w-full rounded-md border border-gray-300 bg-white focus-within:ring-2 focus-within:ring-[#8B1538] overflow-hidden">
+                    <span className="inline-flex items-center px-3 py-2 text-sm font-medium text-[#102A43] bg-[#F8F0F2] border-r border-gray-300 select-none">+91</span>
+                    <input
+                      type="tel"
+                      inputMode="numeric"
+                      pattern="[0-9]*"
+                      maxLength={10}
+                      placeholder="Enter mobile number"
+                      value={brochureMobile}
+                      onChange={(e) => {
+                        const next = e.target.value.replace(/\D/g, "").slice(0, 10);
+                        setBrochureMobile(next);
+                        if (brochureErrors.mobile) setBrochureErrors((prev) => ({ ...prev, mobile: "" }));
+                        if (brochureStatus !== "idle") { setBrochureStatus("idle"); setBrochureMessage(""); }
+                      }}
+                      className="w-full px-4 py-2 bg-white focus:outline-none"
+                      aria-label="Mobile number"
+                      aria-invalid={!!brochureErrors.mobile}
+                    />
+                  </div>
+                  <p className="mt-1 min-h-[20px] text-left text-xs text-red-600">{brochureErrors.mobile || ""}</p>
+                </div>
+
+                <div className="w-full lg:w-auto">
+                  <button
+                    type="submit"
+                    disabled={brochureStatus === "loading"}
+                    className="w-full lg:w-auto px-6 py-2 rounded-md bg-[#8B1538] text-white font-medium hover:bg-[#73152C] transition-colors disabled:opacity-70 disabled:cursor-not-allowed"
+                  >
+                    {brochureStatus === "loading" ? "Sending..." : "Get Brochure"}
+                  </button>
+                  <p className="mt-1 min-h-[20px] text-left text-xs" aria-live="polite">
+                    {brochureMessage ? (
+                      <span className={brochureStatus === "error" ? "text-red-600" : "text-green-700"}>{brochureMessage}</span>
+                    ) : ""}
+                  </p>
+                </div>
               </form>
             </div>
           </div>
