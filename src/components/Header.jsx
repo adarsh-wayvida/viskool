@@ -1,5 +1,6 @@
 // Header Section Component - Glassmorphic Header with Navigation & Dropdowns
 import React, { useState, useEffect, useCallback } from 'react';
+import { UsersRound } from 'lucide-react';
 import { CourseSearchModal } from './CourseSearchModal.jsx';
 
 const COURSE_CATEGORIES_WITH_ITEMS = [
@@ -391,7 +392,15 @@ export const Header = ({ navLinks, onOpenContact, onActionClick, onNavigate, cur
             {/* Join Community Button */}
             <button
               onClick={() => onActionClick('Join our WhatsApp Community')}
-              className="inline-flex items-center justify-center flex-shrink-0 whitespace-nowrap border-2 border-[#15803D] text-[#15803D] hover:bg-[#15803D] hover:text-white font-bold text-xs sm:text-sm md:text-[15px] px-5 sm:px-6 py-2 sm:py-2.5 rounded-full transition-all duration-200 active:scale-95 shadow-sm"
+              aria-label="Join our Community"
+              title="Join our Community"
+              className="sm:hidden inline-flex items-center justify-center flex-shrink-0 w-10 h-10 rounded-full bg-white border-[1.5px] border-[#15803D] text-[#15803D] hover:bg-[#15803D] hover:text-white transition-colors active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#15803D]/40"
+            >
+              <UsersRound className="w-[18px] h-[18px]" aria-hidden="true" />
+            </button>
+            <button
+              onClick={() => onActionClick('Join our WhatsApp Community')}
+              className="hidden sm:inline-flex items-center justify-center flex-shrink-0 whitespace-nowrap border-2 border-[#15803D] text-[#15803D] hover:bg-[#15803D] hover:text-white font-bold text-xs sm:text-sm md:text-[15px] px-5 sm:px-6 py-2 sm:py-2.5 rounded-full transition-all duration-200 active:scale-95 shadow-sm"
             >
               Join our Community
             </button>

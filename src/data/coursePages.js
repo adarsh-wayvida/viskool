@@ -88,9 +88,12 @@ export const AI_INTEGRATED_DATA_ANALYTICS_COURSE = {
     { id: "course-fee", label: "Course Fee" },
     { id: "projects", label: "Projects", eyebrow: "Projects" },
     { id: "what-youll-learn", label: "What You’ll Learn" },
-    { id: "faculty", label: "Faculty", eyebrow: "Faculty" },
+    { id: "tools", label: "Tools" },
     { id: "career", label: "Career", eyebrow: "Career" },
-    { id: "certification", label: "Certification", eyebrow: "Certification" },
+    { id: "eligibility", label: "Eligibility" },
+    { id: "why-viskool", label: "Why VISKOOL?" },
+    { id: "how-it-works", label: "How It Works" },
+    { id: "cta", label: "Ready to Start?" },
     { id: "faq", label: "FAQ", eyebrow: "FAQ" },
   ],
   syllabusTitle: "Data Analytics Course Syllabus:",
@@ -170,6 +173,115 @@ export const AI_INTEGRATED_DATA_ANALYTICS_COURSE = {
       ["Statistical analysis", "Patterns, distributions and descriptive statistics."],
       ["Data storytelling", "Communicate insights in simple business language."],
       ["Career readiness", "Project portfolio and analyst interview preparation."]
+    ]
+  },
+  toolsSection: {
+    eyebrow: "6. TOOLS",
+    title: "Master the",
+    titleAccent: "Tools Behind Modern Data Analytics",
+    description: "Build hands-on proficiency with the essential tools used to clean, analyse, visualise and communicate data in modern analytics roles.",
+    tools: [
+      { name: "Excel", src: "/images/tools/data-analytics/excel.png" },
+      { name: "Power Query", src: "/images/tools/data-analytics/power-query.webp" },
+      { name: "MySQL", src: "/images/tools/data-analytics/mysql.png" },
+      { name: "SQL", src: "/images/tools/data-analytics/sql.png" },
+      { name: "Power BI", src: "/images/tools/data-analytics/power-bi.png" },
+      { name: "DAX", src: "/images/tools/data-analytics/dax.png" },
+      { name: "Python", src: "/images/tools/data-analytics/python.png" },
+      { name: "Pandas", src: "/images/tools/data-analytics/pandas.png" },
+      { name: "NumPy", src: "/images/tools/data-analytics/numpy.png" },
+      { name: "Google Colab", src: "/images/tools/data-analytics/google-colab.png" },
+      { name: "Jupyter", src: "/images/tools/data-analytics/jupyter.png" },
+      { name: "Matplotlib", src: "/images/tools/data-analytics/matplotlib.png" },
+      { name: "Seaborn", src: "/images/tools/data-analytics/seaborn.png" },
+      { name: "Plotly", src: "/images/tools/data-analytics/plotly.png" },
+      { name: "Anaconda", src: "/images/tools/data-analytics/anaconda.png" }
+    ]
+  },
+  careerOpportunitiesSection: {
+    eyebrow: "7. CAREER OPPORTUNITIES",
+    title: "Turn Your Data Analytics",
+    titleAccent: "Skills into Career Opportunities",
+    description: "From startups and IT companies to healthcare, finance, retail and e-commerce, organisations rely on data professionals to understand performance and make informed business decisions. Our data analyst training helps develop technical, analytical and presentation skills.",
+    cards: [
+      { icon: "chart", title: "Junior Data Analyst", label: "WHAT YOU’LL DO", description: "Clean data, perform analysis and prepare reports.", insetLabel: "INDICATIVE SALARY", insetValue: "₹3–5 LPA" },
+      { icon: "insights", title: "Associate Data Analyst", label: "WHAT YOU’LL DO", description: "Analyse business data and convert it into useful insights.", insetLabel: "INDICATIVE SALARY", insetValue: "₹4–6 LPA" },
+      { icon: "briefcase", title: "Junior Business Analyst", label: "WHAT YOU’LL DO", description: "Analyse business performance, workflows and processes.", insetLabel: "INDICATIVE SALARY", insetValue: "₹3.5–5 LPA" },
+      { icon: "report", title: "MIS Executive", label: "WHAT YOU’LL DO", description: "Prepare and maintain operational and management reports.", insetLabel: "INDICATIVE SALARY", insetValue: "To be confirmed" },
+      { icon: "kpi", title: "Reporting Analyst", label: "WHAT YOU’LL DO", description: "Monitor KPIs and create clear performance reports.", insetLabel: "INDICATIVE SALARY", insetValue: "To be confirmed" },
+      { icon: "dashboard", title: "Power BI Developer", label: "WHAT YOU’LL DO", description: "Build interactive dashboards and develop DAX measures.", insetLabel: "INDICATIVE SALARY", insetValue: "To be confirmed" },
+      { icon: "model", title: "BI Analyst", label: "WHAT YOU’LL DO", description: "Develop business intelligence solutions and data models.", insetLabel: "INDICATIVE SALARY", insetValue: "₹6–8 LPA with experience" },
+      { icon: "database", title: "SQL Analyst", label: "WHAT YOU’LL DO", description: "Query databases and retrieve data for business analysis.", insetLabel: "INDICATIVE SALARY", insetValue: "To be confirmed" }
+    ]
+  },
+  eligibilitySection: {
+    eyebrow: "8. ELIGIBILITY",
+    title: "What Do You Need to",
+    titleAccent: "Start Learning Data Analytics?",
+    description: "No previous coding or analytics experience is required. Basic computer and numerical skills are recommended for a smoother learning experience.",
+    cards: [
+      { icon: "school", title: "Previous Experience", text: "No previous coding or data analytics experience is required." },
+      { icon: "desktop", title: "Basic Skills", text: "Basic computer knowledge and numerical skills are recommended." },
+      { icon: "laptop", title: "Device & Internet", text: "A compatible laptop or desktop and a stable internet connection are required." },
+      { icon: "clock", title: "Learning Commitment", text: "Learners should have sufficient time to attend live training and complete regular practice." }
+    ],
+    note: "Formal admission criteria for students after 12th must be confirmed."
+  },
+  whyViskoolSection: {
+    eyebrow: "9. WHY VISKOOL?",
+    title: "What Makes",
+    titleAccent: "VISKOOL Different from Other Data Analytics Courses?",
+    description: "Learn through a structured, beginner-friendly program that combines live instruction, AI-integrated workflows, practical business projects and career-focused preparation.",
+    tableHeaders: ["Benefit", "Content"],
+    tableRows: [
+      ["Live, interactive learning", "60 structured live sessions."],
+      ["AI-integrated curriculum", "AI-assisted analytical workflows and coding."],
+      ["Practical business projects", "Three live projects and one capstone."],
+      ["Beginner-friendly learning path", "Excel fundamentals to SQL, Python and BI."],
+      ["Portfolio-focused training", "Dashboards, reports and practical projects."],
+      ["Career-oriented preparation", "Interview questions, assessment and presentations."]
+    ]
+  },
+  howItWorksSection: {
+    eyebrow: "10. HOW IT WORKS",
+    title: "Your Journey from",
+    titleAccent: "Beginner to Data Analytics Professional",
+    description: "Follow a structured learning journey that takes you from understanding the fundamentals to completing practical projects, building a professional portfolio and preparing for data analytics career opportunities.",
+    steps: [
+      { number: "01", title: "Book Your Free Demo", description: "Explore the course and clarify your learning goals.", icon: "calendar-check" },
+      { number: "02", title: "Enrol & Join Your Batch", description: "Complete enrolment and join your assigned live batch.", icon: "user-plus" },
+      { number: "03", title: "Learn Through Live Sessions", description: "Develop your skills through 60 structured live sessions.", icon: "monitor-play" },
+      { number: "04", title: "Complete Practical Projects", description: "Apply your knowledge through real business-focused projects.", icon: "folder-chart" },
+      { number: "05", title: "Build Your Career Profile", description: "Create your portfolio and prepare for data analyst interviews.", icon: "briefcase" }
+    ]
+  },
+  readyToStartSection: {
+    eyebrow: "11. READY TO START?",
+    title: "Your Future in Data Analytics Starts Here:",
+    titleAccent: "Book Your Free Demo Class",
+    description: "Turn your curiosity into a career in data analytics. Start building practical experience and analytical confidence with expert-led live training, AI-integrated learning and business projects.",
+    buttonText: "Talk to an Expert: Call Now",
+    courseName: "AI-Integrated Data Analytics"
+  },
+  faqSection: {
+    eyebrow: "12. FAQ",
+    title: "Data Analytics Course FAQs:",
+    titleAccent: "Straight Answers",
+    items: [
+      { question: "What is a Data Analytics course?", answer: "Learn to collect, clean, analyse and interpret data using Excel, SQL, Python and Power BI, turning raw information into actionable insights." },
+      { question: "What are the Data Analytics course fees at VISKOOL?", answer: "Proposed fee: ₹20,000 for three months. Contact the admission team to confirm current fees and payment options." },
+      { question: "What is the course duration?", answer: "Three months, 12 weeks and 60 live sessions, one hour per day, five days per week." },
+      { question: "Is this course suitable for beginners?", answer: "Yes. It starts with fundamentals, statistics and Excel before SQL, Power BI and Python." },
+      { question: "Can I join after 12th?", answer: "Students can learn foundational analytics skills after 12th. Confirm formal admission eligibility." },
+      { question: "Do I need coding knowledge?", answer: "No prior coding experience is required to follow the beginner curriculum. SQL and Python are introduced progressively." },
+      { question: "Which tools will I learn?", answer: "Excel, Power Query, MySQL, SQL, Power BI, DAX, Python, Pandas, NumPy, Matplotlib, Seaborn, Plotly and AI-assisted workflows." },
+      { question: "Will I work on practical projects?", answer: "Yes. Three live projects and one end-to-end capstone." },
+      { question: "Does VISKOOL provide certification?", answer: "Contact the admissions team to confirm the issuer and completion criteria." },
+      { question: "Does the course include placement assistance?", answer: "The curriculum includes interview preparation, portfolio development and practical assessment. Confirm additional placement assistance with admissions." },
+      { question: "Can I learn while working?", answer: "Live training is one hour per day, five days a week, plus practice. Check available batch timings." },
+      { question: "Is this course available in Kerala?", answer: "The proposed live online program is available to learners across India, including Kerala." },
+      { question: "Does the course include AI tools?", answer: "Yes. AI-assisted formulas, insights and coding are integrated, with emphasis on validating outputs." },
+      { question: "Can I attend a free demo?", answer: "Contact the admissions team to book a demo and discuss batches and the curriculum." }
     ]
   },
   syllabusModules: [
