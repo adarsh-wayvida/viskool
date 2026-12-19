@@ -58,6 +58,7 @@ export default function ChristmasBannerSnow() {
       wind: 0,
       windTarget: 0,
       windTick: 0,
+      autoBurstTimer: 2 + Math.random() * 3, // Auto burst timer
       lowPerf: false,
     };
 
@@ -126,10 +127,11 @@ export default function ChristmasBannerSnow() {
       while (state.particles.length < target) state.particles.push(makeFlake(rng, w, h, true));
     };
 
-    const spawnScatter = (x, y, count) => {
-      const n = Math.min(count, 10);
+    const spawnScatter = (x, y, count, fullCircle = false) => {
+      const n = Math.min(count, 12); // Slightly more particles for burst
       for (let i = 0; i < n; i++) {
-        const a = -Math.PI / 2 + (Math.random() - 0.5) * 1.4;
+        // Full circle math for bursts, top semi-circle for normal ground hits
+        const a = fullCircle ? Math.random() * Math.PI * 2 : -Math.PI / 2 + (Math.random() - 0.5) * 1.4;
         const sp = 16 + Math.random() * 30;
         state.scatters.push({
           x: x + (Math.random() - 0.5) * 10,
@@ -143,6 +145,10 @@ export default function ChristmasBannerSnow() {
         });
       }
       if (state.scatters.length > 70) state.scatters.splice(0, state.scatters.length - 70);
+    };
+
+    const spawnBurst = (x, y) => {
+      spawnScatter(x, y, 12, true);
     };
 
     const pileHeightAt = (x) => {
@@ -239,6 +245,13 @@ export default function ChristmasBannerSnow() {
       state.last = ts;
 
       ctx.clearRect(0, 0, state.w, state.h);
+
+      // Procedural bursts
+      state.autoBurstTimer -= dt;
+      if (state.autoBurstTimer <= 0) {
+        spawnBurst(Math.random() * state.w, state.h * 0.2 + Math.random() * (state.h * 0.6));
+        state.autoBurstTimer = 3 + Math.random() * 5;
+      }
 
       // gentle wind drift changes slowly
       state.windTick -= dt;
@@ -389,6 +402,13 @@ export default function ChristmasBannerSnow() {
     };
     document.addEventListener("visibilitychange", onVis);
 
+    const onPointerDown = (e) => {
+      const rect = parent.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      spawnBurst(x, y);
+    };
+
     // Pointer interaction (throttled). Listen on parent; canvas has pointer-events none.
     const onPointerMove = (e) => {
       const now = performance.now();
@@ -422,6 +442,7 @@ export default function ChristmasBannerSnow() {
       }
     };
 
+    parent.addEventListener("pointerdown", onPointerDown, { passive: true });
     parent.addEventListener("pointermove", onPointerMove, { passive: true });
     parent.addEventListener("pointerleave", onPointerLeave, { passive: true });
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -445,6 +466,7 @@ export default function ChristmasBannerSnow() {
       else window.removeEventListener("resize", resize);
       if (io) io.disconnect();
       document.removeEventListener("visibilitychange", onVis);
+      parent.removeEventListener("pointerdown", onPointerDown);
       parent.removeEventListener("pointermove", onPointerMove);
       parent.removeEventListener("pointerleave", onPointerLeave);
       window.removeEventListener("scroll", onScroll);
