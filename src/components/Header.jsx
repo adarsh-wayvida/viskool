@@ -235,10 +235,10 @@ export const Header = ({ navLinks, onOpenContact, onActionClick, onNavigate, cur
                   aria-hidden="true"
                   className="block h-5 sm:h-6 md:h-7 w-auto object-contain opacity-0 pointer-events-none select-none"
                 />
-                {/* Inner wrapper is absolutely centered and scaled so the Lottie wordmark matches the original logo width; overflow stays visible so the Santa/sleigh/gifts are not cropped. */}
+                {/* Inner wrapper is absolutely centered/scaled so the Lottie wordmark matches the original logo width; overflow stays visible so the Santa/sleigh/cap are not cropped. */}
                 <span
-                  className="absolute left-1/2 top-1/2 aspect-[1125/647] -translate-x-1/2 -translate-y-1/2"
-                  style={{ width: "109.14%" }}
+                  className="absolute left-1/2 top-1/2 aspect-square"
+                  style={{ width: "108%", transform: "translate(-50%, -42.5%)" }}
                 >
                   <DotLottieReact
                     src="/lottie/viskool-christmas.lottie"
