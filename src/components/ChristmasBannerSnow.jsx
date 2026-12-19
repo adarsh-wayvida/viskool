@@ -68,7 +68,7 @@ export default function ChristmasBannerSnow() {
         mobile ||
         (typeof navigator !== "undefined" && navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
       const maxParticles = mobile ? (lowPerf ? 25 : 35) : (lowPerf ? 60 : 80);
-      const maxPile = mobile ? 6 : 11; // visual max in px-ish units
+      const maxPile = mobile ? 16 : 28; // visual max in px-ish units
       return { mobile, lowPerf, maxParticles, maxPile };
     };
 
@@ -113,9 +113,7 @@ export default function ChristmasBannerSnow() {
       } else {
         const rng = makeRng(12345 + w);
         for (let i = 0; i < newCols; i++) {
-          const base = 1.2 + rng() * 2.0;
-          const wave = Math.sin(i * 0.28) * 0.7 + Math.sin(i * 0.11 + 0.6) * 0.9;
-          nextPile[i] = Math.max(0.6, Math.min(state.maxPile * 0.45, base + wave));
+          const base = 4.0 + rng() * 3.0; const wave = Math.sin(i * 0.15) * 3.0 + Math.sin(i * 0.05 + 0.6) * 4.0; nextPile[i] = Math.max(2.0, Math.min(state.maxPile * 0.6, base + wave));
         }
       }
       state.pile = nextPile;
@@ -203,7 +201,10 @@ export default function ChristmasBannerSnow() {
       }
       ctx.lineTo(state.w, state.h);
       ctx.closePath();
-      ctx.fillStyle = "rgba(255,255,255,0.78)";
+      const grad = ctx.createLinearGradient(0, state.h - state.maxPile, 0, state.h);
+      grad.addColorStop(0, "rgba(255,255,255,0.95)");
+      grad.addColorStop(1, "rgba(190,215,255,0.95)");
+      ctx.fillStyle = grad;
       ctx.fill();
       // soft top highlight
       ctx.beginPath();
@@ -263,8 +264,7 @@ export default function ChristmasBannerSnow() {
 
       // settle pile slowly after disturbances
       for (let i = 0; i < state.pile.length; i++) {
-        const base = 1.2 + Math.sin(i * 0.28) * 0.5 + Math.sin(i * 0.11 + 0.6) * 0.7;
-        const target = Math.max(0.6, Math.min(state.maxPile * 0.55, base));
+        const base = 4.0 + Math.sin(i * 0.15) * 3.0 + Math.sin(i * 0.05 + 0.6) * 4.0; const target = Math.max(2.0, Math.min(state.maxPile * 0.7, base));
         if (state.pile[i] > target) state.pile[i] += (target - state.pile[i]) * Math.min(1, dt * 0.35);
         else if (state.pile[i] < target) state.pile[i] += (target - state.pile[i]) * Math.min(1, dt * 0.08);
       }
