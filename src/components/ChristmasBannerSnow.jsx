@@ -206,6 +206,9 @@ export default function ChristmasBannerSnow() {
       grad.addColorStop(1, "rgba(190,215,255,0.95)");
       ctx.fillStyle = grad;
       ctx.fill();
+      ctx.fillStyle = "rgba(15, 15, 20, 0.4)";
+      ctx.fillRect(0, state.h - 3, state.w, 3);
+
       // soft top highlight
       ctx.beginPath();
       for (let i = 0; i < pile.length; i++) {
