@@ -36,10 +36,11 @@ const COURSE_CATEGORIES_WITH_ITEMS = [
     id: 'kerala-psc',
     name: 'Kerala PSC',
     items: [
-      'Kerala PSC LDC / UDC Coaching',
-      'Kerala PSC Sub-Inspector (SI) Batch',
-      'KAS (Kerala Administrative Service) Prep',
-      'Kerala PSC Online Coaching',
+      'KERALA PSC FREE COURSE',
+      'LDC-2027',
+      'English Grammar',
+      'Previous Questions',
+      'Syllabus',
     ]
   },
   {
@@ -95,7 +96,7 @@ const DEMO_COURSE_IMAGES = [
 const COURSE_ROUTES = {
   'AI Integrated Digital Marketing': '/courses/ai-integrated-digital-marketing',
   'AI-Integrated Data Analytics': '/courses/ai-integrated-data-analytics',
-  'Kerala PSC Online Coaching': '/courses/kerala-psc-online-coaching',
+  'KERALA PSC FREE COURSE': '/courses/kerala-psc-online-coaching',
 };
 
 const getCourseRoute = (courseName) => COURSE_ROUTES[courseName] || null;
@@ -326,7 +327,7 @@ export const Header = ({ navLinks, onOpenContact, onActionClick, onNavigate, cur
 
                           {/* Right Panel: Sub-items */}
                           {hoveredCategory && (
-                            <div className="p-5 bg-white min-w-[380px] animate-fadeIn">
+                            <div className="p-5 pr-8 bg-white min-w-fit animate-fadeIn">
                               
                               <div className="space-y-3.5">
                                 {hoveredCategory.items.map((itemTitle, idx) => (
@@ -345,7 +346,7 @@ export const Header = ({ navLinks, onOpenContact, onActionClick, onNavigate, cur
                                       }
                                       onActionClick(`Selected Course: ${itemTitle}`);
                                     }}
-                                    className="block text-[13.5px] text-gray-700 hover:text-[#8B1538] font-normal leading-snug transition-colors"
+                                    className="block text-[13.5px] text-gray-700 hover:text-[#8B1538] font-normal leading-snug transition-colors whitespace-nowrap"
                                   >
                                     {itemTitle}
                                   </a>

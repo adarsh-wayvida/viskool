@@ -526,7 +526,6 @@ export default function AiIntegratedDigitalMarketingPage() {
           </div>
         </div>
       </section>
-
       <section className="bg-[#FCF8F9] px-4 pb-5 pt-0 font-sans sm:px-6 sm:pb-6 lg:px-8 lg:pb-7" id="faculty">
         <div className="mx-auto max-w-7xl">
           <div className="w-full max-w-none rounded-3xl border border-[#8B1538]/10 bg-white px-6 py-5 shadow-sm sm:px-8 sm:py-6 lg:px-10 lg:py-8">
@@ -988,12 +987,115 @@ export default function AiIntegratedDigitalMarketingPage() {
         </div>
       </section>
 
+      <section className="bg-[#FCF8F9] px-4 pb-5 pt-0 font-sans sm:px-6 sm:pb-6 lg:px-8 lg:pb-7" id="tools">
+        <div className="mx-auto max-w-7xl">
+          <div className="w-full max-w-none rounded-3xl border border-[#8B1538]/10 bg-white px-6 py-3 shadow-sm sm:px-8 sm:py-4 lg:px-10 lg:py-5">
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#8B1538] sm:text-sm">
+              5. TOOLS
+            </p>
+
+            <h4 className="text-[24px] font-bold leading-[1.2] tracking-tight text-[#102A43] sm:text-[30px] lg:text-[36px]">
+                Master the <span className="text-[#8B1538]">Tools That Actually Get You Hired</span>
+              </h4>
+
+            <p className="mt-7 mb-8 text-[15px] leading-7 text-gray-700 sm:text-base sm:leading-8">
+              You will learn 12 core tools that marketing teams use every day, from ad managers to analytics and design.
+            </p>
+
+                        {/* Tools Carousel Grid */}
+            <div className="mt-10 overflow-hidden">
+              <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-x-6 gap-y-10 md:gap-x-8 md:gap-y-12 items-center justify-items-center opacity-80">
+                <img src="/images/tools/icons8-google-ads-48.png" alt="Google Ads" className="h-8 md:h-12 object-contain transition-transform duration-300 hover:scale-110" />
+                <img src="/images/tools/facebook_ads_logo_1291.webp" alt="Meta" className="h-8 md:h-12 object-contain transition-transform duration-300 hover:scale-110" />
+                <img src="/images/tools/google analytics_1456.png" alt="Google Analytics 4" className="h-8 md:h-12 object-contain transition-transform duration-300 hover:scale-110" />
+                <img src="/images/tools/mail_chimp_logo (2)_4550.webp" alt="Mailchimp" className="h-8 md:h-12 object-contain transition-transform duration-300 hover:scale-110" />
+                <img src="/images/tools/Search_ads_logo_2508.webp" alt="Search Ads" className="h-8 md:h-12 object-contain transition-transform duration-300 hover:scale-110" />
+                <img src="/images/tools/moz_digital_marketing_course_3909.webp" alt="Moz" className="h-8 md:h-12 object-contain transition-transform duration-300 hover:scale-110" />
+                
+                <img src="/images/tools/Hoot_Suite_logo_7138.webp" alt="Hootsuite" className="h-8 md:h-12 object-contain transition-transform duration-300 hover:scale-110" />
+                <img src="/images/tools/Google_ads_planner_logo_7253.webp" alt="Google Keyword Planner" className="h-8 md:h-12 object-contain transition-transform duration-300 hover:scale-110" />
+                <img src="/images/tools/microsoft_clarity_image_4216.webp" alt="Clarity by Microsoft" className="h-8 md:h-12 object-contain transition-transform duration-300 hover:scale-110" />
+                <img src="/images/tools/Helium_logo_9422.webp" alt="Helium 10" className="h-8 md:h-12 object-contain transition-transform duration-300 hover:scale-110" />
+                <img src="/images/tools/Amazon_ads_logo (1)_9237.webp" alt="Amazon Ads" className="h-8 md:h-12 object-contain transition-transform duration-300 hover:scale-110" />
+                <img src="/images/tools/gtm_logo (1)_4348.webp" alt="Google Tag Manager" className="h-8 md:h-12 object-contain transition-transform duration-300 hover:scale-110" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#FCF8F9] px-4 pb-5 pt-0 font-sans sm:px-6 sm:pb-6 lg:px-8 lg:pb-7" id="career">
+        <div className="mx-auto max-w-7xl">
+          <div className="w-full max-w-none rounded-3xl border border-[#8B1538]/10 bg-white px-6 py-3 shadow-sm sm:px-8 sm:py-4 lg:px-10 lg:py-5">
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#8B1538] sm:text-sm">
+              6. CAREER OPPORTUNITIES
+            </p>
+
+            <h4 className="text-[24px] font-bold leading-[1.2] tracking-tight text-[#102A43] sm:text-[30px] lg:text-[36px]">
+              Digital Marketing Career Opportunities After the Course:{" "}
+              <span className="text-[#8B1538]">Roles, Skills, and Growth</span>
+            </h4>
+
+            <div className="mt-7 space-y-5 text-[15px] leading-7 text-gray-700 sm:text-base sm:leading-8">
+              
+              <p className="mb-4">
+                Digital marketing jobs are available in agencies, startups, schools, hospitals, e-commerce brands, and IT companies in Kerala. Many learners start with a digital marketing internship, then move into a full-time role as they gain experience.
+              </p>
+            </div>
+
+            <div className="mt-6 overflow-x-auto">
+              <table className="w-full min-w-[640px] border-collapse text-left text-[15px] text-[#102A43]">
+                <thead className="bg-[#F8F0F2] text-[#8B1538]">
+                  <tr>
+                    <th className="border-r border-[#8B1538]/15 px-5 py-4 font-bold">Role</th>
+                    <th className="px-5 py-4 font-bold">What you do</th>
+                  </tr>
+                </thead>
+                <tbody className="bg-white text-[#102A43]">
+                  <tr className="border-t border-[#8B1538]/10">
+                    <td className="border-r border-[#8B1538]/10 px-5 py-4 font-semibold">Digital Marketing Executive</td>
+                    <td className="px-5 py-4">Plans and runs campaigns across channels</td>
+                  </tr>
+                  <tr className="border-t border-[#8B1538]/10 bg-[#FCF8F9]/60">
+                    <td className="border-r border-[#8B1538]/10 px-5 py-4 font-semibold">SEO Executive</td>
+                    <td className="px-5 py-4">Improves a website's ranking on search engines</td>
+                  </tr>
+                  <tr className="border-t border-[#8B1538]/10">
+                    <td className="border-r border-[#8B1538]/10 px-5 py-4 font-semibold">Social Media Executive</td>
+                    <td className="px-5 py-4">Manages pages, posts and community</td>
+                  </tr>
+                  <tr className="border-t border-[#8B1538]/10 bg-[#FCF8F9]/60">
+                    <td className="border-r border-[#8B1538]/10 px-5 py-4 font-semibold">Performance Marketer</td>
+                    <td className="px-5 py-4">Runs paid ads and improves results for leads and sales</td>
+                  </tr>
+                  <tr className="border-t border-[#8B1538]/10">
+                    <td className="border-r border-[#8B1538]/10 px-5 py-4 font-semibold">Content Writer</td>
+                    <td className="px-5 py-4">Writes blogs, ad copy, video scripts, Marketing Content (Email, WhatsApp, Community), social media, and captions</td>
+                  </tr>
+                  <tr className="border-t border-[#8B1538]/10 bg-[#FCF8F9]/60">
+                    <td className="border-r border-[#8B1538]/10 px-5 py-4 font-semibold">Customer Retention Executive</td>
+                    <td className="px-5 py-4">Keeps customers engaged with messages and offers</td>
+                  </tr>
+                  <tr className="border-t border-[#8B1538]/10">
+                    <td className="border-r border-[#8B1538]/10 px-5 py-4 font-semibold">Analytics Executive</td>
+                    <td className="px-5 py-4">Tracks data and prepares reports</td>
+                  </tr>
+                  <tr className="border-t border-[#8B1538]/10 bg-[#FCF8F9]/60">
+                    <td className="border-r border-[#8B1538]/10 px-5 py-4 font-semibold">Freelancer or Business Owner</td>
+                    <td className="px-5 py-4">Markets their own business or takes clients</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section className="bg-[#FCF8F9] px-4 pb-5 pt-0 font-sans sm:px-6 sm:pb-6 lg:px-8 lg:pb-7" id="requirements">
         <div className="mx-auto max-w-7xl">
           <div className="w-full max-w-none rounded-3xl border border-[#8B1538]/10 bg-white px-6 py-3 shadow-sm sm:px-8 sm:py-4 lg:px-10 lg:py-5">
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#8B1538] sm:text-sm">
-              5. Minimum Requirements
+              7. Minimum Requirements
             </p>
 
             <h4 className="text-[24px] font-bold leading-[1.2] tracking-tight text-[#102A43] sm:text-[30px] lg:text-[36px]">
@@ -1071,7 +1173,7 @@ export default function AiIntegratedDigitalMarketingPage() {
         <div className="mx-auto max-w-7xl">
           <div className="w-full max-w-none rounded-3xl border border-[#8B1538]/10 bg-white px-6 py-3 shadow-sm sm:px-8 sm:py-4 lg:px-10 lg:py-5">
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#8B1538] sm:text-sm">
-              6. What You Get & Why Viskool
+              8. What You Get & Why Viskool
             </p>
 
             <h4 className="text-[24px] font-bold leading-[1.2] tracking-tight text-[#102A43] sm:text-[30px] lg:text-[36px]">
@@ -1140,7 +1242,7 @@ export default function AiIntegratedDigitalMarketingPage() {
         <div className="mx-auto max-w-7xl">
           <div className="w-full max-w-none rounded-3xl border border-[#8B1538]/10 bg-white px-6 py-3 shadow-sm sm:px-8 sm:py-4 lg:px-10 lg:py-5">
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#8B1538] sm:text-sm">
-              7. Course Fee
+              9. Course Fee
             </p>
 
             <h4 className="text-[24px] font-bold leading-[1.2] tracking-tight text-[#102A43] sm:text-[30px] lg:text-[36px]">
@@ -1291,79 +1393,12 @@ export default function AiIntegratedDigitalMarketingPage() {
       </section>
       
 
-      <section className="bg-[#FCF8F9] px-4 pb-5 pt-0 font-sans sm:px-6 sm:pb-6 lg:px-8 lg:pb-7" id="career">
-        <div className="mx-auto max-w-7xl">
-          <div className="w-full max-w-none rounded-3xl border border-[#8B1538]/10 bg-white px-6 py-3 shadow-sm sm:px-8 sm:py-4 lg:px-10 lg:py-5">
-            <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#8B1538] sm:text-sm">
-              8. CAREER OPPORTUNITIES
-            </p>
-
-            <h4 className="text-[24px] font-bold leading-[1.2] tracking-tight text-[#102A43] sm:text-[30px] lg:text-[36px]">
-              Digital Marketing Career Opportunities After the Course:{" "}
-              <span className="text-[#8B1538]">Roles, Skills, and Growth</span>
-            </h4>
-
-            <div className="mt-7 space-y-5 text-[15px] leading-7 text-gray-700 sm:text-base sm:leading-8">
-              
-              <p className="mb-4">
-                Digital marketing jobs are available in agencies, startups, schools, hospitals, e-commerce brands, and IT companies in Kerala. Many learners start with a digital marketing internship, then move into a full-time role as they gain experience.
-              </p>
-            </div>
-
-            <div className="mt-6 overflow-x-auto">
-              <table className="w-full min-w-[640px] border-collapse text-left text-[15px] text-[#102A43]">
-                <thead className="bg-[#F8F0F2] text-[#8B1538]">
-                  <tr>
-                    <th className="border-r border-[#8B1538]/15 px-5 py-4 font-bold">Role</th>
-                    <th className="px-5 py-4 font-bold">What you do</th>
-                  </tr>
-                </thead>
-                <tbody className="bg-white text-[#102A43]">
-                  <tr className="border-t border-[#8B1538]/10">
-                    <td className="border-r border-[#8B1538]/10 px-5 py-4 font-semibold">Digital Marketing Executive</td>
-                    <td className="px-5 py-4">Plans and runs campaigns across channels</td>
-                  </tr>
-                  <tr className="border-t border-[#8B1538]/10 bg-[#FCF8F9]/60">
-                    <td className="border-r border-[#8B1538]/10 px-5 py-4 font-semibold">SEO Executive</td>
-                    <td className="px-5 py-4">Improves a website's ranking on search engines</td>
-                  </tr>
-                  <tr className="border-t border-[#8B1538]/10">
-                    <td className="border-r border-[#8B1538]/10 px-5 py-4 font-semibold">Social Media Executive</td>
-                    <td className="px-5 py-4">Manages pages, posts and community</td>
-                  </tr>
-                  <tr className="border-t border-[#8B1538]/10 bg-[#FCF8F9]/60">
-                    <td className="border-r border-[#8B1538]/10 px-5 py-4 font-semibold">Performance Marketer</td>
-                    <td className="px-5 py-4">Runs paid ads and improves results for leads and sales</td>
-                  </tr>
-                  <tr className="border-t border-[#8B1538]/10">
-                    <td className="border-r border-[#8B1538]/10 px-5 py-4 font-semibold">Content Writer</td>
-                    <td className="px-5 py-4">Writes blogs, ad copy, video scripts, Marketing Content (Email, WhatsApp, Community), social media, and captions</td>
-                  </tr>
-                  <tr className="border-t border-[#8B1538]/10 bg-[#FCF8F9]/60">
-                    <td className="border-r border-[#8B1538]/10 px-5 py-4 font-semibold">Customer Retention Executive</td>
-                    <td className="px-5 py-4">Keeps customers engaged with messages and offers</td>
-                  </tr>
-                  <tr className="border-t border-[#8B1538]/10">
-                    <td className="border-r border-[#8B1538]/10 px-5 py-4 font-semibold">Analytics Executive</td>
-                    <td className="px-5 py-4">Tracks data and prepares reports</td>
-                  </tr>
-                  <tr className="border-t border-[#8B1538]/10 bg-[#FCF8F9]/60">
-                    <td className="border-r border-[#8B1538]/10 px-5 py-4 font-semibold">Freelancer or Business Owner</td>
-                    <td className="px-5 py-4">Markets their own business or takes clients</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </section>
-
             <section className="bg-[#FCF8F9] px-4 pb-5 pt-0 font-sans sm:px-6 sm:pb-6 lg:px-8 lg:pb-7" id="certifications">
         <div className="mx-auto max-w-7xl">
           <div className="w-full max-w-none rounded-3xl border border-[#8B1538]/10 bg-white px-6 py-3 shadow-sm sm:px-8 sm:py-4 lg:px-10 lg:py-5">
             <div className="mb-8">
               <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#8B1538] sm:text-sm">
-                9. CERTIFICATIONS
+                10. CERTIFICATIONS
               </p>
 
               <h4 className="text-[24px] font-bold leading-[1.2] tracking-tight text-[#102A43] sm:text-[30px] lg:text-[36px]">
@@ -1406,7 +1441,7 @@ export default function AiIntegratedDigitalMarketingPage() {
         <div className="mx-auto max-w-7xl">
           <div className="w-full max-w-none rounded-3xl border border-[#8B1538]/10 bg-white px-6 py-3 shadow-sm sm:px-8 sm:py-4 lg:px-10 lg:py-5">
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#8B1538] sm:text-sm">
-              10. REVIEWS
+              11. REVIEWS
             </p>
 
             <h4 className="text-[24px] font-bold leading-[1.2] tracking-tight text-[#102A43] sm:text-[30px] lg:text-[36px]">
@@ -1424,45 +1459,6 @@ export default function AiIntegratedDigitalMarketingPage() {
           <CourseReviewSlider />
         </div>
       </section>
-
-      <section className="bg-[#FCF8F9] px-4 pb-5 pt-0 font-sans sm:px-6 sm:pb-6 lg:px-8 lg:pb-7" id="tools">
-        <div className="mx-auto max-w-7xl">
-          <div className="w-full max-w-none rounded-3xl border border-[#8B1538]/10 bg-white px-6 py-3 shadow-sm sm:px-8 sm:py-4 lg:px-10 lg:py-5">
-            <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#8B1538] sm:text-sm">
-              11. TOOLS
-            </p>
-
-            <h4 className="text-[24px] font-bold leading-[1.2] tracking-tight text-[#102A43] sm:text-[30px] lg:text-[36px]">
-                Master the <span className="text-[#8B1538]">Tools That Actually Get You Hired</span>
-              </h4>
-
-            <p className="mt-7 mb-8 text-[15px] leading-7 text-gray-700 sm:text-base sm:leading-8">
-              You will learn 12 core tools that marketing teams use every day, from ad managers to analytics and design.
-            </p>
-
-                        {/* Tools Carousel Grid */}
-            <div className="mt-10 overflow-hidden">
-              <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-x-6 gap-y-10 md:gap-x-8 md:gap-y-12 items-center justify-items-center opacity-80">
-                <img src="/images/tools/icons8-google-ads-48.png" alt="Google Ads" className="h-8 md:h-12 object-contain transition-transform duration-300 hover:scale-110" />
-                <img src="/images/tools/facebook_ads_logo_1291.webp" alt="Meta" className="h-8 md:h-12 object-contain transition-transform duration-300 hover:scale-110" />
-                <img src="/images/tools/google analytics_1456.png" alt="Google Analytics 4" className="h-8 md:h-12 object-contain transition-transform duration-300 hover:scale-110" />
-                <img src="/images/tools/mail_chimp_logo (2)_4550.webp" alt="Mailchimp" className="h-8 md:h-12 object-contain transition-transform duration-300 hover:scale-110" />
-                <img src="/images/tools/Search_ads_logo_2508.webp" alt="Search Ads" className="h-8 md:h-12 object-contain transition-transform duration-300 hover:scale-110" />
-                <img src="/images/tools/moz_digital_marketing_course_3909.webp" alt="Moz" className="h-8 md:h-12 object-contain transition-transform duration-300 hover:scale-110" />
-                
-                <img src="/images/tools/Hoot_Suite_logo_7138.webp" alt="Hootsuite" className="h-8 md:h-12 object-contain transition-transform duration-300 hover:scale-110" />
-                <img src="/images/tools/Google_ads_planner_logo_7253.webp" alt="Google Keyword Planner" className="h-8 md:h-12 object-contain transition-transform duration-300 hover:scale-110" />
-                <img src="/images/tools/microsoft_clarity_image_4216.webp" alt="Clarity by Microsoft" className="h-8 md:h-12 object-contain transition-transform duration-300 hover:scale-110" />
-                <img src="/images/tools/Helium_logo_9422.webp" alt="Helium 10" className="h-8 md:h-12 object-contain transition-transform duration-300 hover:scale-110" />
-                <img src="/images/tools/Amazon_ads_logo (1)_9237.webp" alt="Amazon Ads" className="h-8 md:h-12 object-contain transition-transform duration-300 hover:scale-110" />
-                <img src="/images/tools/gtm_logo (1)_4348.webp" alt="Google Tag Manager" className="h-8 md:h-12 object-contain transition-transform duration-300 hover:scale-110" />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      
 
       <section className="bg-[#FCF8F9] px-4 pb-5 pt-0 font-sans sm:px-6 sm:pb-6 lg:px-8 lg:pb-7" id="why-viskool">
         <div className="mx-auto max-w-7xl">
