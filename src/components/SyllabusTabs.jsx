@@ -180,7 +180,7 @@ const MODULES = [
   }
 ];
 
-export default function SyllabusTabs({ modules = MODULES }) {
+export default function SyllabusTabs({ modules = MODULES, tabPrefix = "Module" }) {
   const [activeModule, setActiveModule] = useState(1);
   const scrollRef = useRef(null);
   const active = modules.find((m) => m.id === activeModule) || modules[0] || {
@@ -224,7 +224,7 @@ export default function SyllabusTabs({ modules = MODULES }) {
                 }`}
               >
                 <span className="text-xs font-bold uppercase tracking-wide text-gray-400">
-                  Module {m.id}
+                  {tabPrefix} {m.id}
                 </span>
                 <span className={`mt-1 text-sm font-semibold ${isActive ? "text-[#800020]" : "text-[#102A43]"}`}>
                   {m.title}
@@ -247,7 +247,7 @@ export default function SyllabusTabs({ modules = MODULES }) {
       <div className="mt-8 rounded-2xl bg-[#F8F0F2] p-6 sm:p-6 lg:p-8">
         <h3 className="text-lg font-bold text-[#102A43] sm:text-xl mb-6">
           {active.title}{" "}
-          <span className="text-[#8B1538]">({active.days})</span>
+          {active.days && <span className="text-[#8B1538]">({active.days})</span>}
         </h3>
         
         {(() => {

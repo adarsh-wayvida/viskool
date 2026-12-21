@@ -1,14 +1,208 @@
 "use client";
 
 import React from "react";
-import { IconArrowLeft, IconCrown } from "@tabler/icons-react";
+import MagicCursorContainer from "../../../components/MagicCursorContainer.jsx";
+import SyllabusTabs from "../../../components/SyllabusTabs";
+import { 
+  IconArrowLeft, 
+  IconVideo, 
+  IconDeviceDesktop, 
+  IconBook, 
+  IconFileCheck, 
+  IconHistory, 
+  IconUsers, 
+  IconPencil, 
+  IconChartBar, 
+  IconSparkles,
+  IconSchool,
+  IconBooks,
+  IconCertificate,
+  IconArrowRight,
+  IconCurrencyRupee,
+  IconUserDollar,
+  IconCalendarEvent,
+  IconTargetArrow
+} from "@tabler/icons-react";
 
 const COURSE_DESCRIPTION =
   "Prepare confidently for 10th Level, Plus Two Level and Degree Level Kerala PSC examinations with expert faculty, live batch classes, structured study materials, regular mock tests and AI-powered doubt clearing.";
 
+const PSC_SYLLABUS = [
+  { 
+    id: 1, 
+    title: "Indian & Kerala History", 
+    content: [
+      "Kerala Renaissance - Key social reformers, historical movements, and their impact on Kerala society.", 
+      "Indian History - Major dynasties, ancient to modern history, and significant historical milestones.", 
+      "Freedom Movement - India's struggle for independence, key leaders, and important national events."
+    ] 
+  },
+  { 
+    id: 2, 
+    title: "Indian & Kerala Geography", 
+    content: [
+      "Kerala Geography - Physical features, rivers, climate, and geographic significance of Kerala.", 
+      "Indian Geography - States, mountain ranges, river systems, and demographic distribution.", 
+      "Physical Geography - Earth's structure, atmosphere, climate zones, and natural phenomena."
+    ] 
+  },
+  { 
+    id: 3, 
+    title: "Indian Constitution & Civics", 
+    content: [
+      "Fundamental Rights - Core rights, duties, and directive principles outlined in the constitution.", 
+      "Governance - Structure of the Indian government, parliament, judiciary, and executive bodies.", 
+      "Constitutional Institutions - Election Commission, UPSC, and other key statutory organizations."
+    ] 
+  },
+  { 
+    id: 4, 
+    title: "Fundamentals of Indian Economics", 
+    content: [
+      "Indian Economy - Five-year plans, banking system, agriculture, and industrial development.", 
+      "Basic Economic Concepts - GDP, inflation, fiscal policy, taxation, and economic reforms."
+    ] 
+  },
+  { 
+    id: 5, 
+    title: "General Science & Everyday Applications", 
+    content: [
+      "Physics - Basic principles, mechanics, light, sound, and everyday physical phenomena.", 
+      "Chemistry - Elements, compounds, chemical reactions, and their practical applications.", 
+      "Biology - Human anatomy, diseases, nutrition, plant biology, and environmental science.", 
+      "Scientific Developments - India's space missions, defense tech, and recent scientific breakthroughs."
+    ] 
+  },
+  { 
+    id: 6, 
+    title: "National & International Current Affairs", 
+    content: [
+      "Kerala Events - Recent government schemes, state awards, and socio-political developments.", 
+      "National Events - Important national policies, summits, and key events across India.", 
+      "International Events - Global summits, international organizations, and major world news."
+    ] 
+  },
+  { 
+    id: 7, 
+    title: "Mathematics & Quantitative Aptitude", 
+    content: [
+      "Percentage & Ratio - Foundational calculations, proportions, and their real-world applications.", 
+      "Time and Work - Formulating and solving problems related to work rates and time duration.", 
+      "Profit and Loss - Calculating cost price, selling price, discounts, and profit margins."
+    ] 
+  },
+  { 
+    id: 8, 
+    title: "Mental Ability & Logical Reasoning", 
+    content: [
+      "Logical Reasoning - Blood relations, direction sense, coding-decoding, and puzzle solving.", 
+      "Number Series - Recognizing mathematical patterns, missing numbers, and sequences.", 
+      "Analytical Ability - Statement-conclusion, clock/calendar problems, and visual reasoning."
+    ] 
+  },
+  { 
+    id: 9, 
+    title: "General English & Grammar Skills", 
+    content: [
+      "Grammar - Parts of speech, tenses, active/passive voice, and direct/indirect speech.", 
+      "Vocabulary - Synonyms, antonyms, idioms, phrases, and one-word substitutions.", 
+      "Comprehension - Reading passages and answering context-based analytical questions."
+    ] 
+  },
+  { 
+    id: 10, 
+    title: "Regional Language & Literature Basics", 
+    content: [
+      "Language Basics - Malayalam, Tamil or Kannada grammar, vocabulary, and translation (as applicable).",
+      "Literature - Basic knowledge of famous literary works, authors, and language history."
+    ] 
+  },
+  { 
+    id: 11, 
+    title: "Computer Awareness & Information Tech", 
+    content: [
+      "Basic Computer Knowledge - Hardware, software, operating systems, and MS Office applications.", 
+      "Information Technology - Internet basics, cybersecurity, networks, and recent tech trends."
+    ] 
+  },
+  { 
+    id: 12, 
+    title: "Arts, Culture & Sports Knowledge", 
+    content: [
+      "Important Events - Major sports tournaments, historical cultural gatherings, and festivals.", 
+      "Personalities - Famous artists, sports figures, authors, and their notable achievements.", 
+      "Cultural Knowledge - Classical dances, music, literature, and national/state awards."
+    ] 
+  }
+];
+
+const PSC_CATEGORIES = [
+  {
+    title: "Kerala PSC 10th Level Exam Coaching",
+    icon: IconSchool,
+    headerClass: "bg-[#CDEBFA]",
+    iconClass: "text-[#0B3D6B]",
+    text: "Build a strong foundation for SSLC-level government recruitment examinations.",
+    areas: "Last Grade Servants (LGS), Office Attendant, Assistant Salesman, Laboratory Assistant, Store Keeper.",
+    cta: "Explore 10th Level Courses"
+  },
+  {
+    title: "Kerala PSC Plus Two Level Prelims Coaching",
+    icon: IconBooks,
+    headerClass: "bg-[#F8CDD2]",
+    iconClass: "text-[#8B2A38]",
+    text: "Strengthen your preparation for government recruitment examinations at Higher Secondary level.",
+    areas: "Civil Police Officer, Woman Police Constable, Civil Excise Officer, Beat Forest Officer, Fire and Rescue Officer, LDC (Lower Division Clerk).",
+    cta: "Explore Plus Two Level Courses"
+  },
+  {
+    title: "Kerala PSC Degree Level Prelims Coaching",
+    icon: IconCertificate,
+    headerClass: "bg-[#FFD59B]",
+    iconClass: "text-[#8A4A03]",
+    text: "Prepare for graduate-level competitive examinations with focused subject training and regular assessments.",
+    areas: "Secretariat Assistant, University Assistant, Sub Inspector, Excise Inspector, Special Branch Assistant, KAS (Kerala Administrative Service), Panchayat Secretary.",
+    cta: "Explore Degree Level Courses"
+  }
+];
+
 export default function KeralaPSCOnlineCoachingPage() {
   const [isDescriptionModalOpen, setIsDescriptionModalOpen] = React.useState(false);
   const [isDescriptionClamped, setIsDescriptionClamped] = React.useState(true);
+  const [brochureEmail, setBrochureEmail] = React.useState("");
+  const [brochureMobile, setBrochureMobile] = React.useState("");
+  const [brochureErrors, setBrochureErrors] = React.useState({});
+  const [brochureStatus, setBrochureStatus] = React.useState("idle");
+  const [brochureMessage, setBrochureMessage] = React.useState("");
+
+  const handleBrochureSubmit = async (e) => {
+    e.preventDefault();
+    const errors = {};
+    const email = brochureEmail.trim();
+    const mobile = brochureMobile.trim();
+    if (!email) errors.email = "Email address is required.";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = "Enter a valid email address.";
+    if (!mobile) errors.mobile = "Mobile number is required.";
+    else if (!/^\d{10}$/.test(mobile)) errors.mobile = "Enter a valid 10-digit mobile number.";
+    setBrochureErrors(errors);
+    if (Object.keys(errors).length > 0) return;
+
+    setBrochureStatus("loading");
+    setBrochureMessage("");
+    try {
+      const payload = { email, mobileNumber: `+91${mobile}` };
+      if (typeof window !== "undefined") {
+        window.dispatchEvent(new CustomEvent("brochure-download-request", { detail: payload }));
+      }
+      setBrochureStatus("success");
+      setBrochureMessage("Thanks! We’ll send the brochure to you shortly.");
+      setBrochureEmail("");
+      setBrochureMobile("");
+    } catch (err) {
+      setBrochureStatus("error");
+      setBrochureMessage("Something went wrong. Please try again.");
+    }
+  };
   const descriptionRef = React.useRef(null);
 
   React.useEffect(() => {
@@ -160,6 +354,548 @@ export default function KeralaPSCOnlineCoachingPage() {
             </div>
           </div>
 
+        </div>
+      </section>
+
+      {/* Course Overview Section */}
+      <section id="course-overview" className="bg-[#FCF8F9] px-4 pb-5 pt-5 font-sans sm:px-6 sm:pb-6 lg:px-8 lg:pb-7">
+          <div className="mx-auto max-w-7xl">
+            <MagicCursorContainer>
+                {/* Decorative Background Elements */}
+                <div className="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 rounded-full border-[1.5px] border-dashed border-gray-200 opacity-60 pointer-events-none"></div>
+                <div className="absolute top-10 right-20 w-32 h-32 rounded-full bg-gradient-to-bl from-green-100/50 to-blue-50/50 pointer-events-none"></div>
+                <div className="absolute bottom-0 left-0 -ml-12 -mb-12 w-48 h-48 rounded-full bg-gradient-to-tr from-purple-100/40 to-pink-50/40 pointer-events-none"></div>
+
+                <div className="relative mb-8 flex items-center justify-between w-full">
+                    <h3 className="text-[24px] font-bold leading-[1.2] tracking-tight text-[#102A43] sm:text-[30px] lg:text-[36px] whitespace-nowrap pr-4 relative z-10">
+                      Course <span className="text-[#8B1538]">Overview</span>
+                    </h3>
+                </div>
+                
+                <div className="relative grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 lg:gap-5 w-full">
+                  {/* 1. Live Interactive Classes */}
+                  <div className="flex flex-col items-center justify-center text-center gap-3 p-4 md:p-5 rounded-[24px] bg-[#EEF6FF] transition-transform duration-300 hover:-translate-y-1 hover:shadow-sm">
+                    <div className="flex-shrink-0 flex items-center justify-center w-[48px] h-[48px] md:w-[52px] md:h-[52px] rounded-2xl bg-[#1A73E8] text-white shadow-sm">
+                      <IconVideo size={24} stroke={1.5} />
+                    </div>
+                    <div className="flex flex-col items-center mt-1">
+                      <p className="text-[14px] md:text-[17px] font-bold text-[#0F172A] leading-tight">Live Interactive Classes</p>
+                      <p className="text-[12px] md:text-[14px] text-slate-600 mt-1">Learn directly from experienced faculty.</p>
+                    </div>
+                  </div>
+                  {/* 2. Recorded Classes */}
+                  <div className="flex flex-col items-center justify-center text-center gap-3 p-4 md:p-5 rounded-[24px] bg-[#E6FBF7] transition-transform duration-300 hover:-translate-y-1 hover:shadow-sm">
+                    <div className="flex-shrink-0 flex items-center justify-center w-[48px] h-[48px] md:w-[52px] md:h-[52px] rounded-2xl bg-[#12B8A6] text-white shadow-sm">
+                      <IconDeviceDesktop size={24} stroke={1.5} />
+                    </div>
+                    <div className="flex flex-col items-center mt-1">
+                      <p className="text-[14px] md:text-[17px] font-bold text-[#0F172A] leading-tight">Recorded Classes</p>
+                      <p className="text-[12px] md:text-[14px] text-slate-600 mt-1">Revisit lessons at your convenience.</p>
+                    </div>
+                  </div>
+                  {/* 3. Study Materials */}
+                  <div className="flex flex-col items-center justify-center text-center gap-3 p-4 md:p-5 rounded-[24px] bg-[#FEF2F2] transition-transform duration-300 hover:-translate-y-1 hover:shadow-sm">
+                    <div className="flex-shrink-0 flex items-center justify-center w-[48px] h-[48px] md:w-[52px] md:h-[52px] rounded-2xl bg-[#F25C54] text-white shadow-sm">
+                      <IconBook size={24} stroke={1.5} />
+                    </div>
+                    <div className="flex flex-col items-center mt-1">
+                      <p className="text-[14px] md:text-[17px] font-bold text-[#0F172A] leading-tight">Study Materials</p>
+                      <p className="text-[12px] md:text-[14px] text-slate-600 mt-1">Access syllabus-focused learning resources.</p>
+                    </div>
+                  </div>
+                  {/* 4. Regular Mock Tests */}
+                  <div className="flex flex-col items-center justify-center text-center gap-3 p-4 md:p-5 rounded-[24px] bg-[#FFF8E6] transition-transform duration-300 hover:-translate-y-1 hover:shadow-sm">
+                    <div className="flex-shrink-0 flex items-center justify-center w-[48px] h-[48px] md:w-[52px] md:h-[52px] rounded-2xl bg-[#F59E0B] text-white shadow-sm">
+                      <IconFileCheck size={24} stroke={1.5} />
+                    </div>
+                    <div className="flex flex-col items-center mt-1">
+                      <p className="text-[14px] md:text-[17px] font-bold text-[#0F172A] leading-tight">Regular Mock Tests</p>
+                      <p className="text-[12px] md:text-[14px] text-slate-600 mt-1">Evaluate your exam readiness.</p>
+                    </div>
+                  </div>
+                  {/* 5. Previous Year Questions */}
+                  <div className="flex flex-col items-center justify-center text-center gap-3 p-4 md:p-5 rounded-[24px] bg-[#F5F0FF] transition-transform duration-300 hover:-translate-y-1 hover:shadow-sm">
+                    <div className="flex-shrink-0 flex items-center justify-center w-[48px] h-[48px] md:w-[52px] md:h-[52px] rounded-2xl bg-[#A855F7] text-white shadow-sm">
+                      <IconHistory size={24} stroke={1.5} />
+                    </div>
+                    <div className="flex flex-col items-center mt-1">
+                      <p className="text-[14px] md:text-[17px] font-bold text-[#0F172A] leading-tight">Previous Year Questions</p>
+                      <p className="text-[12px] md:text-[14px] text-slate-600 mt-1">Practise exam-oriented questions.</p>
+                    </div>
+                  </div>
+                  {/* 6. Batch-Based Coaching */}
+                  <div className="flex flex-col items-center justify-center text-center gap-3 p-4 md:p-5 rounded-[24px] bg-[#EAF8F0] transition-transform duration-300 hover:-translate-y-1 hover:shadow-sm">
+                    <div className="flex-shrink-0 flex items-center justify-center w-[48px] h-[48px] md:w-[52px] md:h-[52px] rounded-2xl bg-[#22C55E] text-white shadow-sm">
+                      <IconUsers size={24} stroke={1.5} />
+                    </div>
+                    <div className="flex flex-col items-center mt-1">
+                      <p className="text-[14px] md:text-[17px] font-bold text-[#0F172A] leading-tight">Batch-Based Coaching</p>
+                      <p className="text-[12px] md:text-[14px] text-slate-600 mt-1">Learn in structured group classes with expert faculty.</p>
+                    </div>
+                  </div>
+                  {/* 7. Daily Question Practice */}
+                  <div className="flex flex-col items-center justify-center text-center gap-3 p-4 md:p-5 rounded-[24px] bg-[#FFF0F5] transition-transform duration-300 hover:-translate-y-1 hover:shadow-sm">
+                    <div className="flex-shrink-0 flex items-center justify-center w-[48px] h-[48px] md:w-[52px] md:h-[52px] rounded-2xl bg-[#EC4899] text-white shadow-sm">
+                      <IconPencil size={24} stroke={1.5} />
+                    </div>
+                    <div className="flex flex-col items-center mt-1">
+                      <p className="text-[14px] md:text-[17px] font-bold text-[#0F172A] leading-tight">Daily Question Practice</p>
+                      <p className="text-[12px] md:text-[14px] text-slate-600 mt-1">Strengthen your preparation consistently.</p>
+                    </div>
+                  </div>
+                  {/* 8. Performance Analysis */}
+                  <div className="flex flex-col items-center justify-center text-center gap-3 p-4 md:p-5 rounded-[24px] bg-[#EBF5FF] transition-transform duration-300 hover:-translate-y-1 hover:shadow-sm">
+                    <div className="flex-shrink-0 flex items-center justify-center w-[48px] h-[48px] md:w-[52px] md:h-[52px] rounded-2xl bg-[#0EA5E9] text-white shadow-sm">
+                      <IconChartBar size={24} stroke={1.5} />
+                    </div>
+                    <div className="flex flex-col items-center mt-1">
+                      <p className="text-[14px] md:text-[17px] font-bold text-[#0F172A] leading-tight">Performance Analysis</p>
+                      <p className="text-[12px] md:text-[14px] text-slate-600 mt-1">Identify and improve weaker areas.</p>
+                    </div>
+                  </div>
+                  {/* 9. AI Doubt Clearing */}
+                  <div className="flex flex-col items-center justify-center text-center gap-3 p-4 md:p-5 rounded-[24px] bg-[#FFF4E6] transition-transform duration-300 hover:-translate-y-1 hover:shadow-sm">
+                    <div className="flex-shrink-0 flex items-center justify-center w-[48px] h-[48px] md:w-[52px] md:h-[52px] rounded-2xl bg-[#F97316] text-white shadow-sm">
+                      <IconSparkles size={24} stroke={1.5} />
+                    </div>
+                    <div className="flex flex-col items-center mt-1">
+                      <p className="text-[14px] md:text-[17px] font-bold text-[#0F172A] leading-tight">AI Doubt Clearing</p>
+                      <p className="text-[12px] md:text-[14px] text-slate-600 mt-1">Ask questions about watched video lessons and get AI explanations.</p>
+                    </div>
+                  </div>
+                </div>
+            </MagicCursorContainer>
+          </div>
+      </section>
+
+      {/* Syllabus Section */}
+      <section className="bg-[#FCF8F9] px-4 pb-5 pt-0 font-sans sm:px-6 sm:pb-6 lg:px-8 lg:pb-7" id="syllabus">
+        <div className="mx-auto max-w-7xl">
+          <div className="w-full max-w-none rounded-3xl border border-[#8B1538]/10 bg-white px-6 py-3 shadow-sm sm:px-8 sm:py-4 lg:px-10 lg:py-5">
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#8B1538] sm:text-sm">
+              Syllabus
+            </p>
+
+            <h4 className="text-[24px] font-bold leading-[1.2] tracking-tight text-[#102A43] sm:text-[30px] lg:text-[36px]">
+              Comprehensive Kerala PSC Syllabus:{" "}
+              <span className="text-[#8B1538]">Structured for Success</span>
+            </h4>
+
+            <div className="mt-7 space-y-5 text-[15px] leading-7 text-gray-700 sm:text-base sm:leading-8">
+              <p>
+                Our curriculum spans 12 core subjects, starting from fundamental concepts and building up to advanced problem-solving, ensuring you are fully prepared for 10th, Plus Two, and Degree Level exams.
+              </p>
+            </div>
+
+            <SyllabusTabs modules={PSC_SYLLABUS} tabPrefix="Subject" />
+
+            <div className="mt-8 rounded-2xl bg-[#F8F0F2] px-6 py-5 text-center">
+              <p className="mb-4 text-[15px] leading-7 text-[#102A43] sm:text-base font-semibold">
+                Download the detailed brochure from here. Enter your email address and mobile number, and we’ll send the brochure directly to you.
+              </p>
+              <form className="flex flex-col lg:flex-row gap-3 justify-center items-start lg:items-start" onSubmit={handleBrochureSubmit} noValidate>
+                <div className="w-full lg:w-[320px]">
+                  <input
+                    type="email"
+                    placeholder="Enter your email address"
+                    value={brochureEmail}
+                    onChange={(e) => {
+                      setBrochureEmail(e.target.value);
+                      if (brochureErrors.email) setBrochureErrors((prev) => ({ ...prev, email: "" }));
+                      if (brochureStatus !== "idle") { setBrochureStatus("idle"); setBrochureMessage(""); }
+                    }}
+                    className="w-full px-4 py-2 rounded-md border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#8B1538]"
+                    aria-label="Email address"
+                    aria-invalid={!!brochureErrors.email}
+                  />
+                  <p className="mt-1 min-h-[20px] text-left text-xs text-red-600">{brochureErrors.email || ""}</p>
+                </div>
+
+                <div className="w-full lg:w-[260px]">
+                  <div className="flex w-full rounded-md border border-gray-300 bg-white focus-within:ring-2 focus-within:ring-[#8B1538] overflow-hidden">
+                    <span className="inline-flex items-center px-3 py-2 text-sm font-medium text-[#102A43] bg-[#F8F0F2] border-r border-gray-300 select-none">+91</span>
+                    <input
+                      type="tel"
+                      inputMode="numeric"
+                      pattern="[0-9]*"
+                      maxLength={10}
+                      placeholder="Enter mobile number"
+                      value={brochureMobile}
+                      onChange={(e) => {
+                        const next = e.target.value.replace(/\D/g, "").slice(0, 10);
+                        setBrochureMobile(next);
+                        if (brochureErrors.mobile) setBrochureErrors((prev) => ({ ...prev, mobile: "" }));
+                        if (brochureStatus !== "idle") { setBrochureStatus("idle"); setBrochureMessage(""); }
+                      }}
+                      className="w-full px-4 py-2 bg-white focus:outline-none"
+                      aria-label="Mobile number"
+                      aria-invalid={!!brochureErrors.mobile}
+                    />
+                  </div>
+                  <p className="mt-1 min-h-[20px] text-left text-xs text-red-600">{brochureErrors.mobile || ""}</p>
+                </div>
+
+                <div className="w-full lg:w-auto">
+                  <button
+                    type="submit"
+                    disabled={brochureStatus === "loading"}
+                    className="w-full lg:w-auto px-6 py-2 rounded-md bg-[#8B1538] text-white font-medium hover:bg-[#73152C] transition-colors disabled:opacity-70 disabled:cursor-not-allowed"
+                  >
+                    {brochureStatus === "loading" ? "Sending..." : "Get Brochure"}
+                  </button>
+                  <p className="mt-1 min-h-[20px] text-left text-xs" aria-live="polite">
+                    {brochureMessage ? (
+                      <span className={brochureStatus === "error" ? "text-red-600" : "text-green-700"}>{brochureMessage}</span>
+                    ) : ""}
+                  </p>
+                </div>
+              </form>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* Faculty Section */}
+      <section className="bg-[#FCF8F9] px-4 pb-5 pt-0 font-sans sm:px-6 sm:pb-6 lg:px-8 lg:pb-7" id="faculty">
+        <div className="mx-auto max-w-7xl">
+          <div className="w-full max-w-none rounded-3xl border border-[#8B1538]/10 bg-white px-6 py-5 shadow-sm sm:px-8 sm:py-6 lg:px-10 lg:py-8">
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#8B1538] sm:text-sm">
+              Our Faculty
+            </p>
+            <h4 className="text-[24px] font-bold leading-[1.2] tracking-tight text-[#102A43] sm:text-[30px] lg:text-[36px]">
+              Kerala PSC Exam Coaching: <span className="text-[#8B1538]">Expert Mentors</span>
+            </h4>
+            
+            <p className="mt-4 text-[15px] leading-7 text-gray-700 sm:text-base sm:leading-8">
+              Our experienced mentors simplify complex concepts, guide your exam preparation and help you improve speed, accuracy and subject knowledge through exam-focused learning strategies.
+            </p>
+
+            <div className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-2 lg:gap-6">
+              {/* Card 1 */}
+              <div className="group flex h-full flex-row items-start rounded-2xl border border-gray-100 bg-white p-4 md:p-6 shadow-[0_8px_24px_rgba(16,42,67,0.06)] transition-transform duration-300 hover:-translate-y-1 hover:shadow-md gap-3 sm:gap-6">
+                <div className="relative shrink-0 h-20 w-20 sm:h-28 sm:w-28 overflow-hidden rounded-full border-[3px] border-[#F8CDD2]/50 p-0.5 sm:p-1">
+                  <div className="h-full w-full rounded-full bg-[#FCF8F9] overflow-hidden">
+                    <img 
+                      src="/images/faculty/arun-psc.png" 
+                      alt="Arun Kumar" 
+                      className="h-full w-full object-cover object-top" 
+                    />
+                  </div>
+                </div>
+                <div className="flex flex-col text-left">
+                  <h3 className="text-[18px] md:text-xl font-bold text-[#102A43] leading-snug">Arun Kumar</h3>
+                  <p className="text-[13px] md:text-sm font-semibold text-[#8B1538] mt-0.5 mb-2">Maths & Mental Ability Expert</p>
+                  <div className="flex flex-col gap-2 mt-2">
+                    <div className="flex items-start gap-2 text-[13px] md:text-[14px] text-slate-600">
+                      <svg className="shrink-0 w-4 h-4 mt-0.5 text-[#8B1538]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                      <span>8+ Years of PSC Experience</span>
+                    </div>
+                    <div className="flex items-start gap-2 text-[13px] md:text-[14px] text-slate-600">
+                      <svg className="shrink-0 w-4 h-4 mt-0.5 text-[#8B1538]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+                      <span>Education: MSc Mathematics</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Card 2 */}
+              <div className="group flex h-full flex-row items-start rounded-2xl border border-gray-100 bg-white p-4 md:p-6 shadow-[0_8px_24px_rgba(16,42,67,0.06)] transition-transform duration-300 hover:-translate-y-1 hover:shadow-md gap-3 sm:gap-6">
+                <div className="relative shrink-0 h-20 w-20 sm:h-28 sm:w-28 overflow-hidden rounded-full border-[3px] border-[#F8CDD2]/50 p-0.5 sm:p-1">
+                  <div className="h-full w-full rounded-full bg-[#FCF8F9] overflow-hidden">
+                    <img 
+                      src="/images/faculty/meera-psc.png" 
+                      alt="Meera Nambiar" 
+                      className="h-full w-full object-cover object-top" 
+                    />
+                  </div>
+                </div>
+                <div className="flex flex-col text-left">
+                  <h3 className="text-[18px] md:text-xl font-bold text-[#102A43] leading-snug">Meera Nambiar</h3>
+                  <p className="text-[13px] md:text-sm font-semibold text-[#8B1538] mt-0.5 mb-2">History & Current Affairs Mentor</p>
+                  <div className="flex flex-col gap-2 mt-2">
+                    <div className="flex items-start gap-2 text-[13px] md:text-[14px] text-slate-600">
+                      <svg className="shrink-0 w-4 h-4 mt-0.5 text-[#8B1538]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                      <span>6 Years of Coaching Experience</span>
+                    </div>
+                    <div className="flex items-start gap-2 text-[13px] md:text-[14px] text-slate-600">
+                      <svg className="shrink-0 w-4 h-4 mt-0.5 text-[#8B1538]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+                      <span>Education: MA Public Administration</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* About Kerala PSC Exam Section */}
+      <section className="bg-[#FCF8F9] px-4 pb-5 pt-0 font-sans sm:px-6 sm:pb-6 lg:px-8 lg:pb-7" id="about-exam">
+        <div className="mx-auto max-w-7xl">
+          <div className="w-full max-w-none rounded-3xl border border-[#8B1538]/10 bg-white px-6 py-3 shadow-sm sm:px-8 sm:py-4 lg:px-10 lg:py-5">
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#8B1538] sm:text-sm">
+              1. About Kerala PSC Exam
+            </p>
+
+            <h4 className="text-[24px] font-bold leading-[1.2] tracking-tight text-[#102A43] sm:text-[30px] lg:text-[36px]">
+              Your Gateway to <span className="text-[#8B1538]">Government Job Opportunities in Kerala</span>
+            </h4>
+
+            <div className="mt-7 space-y-5 text-[15px] leading-7 text-gray-700 sm:text-base sm:leading-8">
+              <p>
+                The Kerala Public Service Commission conducts recruitment examinations for various government positions. Candidates can explore opportunities based on their educational qualifications, including SSLC, Plus Two and Degree.
+              </p>
+
+              <p>
+                With Viskool's Kerala PSC online coaching, develop subject knowledge, improve problem-solving skills and prepare systematically for your target examination.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Exam Categories Section */}
+      <section className="bg-[#FCF8F9] px-4 pb-5 pt-0 font-sans sm:px-6 sm:pb-6 lg:px-8 lg:pb-7" id="categories">
+        <div className="mx-auto max-w-7xl">
+          <div className="w-full max-w-none rounded-3xl border border-[#8B1538]/10 bg-white px-6 py-3 shadow-sm sm:px-8 sm:py-4 lg:px-10 lg:py-5">
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#8B1538] sm:text-sm">
+              2. Kerala PSC Exam Categories
+            </p>
+
+            <h4 className="text-[24px] font-bold leading-[1.2] tracking-tight text-[#102A43] sm:text-[30px] lg:text-[36px] lg:whitespace-nowrap">
+              Choose the Right Coaching Programme{" "}
+              <span className="text-[#8B1538]">for Your Qualification</span>
+            </h4>
+
+            <div className="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-3 lg:gap-6">
+              {PSC_CATEGORIES.map((category) => {
+                const CategoryIcon = category.icon;
+
+                return (
+                  <article
+                    key={category.title}
+                    className="flex flex-col h-full rounded-2xl border border-gray-100 bg-white p-5 md:p-6 shadow-[0_8px_24px_rgba(16,42,67,0.06)] transition-transform duration-300 hover:-translate-y-1 hover:shadow-md"
+                  >
+                    <div className="flex items-center gap-4 mb-4">
+                      <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${category.headerClass}`}>
+                        <CategoryIcon className={`h-6 w-6 ${category.iconClass}`} stroke={2} aria-hidden="true" />
+                      </div>
+                      <h3 className="text-[17px] md:text-[19px] font-bold text-[#102A43] leading-snug">
+                        {category.title}
+                      </h3>
+                    </div>
+                    
+                    <div className="flex flex-col flex-grow">
+                      <p className="text-[14px] leading-relaxed text-gray-700 mb-4 font-medium">
+                        {category.text}
+                      </p>
+                      <div className="bg-gray-50 rounded-xl p-3 mb-6 flex-grow border border-gray-100">
+                        <p className="text-[12px] uppercase tracking-wide font-bold text-gray-500 mb-1.5">Exam Preparation Areas:</p>
+                        <p className="text-[13px] leading-relaxed text-gray-600">{category.areas}</p>
+                      </div>
+                    </div>
+
+                    <div className="pt-2 border-t border-gray-100 mt-auto">
+                      <button 
+                        type="button"
+                        className="group inline-flex items-center gap-2 text-[14px] font-bold text-[#8B1538] hover:text-[#6B102B] transition-colors"
+                        onClick={(e) => e.preventDefault()}
+                      >
+                        {category.cta}
+                        <IconArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" stroke={2.5} />
+                      </button>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* Fee Section */}
+      <section className="bg-[#FCF8F9] px-4 pb-5 pt-0 font-sans sm:px-6 sm:pb-6 lg:px-8 lg:pb-7" id="fees">
+        <div className="mx-auto max-w-7xl">
+          <div className="w-full max-w-none rounded-3xl border border-[#8B1538]/10 bg-white px-6 py-3 shadow-sm sm:px-8 sm:py-4 lg:px-10 lg:py-5">
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#8B1538] sm:text-sm">
+              3. Free Kerala PSC Online Coaching
+            </p>
+
+            <h4 className="text-[24px] font-bold leading-[1.2] tracking-tight text-[#102A43] sm:text-[30px] lg:text-[36px]">
+              Your Government Job Dream Starts{" "}
+              <span className="text-[#8B1538]">with a FREE Course!</span>
+            </h4>
+
+            <div className="mt-7 space-y-5 text-[15px] leading-7 text-gray-700 sm:text-base sm:leading-8">
+              <p>
+                Begin your Kerala PSC preparation at zero course cost with Viskool's Free Kerala PSC Course. Access exam-focused learning resources, practise important questions and strengthen your foundation before choosing an advanced coaching programme.
+              </p>
+            </div>
+
+            <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+              
+              {/* Card 1: Course fee */}
+              <article className="flex h-full flex-col justify-start rounded-2xl border border-gray-100 bg-white p-5 md:p-6 shadow-[0_8px_24px_rgba(16,42,67,0.10)] transition-transform duration-300 hover:-translate-y-1 hover:shadow-md">
+                <div className="flex items-center gap-4 mb-3">
+                  <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#EEF6FF]`}>
+                    <IconCurrencyRupee className={`h-6 w-6 text-[#1A73E8]`} stroke={2} aria-hidden="true" />
+                  </div>
+                  <h3 className="text-base md:text-[17px] font-bold leading-snug text-[#102A43] text-left">
+                    Course fee
+                  </h3>
+                </div>
+                <p className="text-sm md:text-[16px] font-bold leading-relaxed text-[#102A43] text-left">
+                  ₹0
+                </p>
+              </article>
+
+              {/* Card 2: Payment options */}
+              <article className="flex h-full flex-col justify-start rounded-2xl border border-gray-100 bg-white p-5 md:p-6 shadow-[0_8px_24px_rgba(16,42,67,0.10)] transition-transform duration-300 hover:-translate-y-1 hover:shadow-md">
+                <div className="flex items-center gap-4 mb-3">
+                  <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#E6FBF7]`}>
+                    <IconUserDollar className={`h-6 w-6 text-[#12B8A6]`} stroke={2} aria-hidden="true" />
+                  </div>
+                  <h3 className="text-base md:text-[17px] font-bold leading-snug text-[#102A43] text-left">
+                    Payment options
+                  </h3>
+                </div>
+                <p className="text-sm md:text-[14px] font-normal leading-relaxed text-slate-700 text-left">
+                  Completely Free
+                </p>
+              </article>
+
+              {/* Card 3: EMI Options */}
+              <article className="flex h-full flex-col justify-start rounded-2xl border border-gray-100 bg-white p-5 md:p-6 shadow-[0_8px_24px_rgba(16,42,67,0.10)] transition-transform duration-300 hover:-translate-y-1 hover:shadow-md">
+                <div className="flex items-center gap-4 mb-3">
+                  <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#FEF2F2]`}>
+                    <IconCalendarEvent className={`h-6 w-6 text-[#F25C54]`} stroke={2} aria-hidden="true" />
+                  </div>
+                  <h3 className="text-base md:text-[17px] font-bold leading-snug text-[#102A43] text-left">
+                    EMI Options
+                  </h3>
+                </div>
+                <p className="text-sm md:text-[14px] font-normal leading-relaxed text-slate-700 text-left">
+                  No EMI required
+                </p>
+              </article>
+
+              {/* Card 4: What is included */}
+              <article className="flex h-full flex-col justify-start rounded-2xl border border-gray-100 bg-white p-5 md:p-6 shadow-[0_8px_24px_rgba(16,42,67,0.10)] transition-transform duration-300 hover:-translate-y-1 hover:shadow-md">
+                <div className="flex items-center gap-4 mb-3">
+                  <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#FFF8E6]`}>
+                    <IconSparkles className={`h-6 w-6 text-[#F59E0B]`} stroke={2} aria-hidden="true" />
+                  </div>
+                  <h3 className="text-base md:text-[17px] font-bold leading-snug text-[#102A43] text-left">
+                    What is included
+                  </h3>
+                </div>
+                <p className="text-sm md:text-[14px] font-normal leading-relaxed text-slate-700 text-left">
+                  Live classes, Mock tests, Study materials, and AI doubt clearing.
+                </p>
+              </article>
+
+              {/* Card 5: Free demo class */}
+              <article className="flex h-full flex-col justify-start rounded-2xl border border-gray-100 bg-white p-5 md:p-6 shadow-[0_8px_24px_rgba(16,42,67,0.10)] transition-transform duration-300 hover:-translate-y-1 hover:shadow-md">
+                <div className="flex items-center gap-4 mb-3">
+                  <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#F5F0FF]`}>
+                    <IconVideo className={`h-6 w-6 text-[#A855F7]`} stroke={2} aria-hidden="true" />
+                  </div>
+                  <h3 className="text-base md:text-[17px] font-bold leading-snug text-[#102A43] text-left">
+                    Free demo class
+                  </h3>
+                </div>
+                <p className="text-sm md:text-[14px] font-normal leading-relaxed text-slate-700 text-left">
+                  Yes, Free demo class is available
+                </p>
+              </article>
+
+              {/* Card 6: Target Exams */}
+              <article className="flex h-full flex-col justify-start rounded-2xl border border-gray-100 bg-white p-5 md:p-6 shadow-[0_8px_24px_rgba(16,42,67,0.10)] transition-transform duration-300 hover:-translate-y-1 hover:shadow-md">
+                <div className="flex items-center gap-4 mb-3">
+                  <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#EAF8F0]`}>
+                    <IconTargetArrow className={`h-6 w-6 text-[#22C55E]`} stroke={2} aria-hidden="true" />
+                  </div>
+                  <h3 className="text-base md:text-[17px] font-bold leading-snug text-[#102A43] text-left">
+                    Target Exams
+                  </h3>
+                </div>
+                <p className="text-sm md:text-[14px] font-normal leading-relaxed text-slate-700 text-left">
+                  LDC 2027, Civil Police Officer, Civil Excise Officer and Degree Level Exams.
+                </p>
+              </article>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Comparison Section */}
+      <section className="bg-[#FCF8F9] px-4 pb-5 pt-0 font-sans sm:px-6 sm:pb-6 lg:px-8 lg:pb-7" id="comparison">
+        <div className="mx-auto max-w-7xl">
+          <div className="w-full max-w-none rounded-3xl border border-[#8B1538]/10 bg-white px-6 py-3 shadow-sm sm:px-8 sm:py-4 lg:px-10 lg:py-5">
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#8B1538] sm:text-sm">
+              4. Why Choose Online Learning?
+            </p>
+
+            <h4 className="text-[24px] font-bold leading-[1.2] tracking-tight text-[#102A43] sm:text-[30px] lg:text-[36px]">
+              Online PSC Coaching vs. Offline Classes:{" "}
+              <span className="text-[#8B1538]">Why Choose Online?</span>
+            </h4>
+
+            <div className="mt-7 space-y-5 text-[15px] leading-7 text-gray-700 sm:text-base sm:leading-8">
+              <p>
+                Your Preparation Should Not Depend on Your Location. Explore the key benefits of joining an online coaching programme over traditional classroom learning.
+              </p>
+            </div>
+
+            <div className="mt-8 w-full overflow-x-auto rounded-2xl border border-[#8B1538]/15">
+              <table className="w-full min-w-[640px] border-collapse text-left text-sm sm:text-base">
+                <thead className="bg-[#F8F0F2] text-[#8B1538]">
+                  <tr>
+                    <th className="border-r border-[#8B1538]/15 px-5 py-4 font-bold w-[25%]">Features</th>
+                    <th className="border-r border-[#8B1538]/15 px-5 py-4 font-bold w-[37.5%]">Online PSC Coaching</th>
+                    <th className="px-5 py-4 font-bold w-[37.5%]">Offline PSC Coaching</th>
+                  </tr>
+                </thead>
+                <tbody className="bg-white text-[#102A43]">
+                  <tr className="border-t border-[#8B1538]/10">
+                    <td className="border-r border-[#8B1538]/10 px-5 py-4 font-medium">Learning Location</td>
+                    <td className="border-r border-[#8B1538]/10 px-5 py-4">From anywhere</td>
+                    <td className="px-5 py-4">Physical classroom</td>
+                  </tr>
+                  <tr className="border-t border-[#8B1538]/10 bg-[#FCF8F9]/60">
+                    <td className="border-r border-[#8B1538]/10 px-5 py-4 font-medium">Class Access</td>
+                    <td className="border-r border-[#8B1538]/10 px-5 py-4">Live and recorded</td>
+                    <td className="px-5 py-4">Scheduled classroom sessions</td>
+                  </tr>
+                  <tr className="border-t border-[#8B1538]/10">
+                    <td className="border-r border-[#8B1538]/10 px-5 py-4 font-medium">Travel Time</td>
+                    <td className="border-r border-[#8B1538]/10 px-5 py-4">No daily commute</td>
+                    <td className="px-5 py-4">Daily travel required</td>
+                  </tr>
+                  <tr className="border-t border-[#8B1538]/10 bg-[#FCF8F9]/60">
+                    <td className="border-r border-[#8B1538]/10 px-5 py-4 font-medium">Revision</td>
+                    <td className="border-r border-[#8B1538]/10 px-5 py-4">Recorded lessons available</td>
+                    <td className="px-5 py-4">Depends on class resources</td>
+                  </tr>
+                  <tr className="border-t border-[#8B1538]/10">
+                    <td className="border-r border-[#8B1538]/10 px-5 py-4 font-medium">Study Materials</td>
+                    <td className="border-r border-[#8B1538]/10 px-5 py-4">Digital resources</td>
+                    <td className="px-5 py-4">Printed or digital materials</td>
+                  </tr>
+                  <tr className="border-t border-[#8B1538]/10 bg-[#FCF8F9]/60">
+                    <td className="border-r border-[#8B1538]/10 px-5 py-4 font-medium">Flexibility</td>
+                    <td className="border-r border-[#8B1538]/10 px-5 py-4">Convenient for working aspirants</td>
+                    <td className="px-5 py-4">Location and schedule dependent</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+          </div>
         </div>
       </section>
 
