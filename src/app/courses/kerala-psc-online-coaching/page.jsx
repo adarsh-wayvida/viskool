@@ -21,7 +21,15 @@ import {
   IconCurrencyRupee,
   IconUserDollar,
   IconCalendarEvent,
-  IconTargetArrow
+  IconTargetArrow,
+  IconListCheck,
+  IconClipboardList,
+  IconAward,
+  IconClock,
+  IconCheck,
+  IconX,
+  IconLanguage,
+  IconClipboardCheck
 } from "@tabler/icons-react";
 
 const COURSE_DESCRIPTION =
@@ -893,6 +901,302 @@ export default function KeralaPSCOnlineCoachingPage() {
                   </tr>
                 </tbody>
               </table>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* Preparation Tips Section */}
+      <section className="bg-[#FCF8F9] px-4 pb-5 pt-0 font-sans sm:px-6 sm:pb-6 lg:px-8 lg:pb-7" id="preparation-tips">
+        <div className="mx-auto max-w-7xl">
+          <div className="w-full max-w-none rounded-3xl border border-[#8B1538]/10 bg-white px-6 py-3 shadow-sm sm:px-8 sm:py-4 lg:px-10 lg:py-5">
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#8B1538] sm:text-sm">
+              5. Preparation Guide
+            </p>
+
+            <h4 className="text-[24px] font-bold leading-[1.2] tracking-tight text-[#102A43] sm:text-[30px] lg:text-[36px]">
+              Tips to Prepare for <span className="text-[#8B1538]">Kerala PSC Exams Online</span>
+            </h4>
+
+            <div className="mt-7 space-y-5 text-[15px] leading-7 text-gray-700 sm:text-base sm:leading-8">
+              <p>
+                Achieving success in government exams requires more than just hard work—it demands a strategic approach. Follow these essential tips to structure your preparation and maximize your chances of clearing the PSC exams.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4 mt-8">
+              
+              {/* Tip 1 */}
+              <div className="flex items-start gap-3 md:gap-4 py-3 px-4 md:p-6 bg-white rounded-xl border border-gray-100 shadow-sm">
+                <div className="mt-1 bg-rose-900 text-white rounded-full p-1 flex-shrink-0">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+                <div>
+                  <p className="text-slate-900 font-medium">Understand the Syllabus</p>
+                  <p className="text-sm text-gray-500 mt-1">Stay updated with the latest exam patterns and specific topics.</p>
+                </div>
+              </div>
+
+              {/* Tip 2 */}
+              <div className="flex items-start gap-3 md:gap-4 py-3 px-4 md:p-6 bg-white rounded-xl border border-gray-100 shadow-sm">
+                <div className="mt-1 bg-rose-900 text-white rounded-full p-1 flex-shrink-0">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+                <div>
+                  <p className="text-slate-900 font-medium">Daily Study Plan</p>
+                  <p className="text-sm text-gray-500 mt-1">Create and stick to a realistic timetable for consistent learning.</p>
+                </div>
+              </div>
+
+              {/* Tip 3 */}
+              <div className="flex items-start gap-3 md:gap-4 py-3 px-4 md:p-6 bg-white rounded-xl border border-gray-100 shadow-sm">
+                <div className="mt-1 bg-rose-900 text-white rounded-full p-1 flex-shrink-0">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+                <div>
+                  <p className="text-slate-900 font-medium">Attend & Revise</p>
+                  <p className="text-sm text-gray-500 mt-1">Participate in live classes and use recordings for thorough revision.</p>
+                </div>
+              </div>
+
+              {/* Tip 4 */}
+              <div className="flex items-start gap-3 md:gap-4 py-3 px-4 md:p-6 bg-white rounded-xl border border-gray-100 shadow-sm">
+                <div className="mt-1 bg-rose-900 text-white rounded-full p-1 flex-shrink-0">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+                <div>
+                  <p className="text-slate-900 font-medium">Practise PYQs</p>
+                  <p className="text-sm text-gray-500 mt-1">Solve previous year papers to understand trends and difficulty.</p>
+                </div>
+              </div>
+
+              {/* Tip 5 */}
+              <div className="flex items-start gap-3 md:gap-4 py-3 px-4 md:p-6 bg-white rounded-xl border border-gray-100 shadow-sm">
+                <div className="mt-1 bg-rose-900 text-white rounded-full p-1 flex-shrink-0">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+                <div>
+                  <p className="text-slate-900 font-medium">Take Mock Tests</p>
+                  <p className="text-sm text-gray-500 mt-1">Attempt timed tests regularly to build time management skills.</p>
+                </div>
+              </div>
+
+              {/* Tip 6 */}
+              <div className="flex items-start gap-3 md:gap-4 py-3 px-4 md:p-6 bg-white rounded-xl border border-gray-100 shadow-sm">
+                <div className="mt-1 bg-rose-900 text-white rounded-full p-1 flex-shrink-0">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+                <div>
+                  <p className="text-slate-900 font-medium">Track Current Affairs</p>
+                  <p className="text-sm text-gray-500 mt-1">Read daily news and stay informed on state and national events.</p>
+                </div>
+              </div>
+
+              {/* Tip 7 */}
+              <div className="flex items-start gap-3 md:gap-4 py-3 px-4 md:p-6 bg-white rounded-xl border border-gray-100 shadow-sm">
+                <div className="mt-1 bg-rose-900 text-white rounded-full p-1 flex-shrink-0">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+                <div>
+                  <p className="text-slate-900 font-medium">Analyse Mistakes</p>
+                  <p className="text-sm text-gray-500 mt-1">Identify your weak areas and focus on targeted improvement.</p>
+                </div>
+              </div>
+
+              {/* Tip 8 */}
+              <div className="flex items-start gap-3 md:gap-4 py-3 px-4 md:p-6 bg-white rounded-xl border border-gray-100 shadow-sm">
+                <div className="mt-1 bg-rose-900 text-white rounded-full p-1 flex-shrink-0">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+                <div>
+                  <p className="text-slate-900 font-medium">Consistent Revision</p>
+                  <p className="text-sm text-gray-500 mt-1">Regularly review learned topics to ensure long-term retention.</p>
+                </div>
+              </div>
+
+              {/* Tip 9 */}
+              <div className="flex items-start gap-3 md:gap-4 py-3 px-4 md:p-6 bg-white rounded-xl border border-gray-100 shadow-sm">
+                <div className="mt-1 bg-rose-900 text-white rounded-full p-1 flex-shrink-0">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+                <div>
+                  <p className="text-slate-900 font-medium">Clear Doubts Instantly</p>
+                  <p className="text-sm text-gray-500 mt-1">Resolve questions quickly using mentor support and AI tools.</p>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* Exam Pattern Section */}
+      <section className="bg-[#FCF8F9] px-4 pb-5 pt-0 font-sans sm:px-6 sm:pb-6 lg:px-8 lg:pb-7" id="exam-pattern">
+        <div className="mx-auto max-w-7xl">
+          <div className="w-full max-w-none rounded-3xl border border-[#8B1538]/10 bg-white px-6 py-3 shadow-sm sm:px-8 sm:py-4 lg:px-10 lg:py-5">
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#8B1538] sm:text-sm">
+              6. Exam Pattern
+            </p>
+
+            <h4 className="text-[24px] font-bold leading-[1.2] tracking-tight text-[#102A43] sm:text-[30px] lg:text-[36px]">
+              Kerala PSC Exam Pattern:{" "}
+              <span className="text-[#8B1538]">Know the Pattern Before You Begin</span>
+            </h4>
+
+            <div className="mt-7 space-y-5 text-[15px] leading-7 text-gray-700 sm:text-base sm:leading-8">
+              <p>
+                Familiarize yourself with the common examination structure to strategize your study plan effectively and manage your time during the test.
+              </p>
+            </div>
+
+            <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+              
+              {/* Card 1 */}
+              <article className="flex h-full flex-col justify-start rounded-2xl border border-gray-100 bg-white p-5 md:p-6 shadow-[0_8px_24px_rgba(16,42,67,0.10)] transition-transform duration-300 hover:-translate-y-1 hover:shadow-md">
+                <div className="flex items-center gap-4 mb-3">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#EEF6FF]">
+                    <IconDeviceDesktop className="h-6 w-6 text-[#1A73E8]" stroke={2} aria-hidden="true" />
+                  </div>
+                  <h3 className="text-base md:text-[17px] font-bold leading-snug text-[#102A43] text-left">
+                    Examination Mode
+                  </h3>
+                </div>
+                <p className="text-sm md:text-[15px] font-medium leading-relaxed text-slate-700 text-left">
+                  OMR or Online, as notified
+                </p>
+              </article>
+
+              {/* Card 2 */}
+              <article className="flex h-full flex-col justify-start rounded-2xl border border-gray-100 bg-white p-5 md:p-6 shadow-[0_8px_24px_rgba(16,42,67,0.10)] transition-transform duration-300 hover:-translate-y-1 hover:shadow-md">
+                <div className="flex items-center gap-4 mb-3">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#E6FBF7]">
+                    <IconListCheck className="h-6 w-6 text-[#12B8A6]" stroke={2} aria-hidden="true" />
+                  </div>
+                  <h3 className="text-base md:text-[17px] font-bold leading-snug text-[#102A43] text-left">
+                    Question Type
+                  </h3>
+                </div>
+                <p className="text-sm md:text-[15px] font-medium leading-relaxed text-slate-700 text-left">
+                  Objective Multiple Choice
+                </p>
+              </article>
+
+              {/* Card 3 */}
+              <article className="flex h-full flex-col justify-start rounded-2xl border border-gray-100 bg-white p-5 md:p-6 shadow-[0_8px_24px_rgba(16,42,67,0.10)] transition-transform duration-300 hover:-translate-y-1 hover:shadow-md">
+                <div className="flex items-center gap-4 mb-3">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#FFF8E6]">
+                    <IconClipboardList className="h-6 w-6 text-[#F59E0B]" stroke={2} aria-hidden="true" />
+                  </div>
+                  <h3 className="text-base md:text-[17px] font-bold leading-snug text-[#102A43] text-left">
+                    Total Questions
+                  </h3>
+                </div>
+                <p className="text-sm md:text-[15px] font-medium leading-relaxed text-slate-700 text-left">
+                  Generally 100
+                </p>
+              </article>
+
+              {/* Card 4 */}
+              <article className="flex h-full flex-col justify-start rounded-2xl border border-gray-100 bg-white p-5 md:p-6 shadow-[0_8px_24px_rgba(16,42,67,0.10)] transition-transform duration-300 hover:-translate-y-1 hover:shadow-md">
+                <div className="flex items-center gap-4 mb-3">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#F5F0FF]">
+                    <IconAward className="h-6 w-6 text-[#A855F7]" stroke={2} aria-hidden="true" />
+                  </div>
+                  <h3 className="text-base md:text-[17px] font-bold leading-snug text-[#102A43] text-left">
+                    Maximum Marks
+                  </h3>
+                </div>
+                <p className="text-sm md:text-[15px] font-medium leading-relaxed text-slate-700 text-left">
+                  Generally 100
+                </p>
+              </article>
+
+              {/* Card 5 */}
+              <article className="flex h-full flex-col justify-start rounded-2xl border border-gray-100 bg-white p-5 md:p-6 shadow-[0_8px_24px_rgba(16,42,67,0.10)] transition-transform duration-300 hover:-translate-y-1 hover:shadow-md">
+                <div className="flex items-center gap-4 mb-3">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#FEF2F2]">
+                    <IconClock className="h-6 w-6 text-[#F25C54]" stroke={2} aria-hidden="true" />
+                  </div>
+                  <h3 className="text-base md:text-[17px] font-bold leading-snug text-[#102A43] text-left">
+                    Duration
+                  </h3>
+                </div>
+                <p className="text-sm md:text-[15px] font-medium leading-relaxed text-slate-700 text-left">
+                  Often 75 minutes
+                </p>
+              </article>
+
+              {/* Card 6 */}
+              <article className="flex h-full flex-col justify-start rounded-2xl border border-gray-100 bg-white p-5 md:p-6 shadow-[0_8px_24px_rgba(16,42,67,0.10)] transition-transform duration-300 hover:-translate-y-1 hover:shadow-md">
+                <div className="flex items-center gap-4 mb-3">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#EAF8F0]">
+                    <IconCheck className="h-6 w-6 text-[#22C55E]" stroke={2} aria-hidden="true" />
+                  </div>
+                  <h3 className="text-base md:text-[17px] font-bold leading-snug text-[#102A43] text-left">
+                    Correct Answer
+                  </h3>
+                </div>
+                <p className="text-sm md:text-[15px] font-medium leading-relaxed text-slate-700 text-left">
+                  +1 Mark
+                </p>
+              </article>
+
+              {/* Card 7 */}
+              <article className="flex h-full flex-col justify-start rounded-2xl border border-gray-100 bg-white p-5 md:p-6 shadow-[0_8px_24px_rgba(16,42,67,0.10)] transition-transform duration-300 hover:-translate-y-1 hover:shadow-md">
+                <div className="flex items-center gap-4 mb-3">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#FFE4E6]">
+                    <IconX className="h-6 w-6 text-[#E11D48]" stroke={2} aria-hidden="true" />
+                  </div>
+                  <h3 className="text-base md:text-[17px] font-bold leading-snug text-[#102A43] text-left">
+                    Incorrect Answer
+                  </h3>
+                </div>
+                <p className="text-sm md:text-[15px] font-medium leading-relaxed text-slate-700 text-left">
+                  -1/3 Mark under standard OMR rules
+                </p>
+              </article>
+
+              {/* Card 8 */}
+              <article className="flex h-full flex-col justify-start rounded-2xl border border-gray-100 bg-white p-5 md:p-6 shadow-[0_8px_24px_rgba(16,42,67,0.10)] transition-transform duration-300 hover:-translate-y-1 hover:shadow-md">
+                <div className="flex items-center gap-4 mb-3">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#F3E8FF]">
+                    <IconLanguage className="h-6 w-6 text-[#9333EA]" stroke={2} aria-hidden="true" />
+                  </div>
+                  <h3 className="text-base md:text-[17px] font-bold leading-snug text-[#102A43] text-left">
+                    Examination Language
+                  </h3>
+                </div>
+                <p className="text-sm md:text-[15px] font-medium leading-relaxed text-slate-700 text-left">
+                  As specified in the notification
+                </p>
+              </article>
+
+              {/* Card 9 */}
+              <article className="flex h-full flex-col justify-start rounded-2xl border border-gray-100 bg-white p-5 md:p-6 shadow-[0_8px_24px_rgba(16,42,67,0.10)] transition-transform duration-300 hover:-translate-y-1 hover:shadow-md">
+                <div className="flex items-center gap-4 mb-3">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#E0F2FE]">
+                    <IconClipboardCheck className="h-6 w-6 text-[#0284C7]" stroke={2} aria-hidden="true" />
+                  </div>
+                  <h3 className="text-base md:text-[17px] font-bold leading-snug text-[#102A43] text-left">
+                    Selection Process
+                  </h3>
+                </div>
+                <p className="text-sm md:text-[15px] font-medium leading-relaxed text-slate-700 text-left">
+                  Written Test followed by Interview/Physical Test
+                </p>
+              </article>
+
+            </div>
+
+            <div className="mt-8 bg-[#FCF8F9] border border-[#8B1538]/20 rounded-xl p-4 flex items-start gap-3">
+              <div className="mt-0.5 text-[#8B1538]">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+              </div>
+              <p className="text-[13px] sm:text-[14px] leading-relaxed italic text-gray-700">
+                <span className="font-semibold text-[#8B1538]">Note:</span> The exact duration, syllabus, scoring and selection process may vary by examination. Always refer to the latest official Kerala PSC notification.
+              </p>
             </div>
 
           </div>
