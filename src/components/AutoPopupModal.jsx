@@ -78,8 +78,13 @@ export const AutoPopupModal = () => {
   });
 
   useEffect(() => {
+    if (typeof window === "undefined") return;
+    const storageKey = "viskool-learning-modal-shown";
+    if (sessionStorage.getItem(storageKey)) return;
+
     const timer = setTimeout(() => {
       setIsOpen(true);
+      sessionStorage.setItem(storageKey, "true");
     }, 5000);
 
     return () => clearTimeout(timer);

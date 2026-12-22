@@ -24,7 +24,11 @@ import {
   IconEye,
   IconUserDollar,
   IconFilterCheck,
-  IconShare, IconCalendarEvent, IconDeviceDesktop, IconClock, IconSchool, IconVideo, IconBriefcase } from "@tabler/icons-react";
+  IconShare, IconCalendarEvent, IconDeviceDesktop, IconClock, IconSchool, IconVideo, IconBriefcase,
+  IconSearch,
+  IconPencil,
+  IconHeartHandshake
+} from "@tabler/icons-react";
 import { Laptop, Wifi, BookOpen, Monitor, Clock, Sparkles } from "lucide-react";
 
 
@@ -71,6 +75,81 @@ const LEARNING_GOALS = [
     iconClass: "text-[#2F5E1A]",
     text: "Finish with a portfolio, certificate, and interview practice.",
   },
+];
+
+const DM_CAREER_CARDS = [
+  {
+    title: "Digital Marketing Executive",
+    icon: IconSpeakerphone,
+    iconClass: "bg-[#CDEBFA] text-[#0B3D6B]",
+    label: "WHAT YOU'LL DO",
+    description: "Plans and runs campaigns across digital channels to grow reach, leads and sales.",
+    insetLabel: "FOCUS AREAS",
+    insetValue: "Campaign planning, multi-channel marketing, reporting"
+  },
+  {
+    title: "SEO Executive",
+    icon: IconSearch,
+    iconClass: "bg-[#DDEFCB] text-[#2F5E1A]",
+    label: "WHAT YOU'LL DO",
+    description: "Improves a website's ranking on search engines to bring in organic traffic.",
+    insetLabel: "FOCUS AREAS",
+    insetValue: "Keyword research, on-page SEO, technical SEO"
+  },
+  {
+    title: "Social Media Executive",
+    icon: IconShare,
+    iconClass: "bg-[#F8CDD2] text-[#8B2A38]",
+    label: "WHAT YOU'LL DO",
+    description: "Manages brand pages, posts and community to build engagement and visibility.",
+    insetLabel: "FOCUS AREAS",
+    insetValue: "Content planning, Instagram/Facebook, audience engagement"
+  },
+  {
+    title: "Performance Marketer",
+    icon: IconAd,
+    iconClass: "bg-[#FFD59B] text-[#8A4A03]",
+    label: "WHAT YOU'LL DO",
+    description: "Runs paid ads and optimizes campaigns for better leads, sales and ROI.",
+    insetLabel: "FOCUS AREAS",
+    insetValue: "Meta/Google Ads, PPC, conversion tracking"
+  },
+  {
+    title: "Content Writer",
+    icon: IconPencil,
+    iconClass: "bg-[#DED0F4] text-[#4A2F7A]",
+    label: "WHAT YOU'LL DO",
+    description: "Creates blogs, ad copy, scripts and social, email, WhatsApp and community content.",
+    insetLabel: "FOCUS AREAS",
+    insetValue: "Copywriting, content strategy, storytelling"
+  },
+  {
+    title: "Customer Retention Executive",
+    icon: IconHeartHandshake,
+    iconClass: "bg-[#E6FBF7] text-[#0F766E]",
+    label: "WHAT YOU'LL DO",
+    description: "Keeps customers engaged with timely messages, offers and follow-ups.",
+    insetLabel: "FOCUS AREAS",
+    insetValue: "Email/WhatsApp marketing, offers, retention flows"
+  },
+  {
+    title: "Analytics Executive",
+    icon: IconChartBar,
+    iconClass: "bg-[#EEF6FF] text-[#1A73E8]",
+    label: "WHAT YOU'LL DO",
+    description: "Tracks campaign data and prepares clear reports to guide marketing decisions.",
+    insetLabel: "FOCUS AREAS",
+    insetValue: "GA4, reporting, marketing metrics"
+  },
+  {
+    title: "Freelancer or Business Owner",
+    icon: IconBriefcase,
+    iconClass: "bg-[#FFF8E6] text-[#B45309]",
+    label: "WHAT YOU'LL DO",
+    description: "Markets your own business or offers digital marketing services to clients.",
+    insetLabel: "FOCUS AREAS",
+    insetValue: "Client pitching, end-to-end marketing, freelancing"
+  }
 ];
 
 const MARKETING_METRICS = [
@@ -592,7 +671,7 @@ export default function AiIntegratedDigitalMarketingPage() {
         <div className="mx-auto max-w-7xl">
           <div className="w-full max-w-none rounded-3xl border border-[#8B1538]/10 bg-white px-6 py-3 shadow-sm sm:px-8 sm:py-4 lg:px-10 lg:py-5">
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#8B1538] sm:text-sm">
-              1. What is Digital Marketing?
+              1. INTRODUCTION
             </p>
 
             <h4 className="text-[24px] font-bold leading-[1.2] tracking-tight text-[#102A43] sm:text-[30px] lg:text-[36px] lg:whitespace-nowrap">
@@ -877,62 +956,70 @@ export default function AiIntegratedDigitalMarketingPage() {
                 </tbody>
               </table>
             </div>
+          </div>
+        </div>
+      </section>
 
-            <div className="mt-12 border-t border-[#8B1538]/10 pt-10 sm:mt-14 sm:pt-12">
-              <h3 className="text-[26px] font-bold leading-[1.2] tracking-tight text-[#102A43] sm:text-[30px] lg:text-[34px]">
-                The 6 Numbers{" "}
-                <span className="text-[#8B1538]">
-                  Every Marketer Must Read
-                </span>
-              </h3>
+      <section className="bg-[#FCF8F9] px-4 pb-5 pt-0 font-sans sm:px-6 sm:pb-6 lg:px-8 lg:pb-7" id="metrics">
+        <div className="mx-auto max-w-7xl">
+          <div className="w-full max-w-none rounded-3xl border border-[#8B1538]/10 bg-white px-6 py-3 shadow-sm sm:px-8 sm:py-4 lg:px-10 lg:py-5">
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#8B1538] sm:text-sm">
+              4. METRICS
+            </p>
 
-              <div className="relative mt-8">
-                <div className="relative grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-6">
-                  {MARKETING_METRICS.map((metric) => {
-                    const MetricIcon = metric.icon;
+            <h4 className="text-[24px] font-bold leading-[1.2] tracking-tight text-[#102A43] sm:text-[30px] lg:text-[36px]">
+              The 6 Numbers{" "}
+              <span className="text-[#8B1538]">
+                Every Marketer Must Read
+              </span>
+            </h4>
 
-                    return (
-                      <article
-                        key={metric.name}
-                        className="relative z-10 ml-8 flex h-full flex-col gap-4 rounded-2xl border border-[#8B1538]/15 bg-white p-5 shadow-[0_8px_24px_rgba(16,42,67,0.10)] sm:ml-0"
-                      >
-                        <div className="flex items-center gap-4">
-                          <div
-                            className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl ${metric.iconClass}`}
-                          >
-                            <MetricIcon
-                              className="h-9 w-9"
-                              stroke={1.7}
-                              aria-hidden="true"
-                            />
-                          </div>
+            <div className="relative mt-8">
+              <div className="relative grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-6">
+                {MARKETING_METRICS.map((metric) => {
+                  const MetricIcon = metric.icon;
 
-                          <h4 className="text-xl font-bold text-[#102A43]">
-                            {metric.name}
-                          </h4>
+                  return (
+                    <article
+                      key={metric.name}
+                      className="relative z-10 flex h-full flex-col rounded-2xl border border-[#8B1538]/15 bg-white p-5 text-left shadow-[0_8px_24px_rgba(16,42,67,0.10)]"
+                    >
+                      <div className="flex items-center gap-4 mb-3">
+                        <div
+                          className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${metric.iconClass}`}
+                        >
+                          <MetricIcon
+                            className="h-6 w-6"
+                            stroke={2}
+                            aria-hidden="true"
+                          />
                         </div>
 
-                        <div>
-                          <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#8B1538]">
-                            What it tells you
-                          </p>
-                          <p className="mt-2 text-[15px] leading-7 text-[#102A43]">
-                            {metric.description}
-                          </p>
-                        </div>
+                        <h4 className="text-xl font-bold text-[#102A43]">
+                          {metric.name}
+                        </h4>
+                      </div>
 
-                        <div className="rounded-xl bg-[#F8F0F2] px-4 py-3">
-                          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#8B1538]">
-                            Simple example
-                          </p>
-                          <p className="mt-1 text-sm font-semibold leading-6 text-[#102A43]">
-                            {metric.example}
-                          </p>
-                        </div>
-                      </article>
-                    );
-                  })}
-                </div>
+                      <div>
+                        <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#8B1538]">
+                          What it tells you
+                        </p>
+                        <p className="mt-2 text-[15px] leading-7 text-[#102A43]">
+                          {metric.description}
+                        </p>
+                      </div>
+
+                      <div className="rounded-xl bg-[#F8F0F2] px-4 py-3">
+                        <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#8B1538]">
+                          Simple example
+                        </p>
+                        <p className="mt-1 text-sm font-semibold leading-6 text-[#102A43]">
+                          {metric.example}
+                        </p>
+                      </div>
+                    </article>
+                  );
+                })}
               </div>
             </div>
           </div>
@@ -943,7 +1030,7 @@ export default function AiIntegratedDigitalMarketingPage() {
         <div className="mx-auto max-w-7xl">
           <div className="w-full max-w-none rounded-3xl border border-[#8B1538]/10 bg-white px-6 py-3 shadow-sm sm:px-8 sm:py-4 lg:px-10 lg:py-5">
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#8B1538] sm:text-sm">
-              4. Who is it for?
+              5. Who is it for?
             </p>
 
             <h4 className="text-[24px] font-bold leading-[1.2] tracking-tight text-[#102A43] sm:text-[30px] lg:text-[36px]">
@@ -991,7 +1078,7 @@ export default function AiIntegratedDigitalMarketingPage() {
         <div className="mx-auto max-w-7xl">
           <div className="w-full max-w-none rounded-3xl border border-[#8B1538]/10 bg-white px-6 py-3 shadow-sm sm:px-8 sm:py-4 lg:px-10 lg:py-5">
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#8B1538] sm:text-sm">
-              5. TOOLS
+              6. TOOLS
             </p>
 
             <h4 className="text-[24px] font-bold leading-[1.2] tracking-tight text-[#102A43] sm:text-[30px] lg:text-[36px]">
@@ -1028,7 +1115,7 @@ export default function AiIntegratedDigitalMarketingPage() {
         <div className="mx-auto max-w-7xl">
           <div className="w-full max-w-none rounded-3xl border border-[#8B1538]/10 bg-white px-6 py-3 shadow-sm sm:px-8 sm:py-4 lg:px-10 lg:py-5">
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#8B1538] sm:text-sm">
-              6. CAREER OPPORTUNITIES
+              7. CAREER OPPORTUNITIES
             </p>
 
             <h4 className="text-[24px] font-bold leading-[1.2] tracking-tight text-[#102A43] sm:text-[30px] lg:text-[36px]">
@@ -1043,49 +1130,46 @@ export default function AiIntegratedDigitalMarketingPage() {
               </p>
             </div>
 
-            <div className="mt-6 overflow-x-auto">
-              <table className="w-full min-w-[640px] border-collapse text-left text-[15px] text-[#102A43]">
-                <thead className="bg-[#F8F0F2] text-[#8B1538]">
-                  <tr>
-                    <th className="border-r border-[#8B1538]/15 px-5 py-4 font-bold">Role</th>
-                    <th className="px-5 py-4 font-bold">What you do</th>
-                  </tr>
-                </thead>
-                <tbody className="bg-white text-[#102A43]">
-                  <tr className="border-t border-[#8B1538]/10">
-                    <td className="border-r border-[#8B1538]/10 px-5 py-4 font-semibold">Digital Marketing Executive</td>
-                    <td className="px-5 py-4">Plans and runs campaigns across channels</td>
-                  </tr>
-                  <tr className="border-t border-[#8B1538]/10 bg-[#FCF8F9]/60">
-                    <td className="border-r border-[#8B1538]/10 px-5 py-4 font-semibold">SEO Executive</td>
-                    <td className="px-5 py-4">Improves a website's ranking on search engines</td>
-                  </tr>
-                  <tr className="border-t border-[#8B1538]/10">
-                    <td className="border-r border-[#8B1538]/10 px-5 py-4 font-semibold">Social Media Executive</td>
-                    <td className="px-5 py-4">Manages pages, posts and community</td>
-                  </tr>
-                  <tr className="border-t border-[#8B1538]/10 bg-[#FCF8F9]/60">
-                    <td className="border-r border-[#8B1538]/10 px-5 py-4 font-semibold">Performance Marketer</td>
-                    <td className="px-5 py-4">Runs paid ads and improves results for leads and sales</td>
-                  </tr>
-                  <tr className="border-t border-[#8B1538]/10">
-                    <td className="border-r border-[#8B1538]/10 px-5 py-4 font-semibold">Content Writer</td>
-                    <td className="px-5 py-4">Writes blogs, ad copy, video scripts, Marketing Content (Email, WhatsApp, Community), social media, and captions</td>
-                  </tr>
-                  <tr className="border-t border-[#8B1538]/10 bg-[#FCF8F9]/60">
-                    <td className="border-r border-[#8B1538]/10 px-5 py-4 font-semibold">Customer Retention Executive</td>
-                    <td className="px-5 py-4">Keeps customers engaged with messages and offers</td>
-                  </tr>
-                  <tr className="border-t border-[#8B1538]/10">
-                    <td className="border-r border-[#8B1538]/10 px-5 py-4 font-semibold">Analytics Executive</td>
-                    <td className="px-5 py-4">Tracks data and prepares reports</td>
-                  </tr>
-                  <tr className="border-t border-[#8B1538]/10 bg-[#FCF8F9]/60">
-                    <td className="border-r border-[#8B1538]/10 px-5 py-4 font-semibold">Freelancer or Business Owner</td>
-                    <td className="px-5 py-4">Markets their own business or takes clients</td>
-                  </tr>
-                </tbody>
-              </table>
+            <div className="relative mt-8">
+              <div className="relative grid grid-cols-1 gap-x-5 gap-y-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-6">
+                {DM_CAREER_CARDS.map((card) => {
+                  const Icon = card.icon;
+                  return (
+                    <article
+                      key={card.title}
+                      className="relative z-10 flex h-full flex-col rounded-2xl border border-[#8B1538]/15 bg-white p-5 shadow-[0_8px_24px_rgba(16,42,67,0.10)]"
+                    >
+                      <div className="flex items-center gap-4 mb-3">
+                        <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${card.iconClass}`}>
+                          <Icon className="h-6 w-6" stroke={2} aria-hidden="true" />
+                        </div>
+
+                        <h4 className="text-xl font-bold text-[#102A43]">
+                          {card.title}
+                        </h4>
+                      </div>
+
+                      <div>
+                        <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#8B1538]">
+                          {card.label}
+                        </p>
+                        <p className="mt-2 text-[15px] leading-7 text-[#102A43]">
+                          {card.description}
+                        </p>
+                      </div>
+
+                      <div className="rounded-xl bg-[#F8F0F2] px-4 py-3 mt-auto">
+                        <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#8B1538]">
+                          {card.insetLabel}
+                        </p>
+                        <p className="mt-1 text-sm font-semibold leading-6 text-[#102A43]">
+                          {card.insetValue}
+                        </p>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>
@@ -1095,7 +1179,7 @@ export default function AiIntegratedDigitalMarketingPage() {
         <div className="mx-auto max-w-7xl">
           <div className="w-full max-w-none rounded-3xl border border-[#8B1538]/10 bg-white px-6 py-3 shadow-sm sm:px-8 sm:py-4 lg:px-10 lg:py-5">
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#8B1538] sm:text-sm">
-              7. Minimum Requirements
+              8. Minimum Requirements
             </p>
 
             <h4 className="text-[24px] font-bold leading-[1.2] tracking-tight text-[#102A43] sm:text-[30px] lg:text-[36px]">
@@ -1173,7 +1257,7 @@ export default function AiIntegratedDigitalMarketingPage() {
         <div className="mx-auto max-w-7xl">
           <div className="w-full max-w-none rounded-3xl border border-[#8B1538]/10 bg-white px-6 py-3 shadow-sm sm:px-8 sm:py-4 lg:px-10 lg:py-5">
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#8B1538] sm:text-sm">
-              8. What You Get & Why Viskool
+              9. What You Get & Why Viskool
             </p>
 
             <h4 className="text-[24px] font-bold leading-[1.2] tracking-tight text-[#102A43] sm:text-[30px] lg:text-[36px]">
@@ -1242,7 +1326,7 @@ export default function AiIntegratedDigitalMarketingPage() {
         <div className="mx-auto max-w-7xl">
           <div className="w-full max-w-none rounded-3xl border border-[#8B1538]/10 bg-white px-6 py-3 shadow-sm sm:px-8 sm:py-4 lg:px-10 lg:py-5">
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#8B1538] sm:text-sm">
-              9. Course Fee
+              10. Course Fee
             </p>
 
             <h4 className="text-[24px] font-bold leading-[1.2] tracking-tight text-[#102A43] sm:text-[30px] lg:text-[36px]">
@@ -1398,7 +1482,7 @@ export default function AiIntegratedDigitalMarketingPage() {
           <div className="w-full max-w-none rounded-3xl border border-[#8B1538]/10 bg-white px-6 py-3 shadow-sm sm:px-8 sm:py-4 lg:px-10 lg:py-5">
             <div className="mb-8">
               <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#8B1538] sm:text-sm">
-                10. CERTIFICATIONS
+                11. CERTIFICATIONS
               </p>
 
               <h4 className="text-[24px] font-bold leading-[1.2] tracking-tight text-[#102A43] sm:text-[30px] lg:text-[36px]">
@@ -1441,7 +1525,7 @@ export default function AiIntegratedDigitalMarketingPage() {
         <div className="mx-auto max-w-7xl">
           <div className="w-full max-w-none rounded-3xl border border-[#8B1538]/10 bg-white px-6 py-3 shadow-sm sm:px-8 sm:py-4 lg:px-10 lg:py-5">
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#8B1538] sm:text-sm">
-              11. REVIEWS
+              12. REVIEWS
             </p>
 
             <h4 className="text-[24px] font-bold leading-[1.2] tracking-tight text-[#102A43] sm:text-[30px] lg:text-[36px]">
@@ -1464,7 +1548,7 @@ export default function AiIntegratedDigitalMarketingPage() {
         <div className="mx-auto max-w-7xl">
           <div className="w-full max-w-none rounded-3xl border border-[#8B1538]/10 bg-white px-6 py-3 shadow-sm sm:px-8 sm:py-4 lg:px-10 lg:py-5">
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#8B1538] sm:text-sm">
-              12. DIGITAL MARKETING INSTITUTE IN KERALA
+              13. DIGITAL MARKETING INSTITUTE IN KERALA
             </p>
 
             <h4 className="text-[24px] font-bold leading-[1.2] tracking-tight text-[#102A43] sm:text-[30px] lg:text-[36px]">
@@ -1516,7 +1600,7 @@ export default function AiIntegratedDigitalMarketingPage() {
         <div className="mx-auto max-w-7xl">
           <div className="w-full max-w-none rounded-3xl border border-[#8B1538]/10 bg-white px-6 py-3 shadow-sm sm:px-8 sm:py-4 lg:px-10 lg:py-5">
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#8B1538] sm:text-sm">
-              13. MODE & TIMINGS
+              14. MODE & TIMINGS
             </p>
 
             <h4 className="text-[24px] font-bold leading-[1.2] tracking-tight text-[#102A43] sm:text-[30px] lg:text-[36px]">
@@ -1573,7 +1657,7 @@ export default function AiIntegratedDigitalMarketingPage() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
               <div>
                 <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#8B1538] sm:text-sm">
-                  14. READY TO START?
+                  15. READY TO START?
                 </p>
 
                 <h4 className="text-2xl md:text-3xl font-bold leading-[1.2] tracking-tight text-[#102A43]">
@@ -1602,7 +1686,7 @@ export default function AiIntegratedDigitalMarketingPage() {
         <div className="mx-auto max-w-7xl">
           <div className="w-full max-w-none rounded-3xl border border-[#8B1538]/10 bg-white px-6 py-3 shadow-sm sm:px-8 sm:py-4 lg:px-10 lg:py-5">
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#8B1538] sm:text-sm">
-              15. FAQ
+              16. FAQ
             </p>
 
             <h4 className="text-[24px] font-bold leading-[1.2] tracking-tight text-[#102A43] sm:text-[30px] lg:text-[36px]">

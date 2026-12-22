@@ -977,11 +977,11 @@ export default function CoursePageTemplate({ course = createBlankCourseData("", 
                     return (
                       <article
                         key={card.title}
-                        className="relative z-10 flex h-full flex-col gap-4 rounded-2xl border border-[#8B1538]/15 bg-white p-5 shadow-[0_8px_24px_rgba(16,42,67,0.10)]"
+                        className="relative z-10 flex h-full flex-col rounded-2xl border border-[#8B1538]/15 bg-white p-5 shadow-[0_8px_24px_rgba(16,42,67,0.10)]"
                       >
-                        <div className="flex items-center gap-4">
-                          <div className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl ${iconCfg.iconClass}`}>
-                            <Icon className="h-9 w-9" stroke={1.7} aria-hidden="true" />
+                        <div className="mb-3 flex items-center gap-4">
+                          <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${iconCfg.iconClass}`}>
+                            <Icon className="h-6 w-6" stroke={2} aria-hidden="true" />
                           </div>
 
                           <h4 className="text-xl font-bold text-[#102A43]">

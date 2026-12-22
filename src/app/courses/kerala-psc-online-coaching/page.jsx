@@ -3,6 +3,7 @@
 import React from "react";
 import MagicCursorContainer from "../../../components/MagicCursorContainer.jsx";
 import SyllabusTabs from "../../../components/SyllabusTabs";
+import { FOOTER_DATA } from "../../../data/mockData";
 import { 
   IconArrowLeft, 
   IconVideo, 
@@ -644,7 +645,7 @@ export default function KeralaPSCOnlineCoachingPage() {
         <div className="mx-auto max-w-7xl">
           <div className="w-full max-w-none rounded-3xl border border-[#8B1538]/10 bg-white px-6 py-3 shadow-sm sm:px-8 sm:py-4 lg:px-10 lg:py-5">
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#8B1538] sm:text-sm">
-              1. About Kerala PSC Exam
+              1. INTRODUCTION
             </p>
 
             <h4 className="text-[24px] font-bold leading-[1.2] tracking-tight text-[#102A43] sm:text-[30px] lg:text-[36px]">
@@ -669,7 +670,7 @@ export default function KeralaPSCOnlineCoachingPage() {
         <div className="mx-auto max-w-7xl">
           <div className="w-full max-w-none rounded-3xl border border-[#8B1538]/10 bg-white px-6 py-3 shadow-sm sm:px-8 sm:py-4 lg:px-10 lg:py-5">
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#8B1538] sm:text-sm">
-              2. Kerala PSC Exam Categories
+              2. CATEGORIES
             </p>
 
             <h4 className="text-[24px] font-bold leading-[1.2] tracking-tight text-[#102A43] sm:text-[30px] lg:text-[36px] lg:whitespace-nowrap">
@@ -729,7 +730,7 @@ export default function KeralaPSCOnlineCoachingPage() {
         <div className="mx-auto max-w-7xl">
           <div className="w-full max-w-none rounded-3xl border border-[#8B1538]/10 bg-white px-6 py-3 shadow-sm sm:px-8 sm:py-4 lg:px-10 lg:py-5">
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#8B1538] sm:text-sm">
-              3. Free Kerala PSC Online Coaching
+              3. COURSE FEE
             </p>
 
             <h4 className="text-[24px] font-bold leading-[1.2] tracking-tight text-[#102A43] sm:text-[30px] lg:text-[36px]">
@@ -1199,6 +1200,154 @@ export default function KeralaPSCOnlineCoachingPage() {
               </p>
             </div>
 
+          </div>
+        </div>
+      </section>
+
+      {/* Learn On The Go Section */}
+      <section className="bg-[#FCF8F9] px-4 pb-5 pt-0 font-sans sm:px-6 sm:pb-6 lg:px-8 lg:pb-7" id="learn-on-the-go">
+        <div className="mx-auto max-w-7xl">
+          <div className="w-full max-w-none rounded-3xl border border-[#8B1538]/10 bg-white px-6 py-3 shadow-sm sm:px-8 sm:py-4 lg:px-10 lg:py-5">
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#8B1538] sm:text-sm">
+              7. DOWNLOAD APP
+            </p>
+
+            <h4 className="text-[24px] font-bold leading-[1.2] tracking-tight text-[#102A43] sm:text-[30px] lg:text-[36px]">
+              Your Kerala PSC Preparation, <span className="text-[#8B1538]">Always Within Reach</span>
+            </h4>
+
+            <div className="mt-7 space-y-5 text-[15px] leading-7 text-gray-700 sm:text-base sm:leading-8">
+              <p>
+                Access live classes, recorded lessons, learning materials, question practice and assessments anytime from your mobile device with the Wayvida app.
+              </p>
+            </div>
+
+            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:max-w-3xl">
+              <a
+                href={FOOTER_DATA.appLinks.playStore}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center gap-4 rounded-2xl border border-[#8B1538]/10 bg-[#FCF8F9] px-5 py-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
+              >
+                <div className="flex h-12 w-20 shrink-0 items-center justify-center">
+                  <img
+                    src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
+                    alt="Get it on Google Play"
+                    className="h-10 w-auto object-contain"
+                  />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-sm sm:text-[15px] font-semibold text-[#102A43] leading-snug">Download on Google Play</p>
+                </div>
+              </a>
+
+              <a
+                href={FOOTER_DATA.appLinks.appStore}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center gap-4 rounded-2xl border border-[#8B1538]/10 bg-[#FCF8F9] px-5 py-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
+              >
+                <div className="flex h-12 w-20 shrink-0 items-center justify-center">
+                  <img
+                    src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg"
+                    alt="Download on the App Store"
+                    className="h-10 w-auto object-contain"
+                  />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-sm sm:text-[15px] font-semibold text-[#102A43] leading-snug">Download on the App Store</p>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#FCF8F9] px-4 pb-5 pt-0 font-sans sm:px-6 sm:pb-6 lg:px-8 lg:pb-7" id="faq">
+        <div className="mx-auto max-w-7xl">
+          <div className="w-full max-w-none rounded-3xl border border-[#8B1538]/10 bg-white px-6 py-3 shadow-sm sm:px-8 sm:py-4 lg:px-10 lg:py-5">
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#8B1538] sm:text-sm">
+              8. FAQ
+            </p>
+
+            <h4 className="text-[24px] font-bold leading-[1.2] tracking-tight text-[#102A43] sm:text-[30px] lg:text-[36px]">
+              Kerala PSC Coaching FAQs:{" "}
+              <span className="text-[#8B1538]">Clear Answers for Aspirants</span>
+            </h4>
+
+            <div className="flex flex-col gap-2 mt-6">
+              <details className="group border border-gray-200 rounded-lg bg-white overflow-hidden">
+                <summary className="flex justify-between items-center cursor-pointer p-4 font-semibold text-slate-900 hover:bg-gray-50 list-none">
+                  <span className="text-[#102A43] font-bold">Which is the best online PSC coaching programme for me?</span>
+                  <span className="transition group-open:rotate-180">
+                    <svg fill="none" height="24" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24" width="24"><polyline points="6 9 12 15 18 9"/></svg>
+                  </span>
+                </summary>
+                <div className="p-4 text-gray-600 bg-gray-50 border-t border-gray-200">
+                  Choose a programme based on your educational qualification, target examination, available study time and preparation requirements.
+                </div>
+              </details>
+
+              <details className="group border border-gray-200 rounded-lg bg-white overflow-hidden">
+                <summary className="flex justify-between items-center cursor-pointer p-4 font-semibold text-slate-900 hover:bg-gray-50 list-none">
+                  <span className="text-[#102A43] font-bold">Does Viskool provide coaching for all Kerala PSC examination levels?</span>
+                  <span className="transition group-open:rotate-180">
+                    <svg fill="none" height="24" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24" width="24"><polyline points="6 9 12 15 18 9"/></svg>
+                  </span>
+                </summary>
+                <div className="p-4 text-gray-600 bg-gray-50 border-t border-gray-200">
+                  Viskool offers preparation programmes for 10th Level, Plus Two Level and Degree Level examinations.
+                </div>
+              </details>
+
+              <details className="group border border-gray-200 rounded-lg bg-white overflow-hidden">
+                <summary className="flex justify-between items-center cursor-pointer p-4 font-semibold text-slate-900 hover:bg-gray-50 list-none">
+                  <span className="text-[#102A43] font-bold">Can I prepare for Kerala PSC while working?</span>
+                  <span className="transition group-open:rotate-180">
+                    <svg fill="none" height="24" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24" width="24"><polyline points="6 9 12 15 18 9"/></svg>
+                  </span>
+                </summary>
+                <div className="p-4 text-gray-600 bg-gray-50 border-t border-gray-200">
+                  Yes. Live online classes and recorded lessons help working professionals balance preparation with their responsibilities.
+                </div>
+              </details>
+
+              <details className="group border border-gray-200 rounded-lg bg-white overflow-hidden">
+                <summary className="flex justify-between items-center cursor-pointer p-4 font-semibold text-slate-900 hover:bg-gray-50 list-none">
+                  <span className="text-[#102A43] font-bold">Does Viskool provide Kerala PSC mock tests?</span>
+                  <span className="transition group-open:rotate-180">
+                    <svg fill="none" height="24" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24" width="24"><polyline points="6 9 12 15 18 9"/></svg>
+                  </span>
+                </summary>
+                <div className="p-4 text-gray-600 bg-gray-50 border-t border-gray-200">
+                  Yes. Regular mock tests and question practice help aspirants evaluate their preparation and improve accuracy.
+                </div>
+              </details>
+
+              <details className="group border border-gray-200 rounded-lg bg-white overflow-hidden">
+                <summary className="flex justify-between items-center cursor-pointer p-4 font-semibold text-slate-900 hover:bg-gray-50 list-none">
+                  <span className="text-[#102A43] font-bold">Can I access free Kerala PSC study materials?</span>
+                  <span className="transition group-open:rotate-180">
+                    <svg fill="none" height="24" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24" width="24"><polyline points="6 9 12 15 18 9"/></svg>
+                  </span>
+                </summary>
+                <div className="p-4 text-gray-600 bg-gray-50 border-t border-gray-200">
+                  Yes. Aspirants can access the free 1000 Kerala PSC Questions and Answers resource through the Wayvida app once the resource is published.
+                </div>
+              </details>
+
+              <details className="group border border-gray-200 rounded-lg bg-white overflow-hidden">
+                <summary className="flex justify-between items-center cursor-pointer p-4 font-semibold text-slate-900 hover:bg-gray-50 list-none">
+                  <span className="text-[#102A43] font-bold">How can I join Viskool’s online PSC coaching?</span>
+                  <span className="transition group-open:rotate-180">
+                    <svg fill="none" height="24" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24" width="24"><polyline points="6 9 12 15 18 9"/></svg>
+                  </span>
+                </summary>
+                <div className="p-4 text-gray-600 bg-gray-50 border-t border-gray-200">
+                  Explore the available courses on the Viskool website or contact our academic team to choose the right programme.
+                </div>
+              </details>
+            </div>
           </div>
         </div>
       </section>

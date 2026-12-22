@@ -83,11 +83,11 @@ export const AI_INTEGRATED_DATA_ANALYTICS_COURSE = {
   sections: [
     { id: "course-overview", label: "Course Overview" },
     { id: "syllabus", label: "Syllabus", eyebrow: "SYLLABUS" },
-    { id: "why-data-analytics", label: "Why Data Analytics", eyebrow: "WHY DATA ANALYTICS?" },
-    { id: "who-is-this-course-for", label: "Who Is This Course For?" },
+    { id: "why-data-analytics", label: "Introduction", eyebrow: "WHY DATA ANALYTICS?" },
+    { id: "who-is-this-course-for", label: "Who Is It For?" },
     { id: "course-fee", label: "Course Fee" },
     { id: "projects", label: "Projects", eyebrow: "Projects" },
-    { id: "what-youll-learn", label: "What You’ll Learn" },
+    { id: "what-youll-learn", label: "What Will You Learn?" },
     { id: "tools", label: "Tools" },
     { id: "career", label: "Career", eyebrow: "Career" },
     { id: "eligibility", label: "Eligibility" },
@@ -100,7 +100,7 @@ export const AI_INTEGRATED_DATA_ANALYTICS_COURSE = {
   syllabusTitleAccent: "From Fundamentals to Advanced Analytics",
   syllabusDescription: "Our 12-week curriculum combines 60 live sessions, essential analytics tools, business case studies, practical projects and interview preparation.",
   whyDataAnalytics: {
-    eyebrow: "1. WHY DATA ANALYTICS?",
+    eyebrow: "1. INTRODUCTION",
     title: "Learn Data Analytics. Solve Real Problems. Build Your Career.",
     paragraphs: [
       "Businesses generate thousands of data points every day. But data alone cannot drive growth. Businesses need professionals who can interpret numbers, identify patterns and transform information into actionable insights.",
@@ -117,7 +117,7 @@ export const AI_INTEGRATED_DATA_ANALYTICS_COURSE = {
     ]
   },
   whoIsThisCourseFor: {
-    eyebrow: "2. WHO IS THIS COURSE FOR?",
+    eyebrow: "2. WHO IS IT FOR?",
     title: "Your Background Doesn’t Define Your Future in Data Analytics",
     description: "Whether you are starting from scratch or planning a career transition, our Data Analytics course helps you build skills progressively.",
     tableHeaders: ["Audience", "Benefit"],
@@ -158,7 +158,7 @@ export const AI_INTEGRATED_DATA_ANALYTICS_COURSE = {
     ]
   },
   whatYoullLearnSection: {
-    eyebrow: "5. WHAT YOU’LL LEARN",
+    eyebrow: "5. WHAT WILL YOU LEARN?",
     title: "Develop the Skills",
     titleAccent: "Every Data Analyst Needs.",
     description: "Build practical expertise across the complete analytics workflow—from cleaning raw data and writing SQL queries to creating dashboards, interpreting results and communicating business insights.",
@@ -195,7 +195,10 @@ export const AI_INTEGRATED_DATA_ANALYTICS_COURSE = {
       { name: "Matplotlib", src: "/images/tools/data-analytics/matplotlib.png" },
       { name: "Seaborn", src: "/images/tools/data-analytics/seaborn.png" },
       { name: "Plotly", src: "/images/tools/data-analytics/plotly.png" },
-      { name: "Anaconda", src: "/images/tools/data-analytics/anaconda.png" }
+      { name: "Anaconda", src: "/images/tools/data-analytics/anaconda.png" },
+      { name: "ChatGPT", src: "/images/tools/data-analytics/chatgpt-logo.png" },
+      { name: "Microsoft Copilot", src: "/images/tools/data-analytics/microsoft-copilot-logo.png" },
+      { name: "Google AI", src: "/images/tools/data-analytics/google-ai-logo.png" }
     ]
   },
   careerOpportunitiesSection: {
