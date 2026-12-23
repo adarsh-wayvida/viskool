@@ -11,7 +11,6 @@ import MagicCursorContainer from "../../../components/MagicCursorContainer.jsx";
 import {
   IconArrowLeft,
   IconCrown,
-  IconUsers,
   IconRoute,
   IconSpeakerphone,
   IconTargetArrow,
@@ -19,17 +18,13 @@ import {
   IconSparkles,
   IconCertificate,
   IconCurrencyRupee,
-  IconAd,
-  IconPointer,
-  IconEye,
   IconUserDollar,
-  IconFilterCheck,
-  IconShare, IconCalendarEvent, IconDeviceDesktop, IconClock, IconSchool, IconVideo, IconBriefcase,
-  IconSearch,
-  IconPencil,
-  IconHeartHandshake
+  IconCalendarEvent,
+  IconSchool,
+  IconVideo,
+  IconBriefcase
 } from "@tabler/icons-react";
-import { Laptop, Wifi, BookOpen, Monitor, Clock, Sparkles } from "lucide-react";
+import { Laptop, Wifi, BookOpen, Monitor, Clock, Sparkles, IndianRupee, Megaphone, MousePointerClick, Eye, HandCoins, Filter, Search, Share2, Target, PencilLine, HeartHandshake, ChartColumn, Briefcase, CalendarDays, GraduationCap, Video, Users, Award } from "lucide-react";
 
 
 const LEARNING_GOALS = [
@@ -80,7 +75,7 @@ const LEARNING_GOALS = [
 const DM_CAREER_CARDS = [
   {
     title: "Digital Marketing Executive",
-    icon: IconSpeakerphone,
+    icon: Megaphone,
     iconClass: "bg-[#CDEBFA] text-[#0B3D6B]",
     label: "WHAT YOU'LL DO",
     description: "Plans and runs campaigns across digital channels to grow reach, leads and sales.",
@@ -89,7 +84,7 @@ const DM_CAREER_CARDS = [
   },
   {
     title: "SEO Executive",
-    icon: IconSearch,
+    icon: Search,
     iconClass: "bg-[#DDEFCB] text-[#2F5E1A]",
     label: "WHAT YOU'LL DO",
     description: "Improves a website's ranking on search engines to bring in organic traffic.",
@@ -98,7 +93,7 @@ const DM_CAREER_CARDS = [
   },
   {
     title: "Social Media Executive",
-    icon: IconShare,
+    icon: Share2,
     iconClass: "bg-[#F8CDD2] text-[#8B2A38]",
     label: "WHAT YOU'LL DO",
     description: "Manages brand pages, posts and community to build engagement and visibility.",
@@ -107,7 +102,7 @@ const DM_CAREER_CARDS = [
   },
   {
     title: "Performance Marketer",
-    icon: IconAd,
+    icon: Target,
     iconClass: "bg-[#FFD59B] text-[#8A4A03]",
     label: "WHAT YOU'LL DO",
     description: "Runs paid ads and optimizes campaigns for better leads, sales and ROI.",
@@ -116,7 +111,7 @@ const DM_CAREER_CARDS = [
   },
   {
     title: "Content Writer",
-    icon: IconPencil,
+    icon: PencilLine,
     iconClass: "bg-[#DED0F4] text-[#4A2F7A]",
     label: "WHAT YOU'LL DO",
     description: "Creates blogs, ad copy, scripts and social, email, WhatsApp and community content.",
@@ -125,7 +120,7 @@ const DM_CAREER_CARDS = [
   },
   {
     title: "Customer Retention Executive",
-    icon: IconHeartHandshake,
+    icon: HeartHandshake,
     iconClass: "bg-[#E6FBF7] text-[#0F766E]",
     label: "WHAT YOU'LL DO",
     description: "Keeps customers engaged with timely messages, offers and follow-ups.",
@@ -134,7 +129,7 @@ const DM_CAREER_CARDS = [
   },
   {
     title: "Analytics Executive",
-    icon: IconChartBar,
+    icon: ChartColumn,
     iconClass: "bg-[#EEF6FF] text-[#1A73E8]",
     label: "WHAT YOU'LL DO",
     description: "Tracks campaign data and prepares clear reports to guide marketing decisions.",
@@ -143,7 +138,7 @@ const DM_CAREER_CARDS = [
   },
   {
     title: "Freelancer or Business Owner",
-    icon: IconBriefcase,
+    icon: Briefcase,
     iconClass: "bg-[#FFF8E6] text-[#B45309]",
     label: "WHAT YOU'LL DO",
     description: "Markets your own business or offers digital marketing services to clients.",
@@ -157,42 +152,42 @@ const MARKETING_METRICS = [
     name: "ROI",
     description: "Whether the money you spent brought more money back.",
     example: "₹10,000 spent, ₹15,000 earned = 50% return",
-    icon: IconCurrencyRupee,
+    icon: IndianRupee,
     iconClass: "bg-[#DCEEFF] text-[#2563A8]",
   },
   {
     name: "ROAS",
     description: "Sales earned for every rupee spent on ads.",
     example: "₹5 in sales for every ₹1 of ad spend",
-    icon: IconAd,
+    icon: Megaphone,
     iconClass: "bg-[#FFE0DD] text-[#D95C50]",
   },
   {
     name: "CPC",
     description: "Cost of one click on your ad.",
     example: "₹10 per click",
-    icon: IconPointer,
+    icon: MousePointerClick,
     iconClass: "bg-[#FFE8C5] text-[#D97706]",
   },
   {
     name: "CTR",
     description: "Share of people who click after seeing your ad.",
     example: "3 clicks from 100 views = 3%",
-    icon: IconEye,
+    icon: Eye,
     iconClass: "bg-[#E7DDF7] text-[#7655A8]",
   },
   {
     name: "CPA",
     description: "Cost of getting one lead or customer.",
     example: "₹200 per enquiry",
-    icon: IconUserDollar,
+    icon: HandCoins,
     iconClass: "bg-[#D4F1EE] text-[#0F8F88]",
   },
   {
     name: "Conversion Rate",
     description: "Share of visitors who take the action you want.",
     example: "5 enquiries from 100 visitors = 5%",
-    icon: IconFilterCheck,
+    icon: Filter,
     iconClass: "bg-[#E3F1D6] text-[#5D8C3A]",
   },
 ];
@@ -438,7 +433,7 @@ export default function AiIntegratedDigitalMarketingPage() {
                   {/* 1. Duration */}
                   <div className="flex flex-col items-center justify-center text-center gap-3 p-4 md:p-5 rounded-[24px] bg-[#EEF6FF] transition-transform duration-300 hover:-translate-y-1 hover:shadow-sm">
                     <div className="flex-shrink-0 flex items-center justify-center w-[48px] h-[48px] md:w-[52px] md:h-[52px] rounded-2xl bg-[#1A73E8] text-white shadow-sm">
-                      <IconCalendarEvent size={24} stroke={1.5} />
+                      <CalendarDays size={24} strokeWidth={1.5} />
                     </div>
                     <div className="flex flex-col items-center mt-1">
                       <p className="text-[14px] md:text-[17px] font-bold text-[#0F172A] leading-tight">90 Days</p>
@@ -448,7 +443,7 @@ export default function AiIntegratedDigitalMarketingPage() {
                   {/* 2. Learning Mode */}
                   <div className="flex flex-col items-center justify-center text-center gap-3 p-4 md:p-5 rounded-[24px] bg-[#E6FBF7] transition-transform duration-300 hover:-translate-y-1 hover:shadow-sm">
                     <div className="flex-shrink-0 flex items-center justify-center w-[48px] h-[48px] md:w-[52px] md:h-[52px] rounded-2xl bg-[#12B8A6] text-white shadow-sm">
-                      <IconDeviceDesktop size={24} stroke={1.5} />
+                      <Monitor size={24} strokeWidth={1.5} />
                     </div>
                     <div className="flex flex-col items-center mt-1">
                       <p className="text-[14px] md:text-[17px] font-bold text-[#0F172A] leading-tight">Live Online</p>
@@ -458,7 +453,7 @@ export default function AiIntegratedDigitalMarketingPage() {
                   {/* 3. Live Training */}
                   <div className="flex flex-col items-center justify-center text-center gap-3 p-4 md:p-5 rounded-[24px] bg-[#FEF2F2] transition-transform duration-300 hover:-translate-y-1 hover:shadow-sm">
                     <div className="flex-shrink-0 flex items-center justify-center w-[48px] h-[48px] md:w-[52px] md:h-[52px] rounded-2xl bg-[#F25C54] text-white shadow-sm">
-                      <IconClock size={24} stroke={1.5} />
+                      <Clock size={24} strokeWidth={1.5} />
                     </div>
                     <div className="flex flex-col items-center mt-1">
                       <p className="text-[14px] md:text-[17px] font-bold text-[#0F172A] leading-tight">90 Hours</p>
@@ -468,7 +463,7 @@ export default function AiIntegratedDigitalMarketingPage() {
                   {/* 4. Internship */}
                   <div className="flex flex-col items-center justify-center text-center gap-3 p-4 md:p-5 rounded-[24px] bg-[#FFF8E6] transition-transform duration-300 hover:-translate-y-1 hover:shadow-sm">
                     <div className="flex-shrink-0 flex items-center justify-center w-[48px] h-[48px] md:w-[52px] md:h-[52px] rounded-2xl bg-[#F59E0B] text-white shadow-sm">
-                      <IconSchool size={24} stroke={1.5} />
+                      <GraduationCap size={24} strokeWidth={1.5} />
                     </div>
                     <div className="flex flex-col items-center mt-1">
                       <p className="text-[14px] md:text-[17px] font-bold text-[#0F172A] leading-tight">1 Month</p>
@@ -478,7 +473,7 @@ export default function AiIntegratedDigitalMarketingPage() {
                   {/* 5. Recording Access */}
                   <div className="flex flex-col items-center justify-center text-center gap-3 p-4 md:p-5 rounded-[24px] bg-[#F5F0FF] transition-transform duration-300 hover:-translate-y-1 hover:shadow-sm">
                     <div className="flex-shrink-0 flex items-center justify-center w-[48px] h-[48px] md:w-[52px] md:h-[52px] rounded-2xl bg-[#A855F7] text-white shadow-sm">
-                      <IconVideo size={24} stroke={1.5} />
+                      <Video size={24} strokeWidth={1.5} />
                     </div>
                     <div className="flex flex-col items-center mt-1">
                       <p className="text-[14px] md:text-[17px] font-bold text-[#0F172A] leading-tight">6 Months</p>
@@ -488,7 +483,7 @@ export default function AiIntegratedDigitalMarketingPage() {
                   {/* 6. Community Support */}
                   <div className="flex flex-col items-center justify-center text-center gap-3 p-4 md:p-5 rounded-[24px] bg-[#EAF8F0] transition-transform duration-300 hover:-translate-y-1 hover:shadow-sm">
                     <div className="flex-shrink-0 flex items-center justify-center w-[48px] h-[48px] md:w-[52px] md:h-[52px] rounded-2xl bg-[#22C55E] text-white shadow-sm">
-                      <IconUsers size={24} stroke={1.5} />
+                      <Users size={24} strokeWidth={1.5} />
                     </div>
                     <div className="flex flex-col items-center mt-1">
                       <p className="text-[14px] md:text-[17px] font-bold text-[#0F172A] leading-tight">1 Year</p>
@@ -498,7 +493,7 @@ export default function AiIntegratedDigitalMarketingPage() {
                   {/* 7. Certification */}
                   <div className="flex flex-col items-center justify-center text-center gap-3 p-4 md:p-5 rounded-[24px] bg-[#FFF0F5] transition-transform duration-300 hover:-translate-y-1 hover:shadow-sm">
                     <div className="flex-shrink-0 flex items-center justify-center w-[48px] h-[48px] md:w-[52px] md:h-[52px] rounded-2xl bg-[#EC4899] text-white shadow-sm">
-                      <IconCertificate size={24} stroke={1.5} />
+                      <Award size={24} strokeWidth={1.5} />
                     </div>
                     <div className="flex flex-col items-center mt-1">
                       <p className="text-[14px] md:text-[17px] font-bold text-[#0F172A] leading-tight">Dual</p>
@@ -508,7 +503,7 @@ export default function AiIntegratedDigitalMarketingPage() {
                   {/* 8. Career Support */}
                   <div className="flex flex-col items-center justify-center text-center gap-3 p-4 md:p-5 rounded-[24px] bg-[#EBF5FF] transition-transform duration-300 hover:-translate-y-1 hover:shadow-sm">
                     <div className="flex-shrink-0 flex items-center justify-center w-[48px] h-[48px] md:w-[52px] md:h-[52px] rounded-2xl bg-[#0EA5E9] text-white shadow-sm">
-                      <IconBriefcase size={24} stroke={1.5} />
+                      <Briefcase size={24} strokeWidth={1.5} />
                     </div>
                     <div className="flex flex-col items-center mt-1">
                       <p className="text-[14px] md:text-[17px] font-bold text-[#0F172A] leading-tight">Placement Assistance</p>
@@ -990,7 +985,7 @@ export default function AiIntegratedDigitalMarketingPage() {
                         >
                           <MetricIcon
                             className="h-6 w-6"
-                            stroke={2}
+                            strokeWidth={2}
                             aria-hidden="true"
                           />
                         </div>
@@ -1141,7 +1136,7 @@ export default function AiIntegratedDigitalMarketingPage() {
                     >
                       <div className="flex items-center gap-4 mb-3">
                         <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${card.iconClass}`}>
-                          <Icon className="h-6 w-6" stroke={2} aria-hidden="true" />
+                          <Icon className="h-6 w-6" strokeWidth={2} aria-hidden="true" />
                         </div>
 
                         <h4 className="text-xl font-bold text-[#102A43]">

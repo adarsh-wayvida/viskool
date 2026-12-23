@@ -9,6 +9,8 @@ export const StudyMaterialModal = ({
   materialType = "PDF • Free resource",
   downloadUrl = "/images/Digital-Marketing-Certificate.pdf",
   downloadFileName = "Digital-Marketing-Certificate.pdf",
+  modalHeading = "Get Your Free Study Material",
+  lottieSrc = "/study-material.lottie",
 }) => {
   
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -109,7 +111,7 @@ export const StudyMaterialModal = ({
         <div className="hidden md:flex md:w-5/12 bg-[#F9F4F6] relative overflow-hidden flex-col items-center justify-center rounded-l-[24px]">
                       <div className="w-full h-full flex items-center justify-center absolute inset-0 mix-blend-multiply opacity-95 overflow-hidden">
              <DotLottieReact
-               src="/study-material.lottie"
+               src={lottieSrc}
                loop
                autoplay
                renderConfig={{ preserveAspectRatio: 'xMidYMid meet' }}
@@ -166,7 +168,7 @@ export const StudyMaterialModal = ({
           ) : (
             <>
               <h2 className="text-xl sm:text-[28px] font-bold text-[#102A43] tracking-tight mb-4">
-                Get Your Free Study Material
+                {modalHeading}
               </h2>
 
               <form onSubmit={handleSubmit} className="space-y-3">

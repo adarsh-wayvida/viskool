@@ -6,26 +6,33 @@ import {
   IconBriefcase,
   IconCalendarCheck,
   IconCalendarEvent,
-  IconCertificate,
-  IconChartBar,
-  IconChartDots2,
   IconClock,
   IconCrown,
   IconCurrencyRupee,
-  IconDatabase,
   IconDeviceDesktop,
   IconDeviceLaptop,
-  IconFileSpreadsheet,
   IconFolder,
-  IconLayoutDashboard,
-  IconPresentationAnalytics,
-  IconReportAnalytics,
-  IconRoute,
   IconSchool,
   IconTool,
   IconUserCheck,
   IconUserPlus,
 } from "@tabler/icons-react";
+import {
+  ChartColumn,
+  ChartLine,
+  Briefcase,
+  Sheet,
+  FileChartColumn,
+  LayoutDashboard,
+  Presentation,
+  Database,
+  CalendarDays,
+  Monitor,
+  Clock,
+  GraduationCap,
+  Route,
+  Award,
+} from "lucide-react";
 import StickyCourseNav from "./StickyCourseNav.jsx";
 import SyllabusTabs from "./SyllabusTabs.jsx";
 import CourseReviewSlider from "./CourseReviewSlider.jsx";
@@ -37,13 +44,13 @@ import { createBlankCourseData, NEUTRAL_COURSE_SECTIONS } from "../data/coursePa
 const PLACEHOLDER = "—";
 
 const OVERVIEW_ICONS = {
-  calendar: IconCalendarEvent,
-  briefcase: IconBriefcase,
-  desktop: IconDeviceDesktop,
-  clock: IconClock,
-  school: IconSchool,
-  route: IconRoute,
-  certificate: IconCertificate,
+  calendar: CalendarDays,
+  briefcase: Briefcase,
+  desktop: Monitor,
+  clock: Clock,
+  school: GraduationCap,
+  route: Route,
+  certificate: Award,
 };
 
 const COURSE_FEE_ICONS = {
@@ -160,14 +167,14 @@ function HowItWorksJourney({ steps = [] }) {
 }
 
 const CAREER_ROLE_ICONS = {
-  chart: { iconClass: "bg-[#F8E8EC] text-[#8B1538]", Icon: IconChartBar },
-  insights: { iconClass: "bg-[#EEF2FF] text-[#4F46E5]", Icon: IconChartDots2 },
-  briefcase: { iconClass: "bg-[#ECFDF5] text-[#059669]", Icon: IconBriefcase },
-  report: { iconClass: "bg-[#FFF7ED] text-[#EA580C]", Icon: IconFileSpreadsheet },
-  kpi: { iconClass: "bg-[#F0F9FF] text-[#0284C7]", Icon: IconReportAnalytics },
-  dashboard: { iconClass: "bg-[#FDF4FF] text-[#C026D3]", Icon: IconLayoutDashboard },
-  model: { iconClass: "bg-[#F5F3FF] text-[#7C3AED]", Icon: IconPresentationAnalytics },
-  database: { iconClass: "bg-[#FEF2F2] text-[#DC2626]", Icon: IconDatabase },
+  chart: { iconClass: "bg-[#F8E8EC] text-[#8B1538]", Icon: ChartColumn },
+  insights: { iconClass: "bg-[#EEF2FF] text-[#4F46E5]", Icon: ChartLine },
+  briefcase: { iconClass: "bg-[#ECFDF5] text-[#059669]", Icon: Briefcase },
+  report: { iconClass: "bg-[#FFF7ED] text-[#EA580C]", Icon: Sheet },
+  kpi: { iconClass: "bg-[#F0F9FF] text-[#0284C7]", Icon: FileChartColumn },
+  dashboard: { iconClass: "bg-[#FDF4FF] text-[#C026D3]", Icon: LayoutDashboard },
+  model: { iconClass: "bg-[#F5F3FF] text-[#7C3AED]", Icon: Presentation },
+  database: { iconClass: "bg-[#FEF2F2] text-[#DC2626]", Icon: Database },
 };
 
 function ProjectImageCarousel() {
@@ -541,7 +548,7 @@ export default function CoursePageTemplate({ course = createBlankCourseData("", 
             </div>
             <div className="relative grid grid-cols-2 md:grid-cols-4 gap-4 lg:gap-5 w-full">
               {(overviewCards.length ? overviewCards : [{ id: "empty" }]).map((card) => {
-                const Icon = OVERVIEW_ICONS[card.icon] || IconCalendarEvent;
+                const Icon = OVERVIEW_ICONS[card.icon] || CalendarDays;
                 return (
                   <div
                     key={card.id}
@@ -550,7 +557,7 @@ export default function CoursePageTemplate({ course = createBlankCourseData("", 
                     <div
                       className={`flex-shrink-0 flex items-center justify-center w-[48px] h-[48px] md:w-[52px] md:h-[52px] rounded-2xl text-white shadow-sm ${card.iconBgClass || "bg-[#1A73E8]"}`}
                     >
-                      <Icon size={24} stroke={1.5} />
+                      <Icon size={24} strokeWidth={1.5} />
                     </div>
                     <div className="flex flex-col items-center mt-1">
                       <p className="text-[14px] md:text-[17px] font-bold text-[#0F172A] leading-tight">
@@ -981,7 +988,7 @@ export default function CoursePageTemplate({ course = createBlankCourseData("", 
                       >
                         <div className="mb-3 flex items-center gap-4">
                           <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${iconCfg.iconClass}`}>
-                            <Icon className="h-6 w-6" stroke={2} aria-hidden="true" />
+                            <Icon className="h-6 w-6" strokeWidth={2} aria-hidden="true" />
                           </div>
 
                           <h4 className="text-xl font-bold text-[#102A43]">

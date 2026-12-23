@@ -3,17 +3,12 @@
 import React from "react";
 import MagicCursorContainer from "../../../components/MagicCursorContainer.jsx";
 import SyllabusTabs from "../../../components/SyllabusTabs";
+import StickyCourseNav from "../../../components/StickyCourseNav.jsx";
 import { FOOTER_DATA } from "../../../data/mockData";
 import { 
   IconArrowLeft, 
   IconVideo, 
   IconDeviceDesktop, 
-  IconBook, 
-  IconFileCheck, 
-  IconHistory, 
-  IconUsers, 
-  IconPencil, 
-  IconChartBar, 
   IconSparkles,
   IconSchool,
   IconBooks,
@@ -32,9 +27,33 @@ import {
   IconLanguage,
   IconClipboardCheck
 } from "@tabler/icons-react";
+import { Video, Monitor, BookOpen, FileCheck, History, Users, Pencil, ChartColumn, Sparkles } from "lucide-react";
 
 const COURSE_DESCRIPTION =
   "Prepare confidently for 10th Level, Plus Two Level and Degree Level Kerala PSC examinations with expert faculty, live batch classes, structured study materials, regular mock tests and AI-powered doubt clearing.";
+
+const PSC_NAV_SECTIONS = [
+  { id: "course-overview", label: "COURSE OVERVIEW" },
+  { id: "syllabus", label: "Syllabus" },
+  { id: "faculty", label: "Our Faculty" },
+  { id: "about-exam", label: "1. INTRODUCTION" },
+  { id: "categories", label: "2. CATEGORIES" },
+  { id: "fees", label: "3. COURSE FEE" },
+  { id: "comparison", label: "4. Why Choose Online Learning?" },
+  { id: "preparation-tips", label: "5. Preparation Guide" },
+  { id: "exam-pattern", label: "6. Exam Pattern" },
+  { id: "learn-on-the-go", label: "7. DOWNLOAD APP" },
+  { id: "faq", label: "8. FAQ" },
+];
+
+const PSC_STUDY_MATERIAL = {
+  materialTitle: "Kerala PSC Study Material",
+  materialType: "Free resource",
+  downloadUrl: "",
+  downloadFileName: "Kerala-PSC-Study-Material.txt",
+  modalHeading: "Download 1000 Kerala PSC Questions and Answers for FREE",
+  lottieSrc: "/lottie/boy-studying-science.lottie",
+};
 
 const PSC_SYLLABUS = [
   { 
@@ -366,6 +385,12 @@ export default function KeralaPSCOnlineCoachingPage() {
         </div>
       </section>
 
+      <div className="flow-root bg-[#FCF8F9] px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <StickyCourseNav sections={PSC_NAV_SECTIONS} downloadMaterial={PSC_STUDY_MATERIAL} />
+        </div>
+      </div>
+
       {/* Course Overview Section */}
       <section id="course-overview" className="bg-[#FCF8F9] px-4 pb-5 pt-5 font-sans sm:px-6 sm:pb-6 lg:px-8 lg:pb-7">
           <div className="mx-auto max-w-7xl">
@@ -385,7 +410,7 @@ export default function KeralaPSCOnlineCoachingPage() {
                   {/* 1. Live Interactive Classes */}
                   <div className="flex flex-col items-center justify-center text-center gap-3 p-4 md:p-5 rounded-[24px] bg-[#EEF6FF] transition-transform duration-300 hover:-translate-y-1 hover:shadow-sm">
                     <div className="flex-shrink-0 flex items-center justify-center w-[48px] h-[48px] md:w-[52px] md:h-[52px] rounded-2xl bg-[#1A73E8] text-white shadow-sm">
-                      <IconVideo size={24} stroke={1.5} />
+                      <Video size={24} strokeWidth={1.5} />
                     </div>
                     <div className="flex flex-col items-center mt-1">
                       <p className="text-[14px] md:text-[17px] font-bold text-[#0F172A] leading-tight">Live Interactive Classes</p>
@@ -395,7 +420,7 @@ export default function KeralaPSCOnlineCoachingPage() {
                   {/* 2. Recorded Classes */}
                   <div className="flex flex-col items-center justify-center text-center gap-3 p-4 md:p-5 rounded-[24px] bg-[#E6FBF7] transition-transform duration-300 hover:-translate-y-1 hover:shadow-sm">
                     <div className="flex-shrink-0 flex items-center justify-center w-[48px] h-[48px] md:w-[52px] md:h-[52px] rounded-2xl bg-[#12B8A6] text-white shadow-sm">
-                      <IconDeviceDesktop size={24} stroke={1.5} />
+                      <Monitor size={24} strokeWidth={1.5} />
                     </div>
                     <div className="flex flex-col items-center mt-1">
                       <p className="text-[14px] md:text-[17px] font-bold text-[#0F172A] leading-tight">Recorded Classes</p>
@@ -405,7 +430,7 @@ export default function KeralaPSCOnlineCoachingPage() {
                   {/* 3. Study Materials */}
                   <div className="flex flex-col items-center justify-center text-center gap-3 p-4 md:p-5 rounded-[24px] bg-[#FEF2F2] transition-transform duration-300 hover:-translate-y-1 hover:shadow-sm">
                     <div className="flex-shrink-0 flex items-center justify-center w-[48px] h-[48px] md:w-[52px] md:h-[52px] rounded-2xl bg-[#F25C54] text-white shadow-sm">
-                      <IconBook size={24} stroke={1.5} />
+                      <BookOpen size={24} strokeWidth={1.5} />
                     </div>
                     <div className="flex flex-col items-center mt-1">
                       <p className="text-[14px] md:text-[17px] font-bold text-[#0F172A] leading-tight">Study Materials</p>
@@ -415,7 +440,7 @@ export default function KeralaPSCOnlineCoachingPage() {
                   {/* 4. Regular Mock Tests */}
                   <div className="flex flex-col items-center justify-center text-center gap-3 p-4 md:p-5 rounded-[24px] bg-[#FFF8E6] transition-transform duration-300 hover:-translate-y-1 hover:shadow-sm">
                     <div className="flex-shrink-0 flex items-center justify-center w-[48px] h-[48px] md:w-[52px] md:h-[52px] rounded-2xl bg-[#F59E0B] text-white shadow-sm">
-                      <IconFileCheck size={24} stroke={1.5} />
+                      <FileCheck size={24} strokeWidth={1.5} />
                     </div>
                     <div className="flex flex-col items-center mt-1">
                       <p className="text-[14px] md:text-[17px] font-bold text-[#0F172A] leading-tight">Regular Mock Tests</p>
@@ -425,7 +450,7 @@ export default function KeralaPSCOnlineCoachingPage() {
                   {/* 5. Previous Year Questions */}
                   <div className="flex flex-col items-center justify-center text-center gap-3 p-4 md:p-5 rounded-[24px] bg-[#F5F0FF] transition-transform duration-300 hover:-translate-y-1 hover:shadow-sm">
                     <div className="flex-shrink-0 flex items-center justify-center w-[48px] h-[48px] md:w-[52px] md:h-[52px] rounded-2xl bg-[#A855F7] text-white shadow-sm">
-                      <IconHistory size={24} stroke={1.5} />
+                      <History size={24} strokeWidth={1.5} />
                     </div>
                     <div className="flex flex-col items-center mt-1">
                       <p className="text-[14px] md:text-[17px] font-bold text-[#0F172A] leading-tight">Previous Year Questions</p>
@@ -435,7 +460,7 @@ export default function KeralaPSCOnlineCoachingPage() {
                   {/* 6. Batch-Based Coaching */}
                   <div className="flex flex-col items-center justify-center text-center gap-3 p-4 md:p-5 rounded-[24px] bg-[#EAF8F0] transition-transform duration-300 hover:-translate-y-1 hover:shadow-sm">
                     <div className="flex-shrink-0 flex items-center justify-center w-[48px] h-[48px] md:w-[52px] md:h-[52px] rounded-2xl bg-[#22C55E] text-white shadow-sm">
-                      <IconUsers size={24} stroke={1.5} />
+                      <Users size={24} strokeWidth={1.5} />
                     </div>
                     <div className="flex flex-col items-center mt-1">
                       <p className="text-[14px] md:text-[17px] font-bold text-[#0F172A] leading-tight">Batch-Based Coaching</p>
@@ -445,7 +470,7 @@ export default function KeralaPSCOnlineCoachingPage() {
                   {/* 7. Daily Question Practice */}
                   <div className="flex flex-col items-center justify-center text-center gap-3 p-4 md:p-5 rounded-[24px] bg-[#FFF0F5] transition-transform duration-300 hover:-translate-y-1 hover:shadow-sm">
                     <div className="flex-shrink-0 flex items-center justify-center w-[48px] h-[48px] md:w-[52px] md:h-[52px] rounded-2xl bg-[#EC4899] text-white shadow-sm">
-                      <IconPencil size={24} stroke={1.5} />
+                      <Pencil size={24} strokeWidth={1.5} />
                     </div>
                     <div className="flex flex-col items-center mt-1">
                       <p className="text-[14px] md:text-[17px] font-bold text-[#0F172A] leading-tight">Daily Question Practice</p>
@@ -455,7 +480,7 @@ export default function KeralaPSCOnlineCoachingPage() {
                   {/* 8. Performance Analysis */}
                   <div className="flex flex-col items-center justify-center text-center gap-3 p-4 md:p-5 rounded-[24px] bg-[#EBF5FF] transition-transform duration-300 hover:-translate-y-1 hover:shadow-sm">
                     <div className="flex-shrink-0 flex items-center justify-center w-[48px] h-[48px] md:w-[52px] md:h-[52px] rounded-2xl bg-[#0EA5E9] text-white shadow-sm">
-                      <IconChartBar size={24} stroke={1.5} />
+                      <ChartColumn size={24} strokeWidth={1.5} />
                     </div>
                     <div className="flex flex-col items-center mt-1">
                       <p className="text-[14px] md:text-[17px] font-bold text-[#0F172A] leading-tight">Performance Analysis</p>
@@ -465,7 +490,7 @@ export default function KeralaPSCOnlineCoachingPage() {
                   {/* 9. AI Doubt Clearing */}
                   <div className="flex flex-col items-center justify-center text-center gap-3 p-4 md:p-5 rounded-[24px] bg-[#FFF4E6] transition-transform duration-300 hover:-translate-y-1 hover:shadow-sm">
                     <div className="flex-shrink-0 flex items-center justify-center w-[48px] h-[48px] md:w-[52px] md:h-[52px] rounded-2xl bg-[#F97316] text-white shadow-sm">
-                      <IconSparkles size={24} stroke={1.5} />
+                      <Sparkles size={24} strokeWidth={1.5} />
                     </div>
                     <div className="flex flex-col items-center mt-1">
                       <p className="text-[14px] md:text-[17px] font-bold text-[#0F172A] leading-tight">AI Doubt Clearing</p>
