@@ -154,9 +154,8 @@ export default function SchoolTuitionClass4CBSE() {
         <div className="flow-root bg-[#FCF8F9] px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-[1280px]">
             <StickyCourseNav sections={[
-              { id: "hero", label: "OVERVIEW" },
               { id: "boards", label: "AVAILABLE BOARDS" }
-            ]} downloadMaterial={false} />
+            ]} downloadMaterial={true} />
           </div>
         </div>
 
