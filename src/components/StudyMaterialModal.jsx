@@ -9,7 +9,6 @@ export const StudyMaterialModal = ({
   materialType = "PDF • Free resource",
   downloadUrl = "/images/Digital-Marketing-Certificate.pdf",
   downloadFileName = "Digital-Marketing-Certificate.pdf",
-  modalHeading = "Get Your Free Study Material",
   lottieSrc = "/study-material.lottie",
 }) => {
   
@@ -168,7 +167,7 @@ export const StudyMaterialModal = ({
           ) : (
             <>
               <h2 className="text-xl sm:text-[28px] font-bold text-[#102A43] tracking-tight mb-4">
-                {modalHeading}
+                Get Your Free Study Material
               </h2>
 
               <form onSubmit={handleSubmit} className="space-y-3">

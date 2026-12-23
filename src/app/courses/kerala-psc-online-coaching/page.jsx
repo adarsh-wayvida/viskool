@@ -27,7 +27,7 @@ import {
   IconLanguage,
   IconClipboardCheck
 } from "@tabler/icons-react";
-import { Video, Monitor, BookOpen, FileCheck, History, Users, Pencil, ChartColumn, Sparkles } from "lucide-react";
+import { Video, Monitor, BookOpen, FileCheck, History, Users, Pencil, ChartColumn, Sparkles, Download, FileText, ExternalLink } from "lucide-react";
 
 const COURSE_DESCRIPTION =
   "Prepare confidently for 10th Level, Plus Two Level and Degree Level Kerala PSC examinations with expert faculty, live batch classes, structured study materials, regular mock tests and AI-powered doubt clearing.";
@@ -43,17 +43,30 @@ const PSC_NAV_SECTIONS = [
   { id: "preparation-tips", label: "5. Preparation Guide" },
   { id: "exam-pattern", label: "6. Exam Pattern" },
   { id: "learn-on-the-go", label: "7. DOWNLOAD APP" },
+  { id: "free-question-bank", label: "FREE QUESTION BANK" },
+  { id: "official-resources", label: "OFFICIAL RESOURCES" },
   { id: "faq", label: "8. FAQ" },
 ];
+
+const formatPscNavLabel = (label) => label.replace(/^\d+\.\s*/, "").toUpperCase();
 
 const PSC_STUDY_MATERIAL = {
   materialTitle: "Kerala PSC Study Material",
   materialType: "Free resource",
   downloadUrl: "",
   downloadFileName: "Kerala-PSC-Study-Material.txt",
-  modalHeading: "Download 1000 Kerala PSC Questions and Answers for FREE",
   lottieSrc: "/lottie/boy-studying-science.lottie",
 };
+
+const PSC_QUESTION_BANK_URL = "";
+
+const PSC_OFFICIAL_RESOURCES = [
+  { title: "Kerala PSC – Examination Instructions (OMR Marking Rules)", href: "" },
+  { title: "Kerala PSC – August 2026 Examination Programme (Example of 75-Minute Examination)", href: "" },
+  { title: "Kerala PSC – 10th Level Preliminary Syllabus", href: "" },
+  { title: "Kerala PSC – Plus Two Level Preliminary Syllabus (2022 Reference)", href: "" },
+  { title: "Kerala PSC – Degree Level Common Preliminary Syllabus (2026)", href: "" },
+];
 
 const PSC_SYLLABUS = [
   { 
@@ -387,7 +400,11 @@ export default function KeralaPSCOnlineCoachingPage() {
 
       <div className="flow-root bg-[#FCF8F9] px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl">
-          <StickyCourseNav sections={PSC_NAV_SECTIONS} downloadMaterial={PSC_STUDY_MATERIAL} />
+          <StickyCourseNav
+            sections={PSC_NAV_SECTIONS}
+            downloadMaterial={PSC_STUDY_MATERIAL}
+            formatLabel={formatPscNavLabel}
+          />
         </div>
       </div>
 
@@ -1283,6 +1300,110 @@ export default function KeralaPSCOnlineCoachingPage() {
                   <p className="text-sm sm:text-[15px] font-semibold text-[#102A43] leading-snug">Download on the App Store</p>
                 </div>
               </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#FCF8F9] px-4 pb-5 pt-0 font-sans sm:px-6 sm:pb-6 lg:px-8 lg:pb-7" id="free-question-bank">
+        <div className="mx-auto max-w-7xl">
+          <div className="w-full max-w-none rounded-3xl border border-[#8B1538]/10 bg-white px-6 py-3 shadow-sm sm:px-8 sm:py-4 lg:px-10 lg:py-5">
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#8B1538] sm:text-sm">
+              12. FREE QUESTION BANK
+            </p>
+
+            <h4 className="text-[24px] font-bold leading-[1.2] tracking-tight text-[#102A43] sm:text-[30px] lg:text-[36px]">
+              Download 1000 Kerala <span className="text-[#8B1538]">PSC Questions and Answers for FREE</span>
+            </h4>
+
+            <p className="mt-7 text-[15px] leading-7 text-gray-700 sm:text-base sm:leading-8">
+              Strengthen your preparation with exam-focused questions, test your knowledge and improve your revision.
+            </p>
+
+            <ul className="mt-6 space-y-3 text-[15px] leading-7 text-gray-700 sm:text-base sm:leading-8">
+              {[
+                "Subject-wise question practice",
+                "Important Kerala PSC topics",
+                "Quick revision resource",
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-3">
+                  <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#8B1538]" aria-hidden="true"></span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-8">
+              {PSC_QUESTION_BANK_URL ? (
+                <a
+                  href={PSC_QUESTION_BANK_URL}
+                  download
+                  className="inline-flex items-center gap-2 rounded-full bg-[#8B1538] px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#6B102B]"
+                >
+                  <Download className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                  Get 1000 PSC Questions
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#8B1538] px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#6B102B]"
+                >
+                  <Download className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                  Get 1000 PSC Questions
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#FCF8F9] px-4 pb-5 pt-0 font-sans sm:px-6 sm:pb-6 lg:px-8 lg:pb-7" id="official-resources">
+        <div className="mx-auto max-w-7xl">
+          <div className="w-full max-w-none rounded-3xl border border-[#8B1538]/10 bg-white px-6 py-3 shadow-sm sm:px-8 sm:py-4 lg:px-10 lg:py-5">
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#8B1538] sm:text-sm">
+              13. OFFICIAL RESOURCES
+            </p>
+
+            <h4 className="text-[24px] font-bold leading-[1.2] tracking-tight text-[#102A43] sm:text-[30px] lg:text-[36px]">
+              Kerala PSC Exam <span className="text-[#8B1538]">References &amp; Syllabus</span>
+            </h4>
+
+            <div className="mt-7 space-y-3">
+              {PSC_OFFICIAL_RESOURCES.map((resource) => {
+                const rowClassName = "group flex w-full items-center gap-4 rounded-2xl border border-[#8B1538]/10 bg-[#FCF8F9] px-4 py-4 text-left transition-all duration-200 hover:border-[#8B1538]/30 hover:bg-white hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B1538] focus-visible:ring-offset-2";
+                const content = (
+                  <>
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#8B1538]/8 text-[#8B1538]">
+                      <FileText className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
+                    </div>
+                    <span className="min-w-0 flex-1 text-[14px] font-semibold leading-6 text-[#102A43] sm:text-[15px]">
+                      {resource.title}
+                    </span>
+                    <ExternalLink className="h-4 w-4 shrink-0 text-gray-400 transition-colors group-hover:text-[#8B1538]" strokeWidth={2} aria-hidden="true" />
+                  </>
+                );
+
+                return resource.href ? (
+                  <a
+                    key={resource.title}
+                    href={resource.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={rowClassName}
+                  >
+                    {content}
+                  </a>
+                ) : (
+                  <button
+                    key={resource.title}
+                    type="button"
+                    className={rowClassName}
+                    aria-disabled="true"
+                  >
+                    {content}
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>

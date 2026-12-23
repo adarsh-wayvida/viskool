@@ -27,7 +27,9 @@ const SECTIONS = [
   { id: "conclusion", label: "CONCLUSION" },
 ];
 
-export default function StickyCourseNav({ sections = SECTIONS, downloadMaterial }) {
+const DEFAULT_FORMAT_LABEL = (label) => label;
+
+export default function StickyCourseNav({ sections = SECTIONS, downloadMaterial, formatLabel = DEFAULT_FORMAT_LABEL }) {
   const pathname = usePathname();
   const showDownloadButton = downloadMaterial
     ? true
@@ -152,7 +154,7 @@ export default function StickyCourseNav({ sections = SECTIONS, downloadMaterial 
                   : "text-gray-500 hover:text-[#102A43]"
               }`}
             >
-              {label}
+              {formatLabel(label, { id })}
             </button>
           ))}
         </div>
