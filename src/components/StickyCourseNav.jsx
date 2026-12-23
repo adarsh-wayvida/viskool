@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { usePathname } from "next/navigation";
@@ -17,10 +17,10 @@ const SECTIONS = [
   { id: "career", label: "CAREER OPPORTUNITIES" },
   { id: "requirements", label: "MINIMUM REQUIREMENTS" },
   { id: "what-you-get", label: "WHAT YOU GET & WHY VISKOOL" },
-  { id: "fees", label: "FEE" },
+  { id: "fees", label: "COURSE FEE" },
   { id: "certifications", label: "CERTIFICATIONS" },
   { id: "reviews", label: "REVIEWS" },
-  { id: "why-viskool", label: "DIGITAL MARKETING INSTITUTE IN KERALA" },
+  { id: "why-viskool", label: "THE VISKOOL ADVANTAGE" },
   { id: "timings", label: "MODE & TIMINGS" },
   { id: "cta", label: "READY TO START?" },
   { id: "faq", label: "FAQ" },
@@ -29,7 +29,7 @@ const SECTIONS = [
 
 const DEFAULT_FORMAT_LABEL = (label) => label;
 
-export default function StickyCourseNav({ sections = SECTIONS, downloadMaterial, formatLabel = DEFAULT_FORMAT_LABEL }) {
+export default function StickyCourseNav({ sections = SECTIONS, downloadMaterial, formatLabel = DEFAULT_FORMAT_LABEL, onDownloadClick }) {
   const pathname = usePathname();
   const showDownloadButton = downloadMaterial
     ? true
@@ -133,7 +133,7 @@ export default function StickyCourseNav({ sections = SECTIONS, downloadMaterial,
         </button>
                 {showDownloadButton && (
           <button
-            onClick={() => setIsStudyModalOpen(true)}
+            onClick={onDownloadClick || (() => setIsStudyModalOpen(true))}
             className="shrink-0 relative z-20 md:ml-10 ml-0 mr-2 md:mr-4 bg-white hover:bg-[#8B1538]/10 text-[#8B1538] border border-[#8B1538] rounded-full px-4 py-2 md:px-5 md:py-2.5 text-[12px] md:text-sm font-bold shadow-sm transition-all"
           >
             Download Free Material
@@ -166,14 +166,17 @@ export default function StickyCourseNav({ sections = SECTIONS, downloadMaterial,
           &#8250;
         </button>
       </div>
-      <StudyMaterialModal
-        {...(downloadMaterial || {})}
-        isOpen={isStudyModalOpen}
-        onClose={() => setIsStudyModalOpen(false)}
-      />
+      {!onDownloadClick && (
+        <StudyMaterialModal
+          {...(downloadMaterial || {})}
+          isOpen={isStudyModalOpen}
+          onClose={() => setIsStudyModalOpen(false)}
+        />
+      )}
     </nav>
   );
 }
+
 
 
 

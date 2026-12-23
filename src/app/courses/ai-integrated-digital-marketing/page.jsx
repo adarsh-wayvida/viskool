@@ -1543,7 +1543,7 @@ export default function AiIntegratedDigitalMarketingPage() {
         <div className="mx-auto max-w-7xl">
           <div className="w-full max-w-none rounded-3xl border border-[#8B1538]/10 bg-white px-6 py-3 shadow-sm sm:px-8 sm:py-4 lg:px-10 lg:py-5">
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#8B1538] sm:text-sm">
-              13. DIGITAL MARKETING INSTITUTE IN KERALA
+              13. THE VISKOOL ADVANTAGE
             </p>
 
             <h4 className="text-[24px] font-bold leading-[1.2] tracking-tight text-[#102A43] sm:text-[30px] lg:text-[36px]">
@@ -1913,6 +1913,7 @@ export default function AiIntegratedDigitalMarketingPage() {
     </>
   );
 }
+
 
 
 
