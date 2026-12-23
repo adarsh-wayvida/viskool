@@ -10,6 +10,7 @@ export const StudyMaterialModal = ({
   downloadUrl = "/images/Digital-Marketing-Certificate.pdf",
   downloadFileName = "Digital-Marketing-Certificate.pdf",
   lottieSrc = "/study-material.lottie",
+  modalTitle = "Get Your Free Study Material",
 }) => {
   
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -167,7 +168,7 @@ export const StudyMaterialModal = ({
           ) : (
             <>
               <h2 className="text-xl sm:text-[28px] font-bold text-[#102A43] tracking-tight mb-4">
-                Get Your Free Study Material
+                {modalTitle}
               </h2>
 
               <form onSubmit={handleSubmit} className="space-y-3">

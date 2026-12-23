@@ -1,9 +1,10 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import MagicCursorContainer from "../../../components/MagicCursorContainer.jsx";
 import SyllabusTabs from "../../../components/SyllabusTabs";
 import StickyCourseNav from "../../../components/StickyCourseNav.jsx";
+import { StudyMaterialModal } from "../../../components/StudyMaterialModal.jsx";
 import { FOOTER_DATA } from "../../../data/mockData";
 import { 
   IconArrowLeft, 
@@ -59,6 +60,15 @@ const PSC_STUDY_MATERIAL = {
 };
 
 const PSC_QUESTION_BANK_URL = "";
+
+const PSC_QUESTION_BANK_MATERIAL = {
+  ...PSC_STUDY_MATERIAL,
+  modalTitle: "Download 1000 Kerala PSC Questions and Answers for FREE",
+  materialTitle: "1000 Kerala PSC Questions and Answers",
+  materialType: "Free Kerala PSC Question Bank",
+  downloadUrl: PSC_QUESTION_BANK_URL,
+  downloadFileName: "1000-Kerala-PSC-Questions-and-Answers.txt",
+};
 
 const PSC_OFFICIAL_RESOURCES = [
   { title: "Kerala PSC – Examination Instructions (OMR Marking Rules)", href: "" },
@@ -210,6 +220,13 @@ const PSC_CATEGORIES = [
 export default function KeralaPSCOnlineCoachingPage() {
   const [isDescriptionModalOpen, setIsDescriptionModalOpen] = React.useState(false);
   const [isDescriptionClamped, setIsDescriptionClamped] = React.useState(true);
+  const [isStudyModalOpen, setIsStudyModalOpen] = useState(false);
+  const [studyModalConfig, setStudyModalConfig] = useState(PSC_STUDY_MATERIAL);
+
+  const openStudyModal = (config = PSC_STUDY_MATERIAL) => {
+    setStudyModalConfig(config);
+    setIsStudyModalOpen(true);
+  };
   const [brochureEmail, setBrochureEmail] = React.useState("");
   const [brochureMobile, setBrochureMobile] = React.useState("");
   const [brochureErrors, setBrochureErrors] = React.useState({});
@@ -404,6 +421,7 @@ export default function KeralaPSCOnlineCoachingPage() {
             sections={PSC_NAV_SECTIONS}
             downloadMaterial={PSC_STUDY_MATERIAL}
             formatLabel={formatPscNavLabel}
+            onDownloadClick={() => openStudyModal(PSC_STUDY_MATERIAL)}
           />
         </div>
       </div>
@@ -1334,24 +1352,14 @@ export default function KeralaPSCOnlineCoachingPage() {
             </ul>
 
             <div className="mt-8">
-              {PSC_QUESTION_BANK_URL ? (
-                <a
-                  href={PSC_QUESTION_BANK_URL}
-                  download
-                  className="inline-flex items-center gap-2 rounded-full bg-[#8B1538] px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#6B102B]"
-                >
-                  <Download className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-                  Get 1000 PSC Questions
-                </a>
-              ) : (
-                <button
-                  type="button"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#8B1538] px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#6B102B]"
-                >
-                  <Download className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-                  Get 1000 PSC Questions
-                </button>
-              )}
+              <button
+                type="button"
+                onClick={() => openStudyModal(PSC_QUESTION_BANK_MATERIAL)}
+                className="inline-flex items-center gap-2 rounded-full bg-[#8B1538] px-6 py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#6B102B]"
+              >
+                <Download className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+                Get 1000 PSC Questions
+              </button>
             </div>
           </div>
         </div>
@@ -1518,6 +1526,11 @@ export default function KeralaPSCOnlineCoachingPage() {
           </div>
         </div>
       )}
+      <StudyMaterialModal
+        {...studyModalConfig}
+        isOpen={isStudyModalOpen}
+        onClose={() => setIsStudyModalOpen(false)}
+      />
     </>
   );
 }
