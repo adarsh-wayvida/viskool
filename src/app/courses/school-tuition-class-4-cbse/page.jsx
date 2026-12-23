@@ -2,6 +2,7 @@
 
 import React, { useRef } from "react";
 import { IconArrowLeft, IconCrown } from "@tabler/icons-react";
+import StickyCourseNav from "../../../components/StickyCourseNav";
 
 const COURSE_DESCRIPTION = "Build a strong foundation for your child with our engaging, interactive, and fully-guided live online tuition tailored for Class 4 CBSE. Master foundational skills with expert-led training. Give your child the confidence they need to succeed in their academic journey.";
 
@@ -150,6 +151,15 @@ export default function SchoolTuitionClass4CBSE() {
           </div>
         </section>
 
+        <div className="flow-root bg-[#FCF8F9] px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-[1280px]">
+            <StickyCourseNav sections={[
+              { id: "hero", label: "OVERVIEW" },
+              { id: "boards", label: "AVAILABLE BOARDS" }
+            ]} downloadMaterial={false} />
+          </div>
+        </div>
+
         {/* Boards Section */}
         <section className="bg-[#FCF8F9] px-4 pb-5 pt-8 font-sans sm:px-6 sm:pb-6 lg:px-8 lg:pb-7" id="boards">
           <div className="mx-auto max-w-[1280px]">
@@ -171,7 +181,7 @@ export default function SchoolTuitionClass4CBSE() {
                   { title: "CBSE", img: "/images/boards/cbse.png", href: "#courses" },
                   { title: "ICSE", img: "/images/boards/icse.png", href: "#courses" },
                   { title: "IGCSE", img: "/images/boards/igcse.png", href: "#courses" },
-                  { title: "State Board", img: "/images/boards/state.png", href: "#courses" }
+                  { title: "All Boards", isCustomIcon: true, href: "#courses" }
                 ].map((board) => (
                   <a 
                     key={board.title}
@@ -179,7 +189,7 @@ export default function SchoolTuitionClass4CBSE() {
                     className="group flex flex-col items-center justify-center rounded-2xl border border-gray-100 bg-white p-6 shadow-[0_4px_12px_rgba(16,42,67,0.05)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_24px_rgba(16,42,67,0.10)] hover:bg-[#F8F0F2] hover:border-[#8B1538]/30"
                   >
                     <div className="h-20 w-full mb-5 flex items-center justify-center">
-                      <img src={board.img} alt={board.title} className="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-105" />
+                      {board.isCustomIcon ? (<div className="w-[60px] h-[60px] rounded-full bg-[#8B1538] flex items-center justify-center shadow-md transition-transform duration-300 group-hover:scale-105"><span className="text-white font-black text-lg tracking-widest">ALL</span></div>) : (<img src={board.img} alt={board.title} className="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-105" />)}
                     </div>
                     <div className="flex items-center gap-2 text-[#102A43] transition-colors group-hover:text-[#8B1538]">
                       <h5 className="text-[17px] font-bold leading-snug">{board.title}</h5>
