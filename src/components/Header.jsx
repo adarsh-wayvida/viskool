@@ -64,9 +64,27 @@ const COURSE_CATEGORIES_WITH_ITEMS = [
     id: 'school-tuitions',
     name: 'School Tuitions',
     items: [
-      'Class 10 CBSE Board Exam Batch',
-      'Class 12 Kerala State Board Physics/Chem',
-      'Class 8-12 Interactive Live Tuitions',
+      'Master Class 12, Master Your Future!',
+      'School Tuition - Class 10 ICSE (Abhila)',
+      'School tuition - Class 8th CBSE(Antony K.J)',
+      'School Tuition - Class IXCBSE - Maths (Rohan)',
+      'School Tuitions - Free Study Materials',
+      {
+        title: 'Batch Tuition',
+        items: []
+      },
+      {
+        title: 'One-to-One',
+        items: [
+          'School Tuition - Class 4 CBSE',
+          'School Tuition - Class 10th CBSE(Haifa)',
+          'School Tuition - Class 10th ICSE(Aishwarya B. S.)',
+          'School Tuition - Class 12 -johnitt Basil Thomas',
+          'School Tuition - Class 12 (Economics ) - Ajal Krishna',
+          'School Tuition - Class 4 STATE (ZERA THERESA)',
+          'School Tuition - Class 4th CBSE sanjay (Eng & Computer)'
+        ]
+      }
     ]
   },
   {
@@ -94,6 +112,7 @@ const DEMO_COURSE_IMAGES = [
 ];
 
 const COURSE_ROUTES = {
+  'School Tuition - Class 4 CBSE': '/courses/school-tuition-class-4-cbse',
   'AI Integrated Digital Marketing': '/courses/ai-integrated-digital-marketing',
   'AI-Integrated Data Analytics': '/courses/ai-integrated-data-analytics',
   'KERALA PSC FREE COURSE': '/courses/kerala-psc-online-coaching',
@@ -120,6 +139,8 @@ export const Header = ({ navLinks, onOpenContact, onActionClick, onNavigate, cur
   const [openMobileDropdown, setOpenMobileDropdown] = useState(null); // mobile accordion state
   const [openNestedDropdown, setOpenNestedDropdown] = useState(null); // nested accordion state
   const [hoveredCategory, setHoveredCategory] = useState(null);
+  const [hoveredSubCategory, setHoveredSubCategory] = useState(null);
+  const [openThirdLevelDropdown, setOpenThirdLevelDropdown] = useState(null);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
   const closeTimerRef = React.useRef(null);
@@ -295,10 +316,10 @@ export const Header = ({ navLinks, onOpenContact, onActionClick, onNavigate, cur
                     {/* Courses Mega Dropdown Menu */}
                     {isOpen && link.label === 'Courses' && (
                       <div className="absolute left-0 top-full pt-1.5 z-50 animate-fadeIn">
-                        <div className="flex bg-white rounded-xl shadow-2xl border border-gray-100 overflow-hidden">
+                        <div className="flex bg-white rounded-xl shadow-2xl border border-gray-100">
                           
                           {/* Left Panel: Categories */}
-                          <div className="w-52 bg-[#F7F2F4]/60 border-r border-gray-100 py-1.5">
+                          <div className="w-52 bg-[#F7F2F4]/60 border-r border-gray-100 py-1.5 rounded-l-xl">
                             {COURSE_CATEGORIES_WITH_ITEMS.map((cat) => {
                               const isActive = hoveredCategory?.id === cat.id;
                               return (
@@ -327,31 +348,85 @@ export const Header = ({ navLinks, onOpenContact, onActionClick, onNavigate, cur
 
                           {/* Right Panel: Sub-items */}
                           {hoveredCategory && (
-                            <div className="p-5 pr-8 bg-white min-w-fit animate-fadeIn">
-                              
-                              <div className="space-y-3.5">
-                                {hoveredCategory.items.map((itemTitle, idx) => (
-                                  <a
-                                    key={idx}
-                                    href={getCourseRoute(itemTitle) || '#courses'}
-                                    onClick={(e) => {
-                                      e.preventDefault();
-                                      if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
-                                      setOpenDropdown(null);
-                                      setHoveredCategory(null);
-                                      const itemRoute = getCourseRoute(itemTitle);
-                                      if (itemRoute && onNavigate) {
-                                        onNavigate(itemRoute.slice(1));
-                                        return;
-                                      }
-                                      onActionClick(`Selected Course: ${itemTitle}`);
-                                    }}
-                                    className="block text-[13.5px] text-gray-700 hover:text-[#8B1538] font-normal leading-snug transition-colors whitespace-nowrap"
-                                  >
-                                    {itemTitle}
-                                  </a>
-                                ))}
+                            <div className="relative p-4 pr-6 bg-white min-w-fit animate-fadeIn rounded-r-xl">
+                              <div className="space-y-1">
+                                {hoveredCategory.items.map((item, idx) => {
+                                  const isString = typeof item === 'string';
+                                  const itemTitle = isString ? item : item.title;
+                                  const isHoveredSub = hoveredSubCategory?.title === itemTitle;
+
+                                  if (!isString) {
+                                    return (
+                                      <button
+                                        key={idx}
+                                        onMouseEnter={() => setHoveredSubCategory(item)}
+                                        className={`w-full flex items-center justify-between text-[13.5px] font-normal leading-snug transition-colors whitespace-nowrap px-2 py-1.5 -mx-2 rounded-md ${
+                                          isHoveredSub ? 'bg-[#EFE2E6] text-[#8B1538] font-semibold' : 'text-gray-700 hover:text-[#8B1538] hover:bg-gray-50'
+                                        }`}
+                                      >
+                                        <span>{itemTitle}</span>
+                                        <span className="text-[10px] ml-4 text-[#8B1538]">▶</span>
+                                      </button>
+                                    );
+                                  }
+
+                                  return (
+                                    <a
+                                      key={idx}
+                                      onMouseEnter={() => setHoveredSubCategory(null)}
+                                      href={getCourseRoute(itemTitle) || '#courses'}
+                                      onClick={(e) => {
+                                        e.preventDefault();
+                                        if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+                                        setOpenDropdown(null);
+                                        setHoveredCategory(null);
+                                        setHoveredSubCategory(null);
+                                        const itemRoute = getCourseRoute(itemTitle);
+                                        if (itemRoute && onNavigate) {
+                                          onNavigate(itemRoute.slice(1));
+                                          return;
+                                        }
+                                        onActionClick(`Selected Course: ${itemTitle}`);
+                                      }}
+                                      className="block text-[13.5px] text-gray-700 hover:text-[#8B1538] font-normal leading-snug transition-colors whitespace-nowrap px-2 py-1.5 -mx-2 rounded-md hover:bg-gray-50"
+                                    >
+                                      {itemTitle}
+                                    </a>
+                                  );
+                                })}
                               </div>
+
+                              {/* Third Panel for Nested Items */}
+                              {hoveredSubCategory && hoveredSubCategory.items && hoveredSubCategory.items.length > 0 && (
+                                <div className="absolute top-0 left-full h-full min-h-[250px] animate-fadeIn">
+                                  <div className="bg-white min-w-fit h-full border-l border-gray-100 p-4 pr-6 shadow-[10px_0_15px_-3px_rgba(0,0,0,0.05)] rounded-r-xl">
+                                    <div className="space-y-1 pr-2 max-h-[350px] overflow-y-auto custom-scrollbar">
+                                      {hoveredSubCategory.items.map((subItemTitle, sIdx) => (
+                                        <a
+                                          key={sIdx}
+                                          href={getCourseRoute(subItemTitle) || '#courses'}
+                                          onClick={(e) => {
+                                            e.preventDefault();
+                                            if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+                                            setOpenDropdown(null);
+                                            setHoveredCategory(null);
+                                            setHoveredSubCategory(null);
+                                            const itemRoute = getCourseRoute(subItemTitle);
+                                            if (itemRoute && onNavigate) {
+                                              onNavigate(itemRoute.slice(1));
+                                              return;
+                                            }
+                                            onActionClick(`Selected Course: ${subItemTitle}`);
+                                          }}
+                                          className="block text-[13.5px] text-gray-700 hover:text-[#8B1538] font-normal leading-snug transition-colors whitespace-nowrap px-2 py-1.5 -mx-2 rounded-md hover:bg-gray-50"
+                                        >
+                                          {subItemTitle}
+                                        </a>
+                                      ))}
+                                    </div>
+                                  </div>
+                                </div>
+                              )}
                             </div>
                           )}
 
@@ -659,6 +734,7 @@ export const Header = ({ navLinks, onOpenContact, onActionClick, onNavigate, cur
     </>
   );
 };
+
 
 
 
