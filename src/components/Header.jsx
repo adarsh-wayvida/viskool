@@ -120,16 +120,27 @@ const COURSE_ROUTES = {
 
 const getCourseRoute = (courseName) => COURSE_ROUTES[courseName] || null;
 
-const COURSE_SEARCH_ITEMS = COURSE_CATEGORIES_WITH_ITEMS.flatMap((category, categoryIndex) =>
-  category.items.map((name, itemIndex) => ({
+const COURSE_SEARCH_ITEMS = COURSE_CATEGORIES_WITH_ITEMS.flatMap((category, categoryIndex) => {
+  const flatItems = [];
+  category.items.forEach(item => {
+    if (typeof item === "string") {
+      flatItems.push(item);
+    } else if (item && typeof item === "object" && Array.isArray(item.items)) {
+      item.items.forEach(subItem => {
+        if (typeof subItem === "string") flatItems.push(subItem);
+      });
+    }
+  });
+
+  return flatItems.map((name, itemIndex) => ({
     name,
     category: category.name,
     href: getCourseRoute(name),
     image:
       COURSE_THUMBNAILS[name] ||
       DEMO_COURSE_IMAGES[(categoryIndex + itemIndex) % DEMO_COURSE_IMAGES.length],
-  }))
-);
+  }));
+});
 
 export const Header = ({ navLinks, onOpenContact, onActionClick, onNavigate, currentPage = 'home', hideOnDeepScroll = false }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
